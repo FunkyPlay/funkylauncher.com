@@ -70,12 +70,37 @@ def parse(md: str):
     return arts
 
 
-def render(text: str):
+def picture(slug, lang, n):
+    """[КАРТИНКА N] -> assets/articles/<ru-slug>-N-<lang>.jpg if Design has delivered it, else nothing."""
+    rel = f"assets/articles/{slug}-{n}-{lang}.jpg"
+    if not os.path.exists(os.path.join(ROOT, rel)):
+        return None
+    cap = ""
+    capf = os.path.join(ROOT, rel[:-4] + ".txt")  # optional caption from Design, one line
+    if os.path.exists(capf):
+        cap = open(capf, encoding="utf-8").read().strip()
+    alt = html.escape(cap, quote=True)
+    fig = f'  <figure><img class="pic" src="/{rel}" alt="{alt}" width="1600" height="900" loading="lazy">'
+    return fig + (f"<figcaption>{html.escape(cap)}</figcaption>" if cap else "") + "</figure>"
+
+
+def render(text: str, slug: str = "", lang: str = "ru"):
     out, faq, ul, q = [], [], False, None
     for raw in text.splitlines():
         line = clean(raw)
         if not line or line.startswith("<!--"):  # notes for the Copywriter, never published
             continue
+        m = re.fullmatch(r"\[КАРТИНКА (\d+)\]", line)
+        if m:
+            if ul:
+                out.append("  </ul>")
+                ul = False
+            pic = picture(slug, lang, m.group(1))
+            if pic:
+                out.append(pic)
+            continue
+        if line.startswith("[ВИДЕО]"):  # link only: an embedded player would load Google's cookies
+            line = line[len("[ВИДЕО]"):].strip()
         if line.startswith("- "):
             if not ul:
                 out.append("  <ul>")
@@ -119,7 +144,7 @@ def page(lang, art):
     a = art[lang]
     slug = art["slug"][lang]
     url = f"{SITE}{u['prefix']}{slug}/"
-    body, faq = render(a["text"])
+    body, faq = render(a["text"], art["slug"]["ru"], lang)
     has_pair = art["slug"]["en"] and "en" in art
     alt = ""
     if has_pair:
@@ -169,6 +194,8 @@ def page(lang, art):
 {CSS}
 h1 {{ font-size: clamp(1.7rem, 1.2rem + 2.4vw, 2.6rem); line-height: 1.1; }}
 h3 {{ font-size: 1.05rem; margin: 1.3rem 0 .3rem; }}
+figure {{ margin: 1.2rem 0; }}
+figcaption {{ color: var(--muted); font-size: .88rem; margin-top: -.2rem; }}
 </style>
 </head>
 <body>

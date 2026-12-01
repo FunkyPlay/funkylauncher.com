@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как поставить сборку модов: Cyberpunk, Starfield, Fallout 4 | Funky Launcher</title>
+<meta name="description" content="По шагам: как поставить сборку модов на Cyberpunk 2077, Starfield или Fallout 4 с бесплатным лаунчером — что нужно, вход в Nexus и что делать при вылете.">
+<link rel="canonical" href="https://funkylauncher.com/kak-postavit-sborku-modov/">
+<link rel="alternate" hreflang="ru" href="https://funkylauncher.com/kak-postavit-sborku-modov/">
+<link rel="alternate" hreflang="en" href="https://funkylauncher.com/en/how-to-install-a-modlist/">
+<link rel="alternate" hreflang="x-default" href="https://funkylauncher.com/en/how-to-install-a-modlist/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Как поставить сборку модов: Cyberpunk, Starfield, Fallout 4">
+<meta property="og:description" content="По шагам: как поставить сборку модов на Cyberpunk 2077, Starfield или Fallout 4 с бесплатным лаунчером — что нужно, вход в Nexus и что делать при вылете.">
+<meta property="og:url" content="https://funkylauncher.com/kak-postavit-sborku-modov/">
+<meta property="og:image" content="https://funkylauncher.com/assets/og.jpg">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Как поставить сборку модов: Cyberpunk, Starfield, Fallout 4", "description": "По шагам: как поставить сборку модов на Cyberpunk 2077, Starfield или Fallout 4 с бесплатным лаунчером — что нужно, вход в Nexus и что делать при вылете.", "inLanguage": "ru", "url": "https://funkylauncher.com/kak-postavit-sborku-modov/", "mainEntityOfPage": "https://funkylauncher.com/kak-postavit-sborku-modov/", "image": "https://funkylauncher.com/assets/og.jpg", "author": {"@type": "Organization", "name": "FunkyPlay", "url": "https://funkylauncher.com/"}, "publisher": {"@type": "Organization", "name": "FunkyPlay", "url": "https://funkylauncher.com/", "logo": {"@type": "ImageObject", "url": "https://funkylauncher.com/assets/icon.png"}}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько стоит лаунчер и сборки?", "acceptedAnswer": {"@type": "Answer", "text": "Лаунчер и сборки бесплатные. Игра нужна своя."}}, {"@type": "Question", "name": "Нужен ли Nexus Premium?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Бесплатного аккаунта хватает, только на странице каждого мода нужно один раз нажать «Slow download»."}}, {"@type": "Question", "name": "Можно ли вернуть чистую игру?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Кнопка «Вернуть чистую игру» убирает из папки игры файлы-загрузчики; сборка остаётся в своей папке."}}]}
+</script>
+<style>
+:root { --bg: #07070d; --card: #11111c; --line: #24243a; --text: #fff; --muted: #b3b3c6; --pink: #ff3fd2; --cyan: #7ae8ff; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { min-height: 100vh; color: var(--text); font: 1.02rem/1.6 "Segoe UI", system-ui, sans-serif; padding: 1.5rem 16px 3rem;
+  background:
+    radial-gradient(60vw 50vh at 100% 0%, rgba(255,63,210,.18), transparent 70%),
+    radial-gradient(50vw 50vh at 0% 100%, rgba(122,232,255,.13), transparent 70%),
+    var(--bg); background-attachment: fixed; }
+main { max-width: 52rem; margin: 0 auto; }
+header { display: flex; align-items: center; gap: .7rem; margin-bottom: 2rem; }
+header img { width: 34px; height: 34px; }
+a { color: var(--cyan); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.badge { display: inline-block; padding: .25rem .7rem; border: 1px solid var(--cyan); border-radius: 999px; color: var(--cyan);
+  font-weight: 700; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 1rem; }
+h1 { font: 700 clamp(2.2rem, 1.4rem + 4vw, 3.6rem)/1 "Bahnschrift", "Arial Narrow", sans-serif; font-stretch: 75%;
+  text-transform: uppercase; transform: skewX(-9deg); margin-bottom: .5rem; }
+h1 span { background: linear-gradient(90deg, var(--pink), var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+.sub { color: var(--muted); font-size: 1.1rem; margin-bottom: 1.2rem; }
+h2 { font-size: 1.25rem; margin: 1.8rem 0 .6rem; }
+.pic { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); margin: 1.2rem 0 .5rem; }
+p, li { color: var(--muted); max-width: 72ch; margin: .5rem 0; }
+p b, li b { color: var(--text); }
+ul { margin-left: 1.3rem; }
+.cta { margin: 1.4rem 0; }
+.btn { display: inline-block; margin: .3rem 0 .6rem; padding: 1rem 1.8rem; border-radius: 12px; background: var(--pink); color: #14000f;
+  font-weight: 800; text-decoration: none; box-shadow: 0 10px 40px -10px rgba(255,63,210,.8); }
+.btn:focus-visible, a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+.free { font-size: .92rem; margin-top: 0; }
+.others { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; margin-top: .4rem; }
+.small { font-size: .8rem; opacity: .8; margin-top: 2.5rem; }
+h1 { font-size: clamp(1.7rem, 1.2rem + 2.4vw, 2.6rem); line-height: 1.1; }
+h3 { font-size: 1.05rem; margin: 1.3rem 0 .3rem; }
+figure { margin: 1.2rem 0; }
+figcaption { color: var(--muted); font-size: .88rem; margin-top: -.2rem; }
+</style>
+</head>
+<body>
+<main>
+  <header><a href="/"><img src="/assets/icon.png" alt="Funky Launcher"></a><a href="/">← funkylauncher.com</a>
+  <span style="margin-left:auto"><a href="/en/how-to-install-a-modlist/" lang="en">EN</a></span></header>
+  <p class="sub">Funky Launcher — помощь</p>
+  <h1><span>Как поставить сборку модов: Cyberpunk, Starfield, Fallout 4</span></h1>
+  <p>Чтобы поставить сборку модов на Cyberpunk 2077, Starfield или Fallout 4, скачайте бесплатный Funky Launcher, выберите игру и пройдите по шагам: лаунчер проверит компьютер, скачает моды и соберёт сборку в отдельной папке. Лаунчер и сборки бесплатные.</p>
+  <p>Тот же путь в ролике: <a href="https://youtu.be/SWTGOWr3Mvw" rel="noopener">https://youtu.be/SWTGOWr3Mvw</a></p>
+  <h2>Три сборки</h2>
+  <ul>
+    <li>Neon Nights для Cyberpunk 2077 — сотни модов: <a href="https://funkylauncher.com/neon-nights/" rel="noopener">https://funkylauncher.com/neon-nights/</a></li>
+    <li>Nova Nights для Starfield — сотни модов: <a href="https://funkylauncher.com/nova-nights/" rel="noopener">https://funkylauncher.com/nova-nights/</a></li>
+    <li>Atomic Nights для Fallout 4 — 170+ модов: <a href="https://funkylauncher.com/atomic-nights/" rel="noopener">https://funkylauncher.com/atomic-nights/</a></li>
+  </ul>
+  <h2>Что понадобится</h2>
+  <ul>
+    <li>Сама игра нужной версии. Cyberpunk 2077 — 2.5 с Phantom Liberty и бесплатным дополнением REDmod. Starfield — 1.16.244 с Shattered Space. Fallout 4 — 1.11.240 и все 6 дополнений.</li>
+    <li>Аккаунт Nexus Mods — бесплатного хватает.</li>
+    <li>Свободное место под сборку, не считая самой игры: около 40 ГБ для Neon Nights, около 50 ГБ для Nova Nights, около 85–90 ГБ для Atomic Nights. Дополнения по желанию занимают место сверх этого.</li>
+    <li>Windows 10 или 11, 64-бит.</li>
+  </ul>
+  <h2>Шаг 1. Скачайте и запустите лаунчер</h2>
+  <p>Скачайте лаунчер с <a href="https://funkylauncher.com/download" rel="noopener">https://funkylauncher.com/download</a> и запустите обычным двойным щелчком, не «от имени администратора». У лаунчера пока нет цифровой подписи, поэтому Windows может показать предупреждение: если вы скачали файл с нашего сайта, нажмите «Подробнее», затем «Выполнить в любом случае». При первом запуске появится окно «Конфиденциальность» — нажмите «ОК».</p>
+  <h2>Шаг 2. Выберите игру</h2>
+  <p>Откройте слева «Библиотека», выберите свою игру и нажмите «УСТАНОВИТЬ».</p>
+  <h2>Шаг 3. Проверка компьютера и папка</h2>
+  <p>Лаунчер найдёт игру, проверит её версию, дополнения, файлы и свободное место. Если игра не нашлась, нажмите «Указать папку игры». Если появилось предупреждение «Файлы игры отличаются», лучше не нажимать «Всё равно установить»: сборка может не запуститься. Сборка рассчитана на конкретную версию игры, поэтому выключите автообновление игры.</p>
+  <p>Для сборки выберите отдельную пустую папку, не ту, где лежит игра, — кнопка «Изменить…». Лучше латиницей и без пробелов: с русскими буквами или пробелами в пути Mod Organizer 2 и некоторые моды могут зависать. Лаунчер об этом предупредит и предложит другую папку: «Да, в эту папку» или «Оставить мою».</p>
+  <h2>Шаг 4. Выберите версию сборки</h2>
+  <p>У каждой из трёх сборок есть три версии:</p>
+  <ul>
+    <li>«Стандартная» — без тяжёлой графики и части фоновых модов, для компьютера поскромнее;</li>
+    <li>«Высокая» — все моды, кроме самой тяжёлой графики;</li>
+    <li>«Ультра» — все моды сборки, в том числе тяжёлая графика.</li>
+  </ul>
+  <p>Лаунчер смотрит на ваш компьютер и подсказывает, какую взять. Выбрать можно и самому.</p>
+  <h2>Шаг 5. Вход в Nexus Mods</h2>
+  <p>Моды скачиваются через ваш аккаунт Nexus Mods. Нажмите «УСТАНОВИТЬ» — если вход ещё не выполнен, появится окно «Вход в Nexus — 3 шага»:</p>
+  <ul>
+    <li>нажмите «Открыть Wabbajack», в нём — Settings слева внизу;</li>
+    <li>в строке Nexus Mods нажмите Log in;</li>
+    <li>в браузере войдите в Nexus и подтвердите доступ кнопкой Authorise.</li>
+  </ul>
+  <p>Лаунчер сам заметит вход. После этого Wabbajack можно закрыть и снова нажать «УСТАНОВИТЬ».</p>
+  <h2>Шаг 6. Загрузка модов</h2>
+  <p>С Nexus Premium всё скачивается само. С бесплатным аккаунтом откроется окно «Ручная загрузка модов»: справа страница Nexus, слева очередь. На странице каждого мода один раз нажмите «Slow download» — файл сохранится сам, и откроется следующий. Обычно это занимает час-два. Можно прерваться кнопкой «Продолжить позже» и вернуться с того же места.</p>
+  <h2>Шаг 7. Запуск</h2>
+  <p>Когда лаунчер напишет, что всё готово, нажмите «ИГРАТЬ». Запускайте игру только этой кнопкой, а не ярлыком игры: иначе моды не загрузятся.</p>
+  <p>Моды лежат в своей папке. В папку игры лаунчер кладёт только несколько служебных файлов-загрузчиков, без которых моды не стартуют. Кнопка «Вернуть чистую игру» их убирает, а сборка остаётся в своей папке.</p>
+  <h2>Если игра вылетает</h2>
+  <ul>
+    <li>Проверьте, что версия игры и дополнения совпадают с тем, что показывает лаунчер.</li>
+    <li>Запускайте игру кнопкой «ИГРАТЬ».</li>
+    <li>В «Установке и проверке» нажмите «ПРОВЕРИТЬ ФАЙЛЫ».</li>
+    <li>Если после вылета или неудачного запуска появилось окно с кнопкой «ПОЧИНИТЬ», начните с неё: лаунчер проверит файлы сборки, например если антивирус удалил загрузчики.</li>
+    <li>Если проблема появилась после обновления сборки, вернитесь к предыдущей версии кнопкой «Вернуться к версии» в «Библиотеке».</li>
+    <li>Не помогло — нажмите на главной «Собрать отчёт об ошибке». Архив появится на рабочем столе, откроется чат поддержки с готовым сообщением: приложите архив, допишите, что случилось, и отправьте. Отчёты игроков мы разбираем каждый день.</li>
+  </ul>
+  <h2>Окно «Моды сборки»</h2>
+  <p>Откройте «Моды сборки»: почти у каждого мода есть описание, автор и ссылка на его страницу, а искать можно по названию или по тому, что мод делает. Отдельный мод можно выключить и включить без Mod Organizer, потом нажать «Сохранить». Моды с замком нужны остальным — их не выключить. «Как в сборке» возвращает всё назад. Осторожно: если выключить мод с плагином посреди прохождения, сохранения могут сломаться.</p>
+  <h2>Где подробности по каждой игре</h2>
+  <ul>
+    <li>Cyberpunk 2077: <a href="https://funkylauncher.com/kak-ustanovit-mody-cyberpunk-2077/" rel="noopener">https://funkylauncher.com/kak-ustanovit-mody-cyberpunk-2077/</a></li>
+    <li>Starfield: <a href="https://funkylauncher.com/kak-ustanovit-mody-starfield/" rel="noopener">https://funkylauncher.com/kak-ustanovit-mody-starfield/</a></li>
+    <li>Fallout 4: <a href="https://funkylauncher.com/kak-ustanovit-mody-fallout-4/" rel="noopener">https://funkylauncher.com/kak-ustanovit-mody-fallout-4/</a></li>
+  </ul>
+  <p>Моды скачиваются со страниц авторов — поставьте им Endorse.</p>
+  <h3>Сколько стоит лаунчер и сборки?</h3>
+  <p>Лаунчер и сборки бесплатные. Игра нужна своя.</p>
+  <h3>Нужен ли Nexus Premium?</h3>
+  <p>Нет. Бесплатного аккаунта хватает, только на странице каждого мода нужно один раз нажать «Slow download».</p>
+  <h3>Можно ли вернуть чистую игру?</h3>
+  <p>Да. Кнопка «Вернуть чистую игру» убирает из папки игры файлы-загрузчики; сборка остаётся в своей папке.</p>
+  <p>Скачать Funky Launcher: <a href="https://funkylauncher.com/download" rel="noopener">https://funkylauncher.com/download</a></p>
+  <p>Неофициальные фанатские сборки, не одобрены и не поддерживаются CD PROJEKT S.A., Bethesda Game Studios, Bethesda Softworks и ZeniMax Media. Cyberpunk 2077 — товарный знак CD PROJEKT S.A.; Starfield и Fallout — товарные знаки Bethesda Softworks LLC. Моды принадлежат их авторам.</p>
+  <div class="cta"><a class="btn" href="/download/">Скачать Funky Launcher</a>
+  <p class="free">Лаунчер бесплатный, сборку выбираешь в его библиотеке.</p></div>
+  <h2>Сборки</h2>
+  <p class="others"><a href="/neon-nights/">Neon Nights</a> <a href="/nova-nights/">Nova Nights</a> <a href="/atomic-nights/">Atomic Nights</a></p>
+  <p class="small">Funky Launcher — независимый неофициальный проект. Он не связан с издателями и разработчиками игр, с Nexus Mods и Wabbajack и не одобрен ими. Названия игр и товарные знаки принадлежат их владельцам.</p>
+</main>
+<script src="/assets/support-chat.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0bbf324ca83440c693bdeb9b1338dcdc"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

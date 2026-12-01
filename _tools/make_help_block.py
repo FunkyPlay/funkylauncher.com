@@ -27,6 +27,7 @@ GAMES = [
     ]),
 ]
 COMMON = [
+    ("kak-postavit-sborku-modov", "how-to-install-a-modlist", "Как поставить сборку", "How to install a modlist"),
     ("kak-udalit-mody", "how-to-remove-mods", "Как убрать моды", "How to remove mods"),
     ("voprosy", "faq", "Вопросы и ответы", "Questions and answers"),
 ]
