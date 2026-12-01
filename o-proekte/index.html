@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>О проекте FunkyPlay — кто делает Funky Launcher и сборки модов</title>
+<meta name="description" content="FunkyPlay — бесплатный Funky Launcher и сборки модов, которые делает один человек. Как помочь проекту.">
+<link rel="canonical" href="https://funkylauncher.com/o-proekte/">
+<link rel="alternate" hreflang="ru" href="https://funkylauncher.com/o-proekte/">
+<link rel="alternate" hreflang="en" href="https://funkylauncher.com/en/about/">
+<link rel="alternate" hreflang="x-default" href="https://funkylauncher.com/en/about/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="О проекте FunkyPlay — кто делает Funky Launcher и сборки модов">
+<meta property="og:description" content="FunkyPlay — бесплатный Funky Launcher и сборки модов, которые делает один человек. Как помочь проекту.">
+<meta property="og:url" content="https://funkylauncher.com/o-proekte/">
+<meta property="og:image" content="https://funkylauncher.com/assets/og.jpg">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#060609">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "AboutPage", "name": "О проекте FunkyPlay — кто делает Funky Launcher и сборки модов", "description": "FunkyPlay — бесплатный Funky Launcher и сборки модов, которые делает один человек. Как помочь проекту.", "url": "https://funkylauncher.com/o-proekte/", "inLanguage": "ru", "publisher": {"@type": "Organization", "name": "FunkyPlay", "url": "https://funkylauncher.com/", "logo": {"@type": "ImageObject", "url": "https://funkylauncher.com/assets/icon.png"}}}
+</script>
+<style>
+:root { --bg: #060609; --panel: #111116; --card: #16161B; --card2: #22222A; --line: #232329; --text: #F5F5F7;
+  --text2: #D4D4DC; --muted: #A1A1AA; --pink: #FF3FD2; --cyan: #7AE8FF; --onpink: #12020E; --ok: #34D399; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); }
+body { min-height: 100vh; color: var(--text); background: var(--bg);
+  background-image: radial-gradient(900px 520px at 85% -8%, rgba(255,63,210,.20), transparent 70%),
+                    radial-gradient(800px 520px at 5% 105%, rgba(122,232,255,.13), transparent 70%);
+  background-attachment: fixed;
+  font: 16px/1.55 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased; }
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; border-radius: 8px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+h1, h2, h3 { font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif; letter-spacing: -.02em; line-height: 1.12; }
+h1 { font-size: clamp(2.1rem, 1.4rem + 3vw, 3.4rem); font-weight: 700; }
+h2 { font-size: clamp(1.45rem, 1.1rem + 1.4vw, 2rem); font-weight: 700; }
+.lead { color: var(--muted); font-size: 1.05rem; margin-top: .5rem; }
+.top { display: flex; align-items: center; gap: 14px; padding-top: 22px; padding-bottom: 10px; flex-wrap: wrap; }
+.logo { display: inline-flex; align-items: center; color: var(--text); font: italic 800 22px "Barlow Condensed", "Segoe UI", sans-serif;
+  letter-spacing: .05em; white-space: nowrap; text-decoration: none !important; }
+.logo img { width: 32px; height: 32px; border-radius: 9px; margin-right: 3px; }
+.logo i { background: linear-gradient(90deg, var(--pink), var(--cyan)); color: var(--bg); padding: 0 7px; border-radius: 6px; margin-left: 8px; }
+.top .sp { flex: 1; }
+.seg { display: inline-flex; background: rgba(255,255,255,.07); border-radius: 999px; padding: 3px; }
+.seg a, .seg span { padding: 5px 13px; border-radius: 999px; color: var(--muted); font-size: .9rem; font-weight: 600; }
+.seg span { background: rgba(255,255,255,.16); color: var(--text); }
+.seg a:hover { text-decoration: none; color: var(--text); }
+.back { color: var(--muted); font-size: .92rem; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: 24px 26px; }
+.card.special { background: linear-gradient(135deg, rgba(255,63,210,.15), rgba(122,232,255,.07)), var(--card); }
+.kick { color: var(--pink); font-size: .8rem; font-weight: 700; letter-spacing: .02em; margin-bottom: 10px; }
+.btn { display: inline-block; padding: 13px 28px; border-radius: 999px; background: var(--pink); color: var(--onpink); font-weight: 600;
+  font-size: 1rem; box-shadow: 0 10px 40px -6px rgba(255,63,210,.35); text-decoration: none !important; border: 0; cursor: pointer; }
+.btn2 { display: inline-block; padding: 10px 20px; border-radius: 999px; background: rgba(255,255,255,.11); color: var(--text);
+  font-weight: 600; font-size: .95rem; text-decoration: none !important; border: 0; cursor: pointer; list-style: none; }
+.btn2:hover { background: rgba(255,255,255,.16); }
+.more { color: var(--cyan); font-weight: 600; cursor: pointer; list-style: none; }
+.more::-webkit-details-marker, .btn2::-webkit-details-marker { display: none; }
+.fine { color: var(--muted); font-size: .8rem; line-height: 1.5; }
+footer.v5 { padding-top: 34px; padding-bottom: 40px; }
+main { padding: 18px 0 10px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1.25fr; gap: 18px; margin-top: 26px; align-items: start; }
+.hero { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+.hero img { width: 76px; height: 76px; border-radius: 18px; border: 1px solid rgba(255,63,210,.5); }
+.hero b { display: block; font: 700 1.9rem/1.1 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; letter-spacing: -.02em; }
+.hero span { color: var(--cyan); font-weight: 600; }
+.rows div { display: flex; gap: 16px; justify-content: space-between; padding: 11px 0; border-top: 1px solid var(--line); }
+.rows dt { color: var(--muted); flex: none; }
+.rows dd { text-align: right; color: var(--text2); }
+.card h3 { font-size: 1.3rem; margin-bottom: 10px; }
+.card p { color: var(--text2); margin: 0 0 12px; }
+.daily { margin: 6px 0 10px 1.1rem; color: var(--text2); }
+.daily li { margin: 6px 0; }
+details[open] > .more .o { display: none; } details:not([open]) > .more .c { display: none; }
+.qs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; }
+.qs.two { grid-template-columns: repeat(2, 1fr); }
+.q { display: flex; flex-direction: column; }
+.q .grow { flex: 1; }
+.q h3 { font-size: 1.2rem; margin-bottom: 8px; }
+.icons { display: flex; flex-wrap: wrap; gap: 12px; margin: 6px 0 16px; }
+.icons a { width: 50px; height: 50px; border-radius: 50%; background: rgba(255,255,255,.08); display: grid; place-items: center; }
+.icons a:hover { background: rgba(255,255,255,.14); }
+.icons img { width: 26px; height: 26px; }
+.icons img.round { border-radius: 50%; }
+.sub { border-top: 1px solid var(--line); padding-top: 14px; color: var(--muted); font-size: .95rem; }
+.sub a { font-weight: 600; }
+.pick { position: relative; }
+.pick ul { list-style: none; margin-top: 10px; background: var(--card2); border: 1px solid var(--line); border-radius: 16px; padding: 6px; }
+.pick li a { display: block; padding: 9px 12px; border-radius: 10px; color: var(--text); }
+.pick li a:hover { background: rgba(255,255,255,.08); text-decoration: none; }
+.small { color: var(--muted); font-size: .82rem; margin-top: 12px; }
+.bye { font-weight: 600; margin: 30px 0 14px; }
+.bye a { margin-left: 6px; }
+@media (max-width: 900px) { .grid2, .qs, .qs.two { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .card { padding: 20px; border-radius: 22px; } .rows div { flex-direction: column; gap: 2px; } .rows dd { text-align: left; } }
+</style>
+</head>
+<body>
+<header class="wrap top"><a class="logo" href="/" aria-label="Funky Launcher"><img src="/assets/v5/icon-tile.png" alt="" width="32" height="32">UNKY<i>LAUNCHER</i></a><span class="sp"></span><a class="back" href="/">← на главную</a><nav class="seg" aria-label="Language"><span>RU</span><a href="/en/about/" lang="en">EN</a></nav></header>
+<main class="wrap">
+  <h1>Кто за этим стоит</h1>
+  <p class="lead">Проект делает один человек. Поэтому честно: стабильность — это долго.</p>
+  <div class="grid2">
+    <section class="card special">
+      <div class="kick">Уровень 1 · Досье персонажа</div>
+      <div class="hero"><img src="/assets/v5/icon-tile.png" alt="" width="76" height="76"><div><b>Funky</b><span>сборщик модов</span></div></div>
+      <dl class="rows"><div><dt>Отряд</dt><dd>соло, в помощниках — нейросети и бот поддержки</dd></div><div><dt>Локации</dt><dd>Starfield · Fallout 4 · Cyberpunk 2077 · GTA V</dd></div><div><dt>Главный квест</dt><dd>чтобы моды ставились без мучений и игра не падала</dd></div><div><dt>Цена</dt><dd>лаунчер и сборки бесплатные</dd></div></dl>
+    </section>
+    <section class="card">
+      <div class="kick">Уровень 2 · Что это такое</div>
+      <h3>Привет! Я Funky</h3>
+      <p>FunkyPlay — это бесплатный Funky Launcher и сборки модов. Знакомая история: игра пройдена, хочется нового, а вечер уходит на инструкции и «мод для мода». Чтобы убрать эту волокиту, и нужен лаунчер: скачать, установить, играть.</p><p>Моды делают их авторы — им спасибо. Моя работа — собрать моды вместе, подружить между собой и проверить в игре.</p>
+      <details><summary class="more"><span class="o">Читать дальше ▾</span><span class="c">Свернуть ▴</span></summary>
+        <p>Всё это делается в одиночку, поэтому на стабильность уходит много времени: поставить, проверить, найти, что падает, поправить и проверить снова. Нейросети помогают с роликами (голос и музыка), текстами и кодом — так больше времени остаётся на сборки.</p>
+        <div class="kick" style="margin-top:16px">Уровень 3 · Каждый день</div>
+        <ul class="daily"><li>Работаю над сборками и лаунчером: чиню вылеты, обновляю моды, добавляю новое.</li><li>Разбираем каждое обращение и стараемся помочь. Если причина в сборке или лаунчере, стараемся исправить это в обновлении.</li><li>На частые вопросы в боте может отвечать ИИ-помощник, остальное разбираем по очереди.</li></ul>
+      </details>
+    </section>
+  </div>
+  <h2 style="margin-top:44px">Побочные квесты: как помочь проекту</h2>
+  <p class="lead" style="margin-top:4px">Платить за это не нужно.</p>
+  <div class="qs">
+    <article class="card q"><div class="kick">Квест 1</div><h3>Подпишись</h3>
+      <p class="grow">С каждой подпиской проекту легче расти. А ты не пропустишь обновления.</p>
+      <div class="icons"><a href="https://t.me/FunkyPlayTV" rel="noopener" title="Telegram" aria-label="Telegram"><img src="/assets/v5/telegram.svg" alt="" width="26" height="26"></a><a href="https://www.youtube.com/@FunkyPlayTV" rel="noopener" title="YouTube" aria-label="YouTube"><img src="/assets/v5/youtube.svg" alt="" width="26" height="26"></a><a href="https://vk.ru/club243387744" rel="noopener" title="VK" aria-label="VK"><img src="/assets/v5/vk.svg" alt="" width="26" height="26"></a><a href="https://dzen.ru/id/6afccd95afaa4c74b7261442" rel="noopener" title="Дзен" aria-label="Дзен"><img class="round" src="/assets/v5/dzen.png" alt="" width="26" height="26"></a></div>
+      <p class="sub"><a href="/">Сайт</a> · <a href="https://github.com/FunkyPlay/FunkyLauncher" rel="noopener">GitHub</a> ⭐ поставь звезду</p></article>
+<article class="card q"><div class="kick">Квест 2</div><h3>Оцени сборку там, где скачал</h3>
+      <p class="grow">Оценка и пара слов на странице сборки помогают другим игрокам её найти.</p>
+      <details class="pick"><summary class="btn2">Страница сборки ↗</summary><ul><li><a href="https://www.playground.ru/starfield/file/starfield_nova_nights_sborka_iz_380_modov-1891781" rel="noopener">Starfield · Nova Nights</a></li><li><a href="https://www.playground.ru/fallout_4/file/fallout_4_sborka_modov_atomic_nights_v_stile_vanilla-1891780" rel="noopener">Fallout 4 · Atomic Nights</a></li><li><a href="https://www.playground.ru/cyberpunk_2077/file/cyberpunk_2077_bolshaya_sborka_iz_400_modov_neon_nights_0_1_3-1891778" rel="noopener">Cyberpunk 2077 · Neon Nights</a></li></ul></details></article>
+<article class="card q special"><div class="kick">Квест 3</div><h3>Поделись моментом</h3>
+      <p class="grow">Есть красивый кадр или смешной случай из игры? Пришли клип или снимок в @FunkyLauncherBot с подписью «в ролик». Бот сначала покажет условия: пока ты не нажмёшь «Согласен(на)», файл мы не сохраняем и не используем. Хочешь, чтобы тебя подписали, добавь в подпись «ник: …». Понравившийся клип может попасть в наше видео или пост.</p>
+      <div><a class="btn" href="https://t.me/FunkyLauncherBot?start=clip" rel="noopener">Отправить клип</a>
+      <p class="small">Условия коротко: запись твоя и тебе есть 18 лет; ты бесплатно разрешаешь FunkyPlay показывать её в своих роликах и постах (YouTube, Telegram и другие наши страницы), обрезать и монтировать, даже если ролик приносит доход. Без личных данных, чужих ников и голосов, переписок, чужой музыки и 18+. Неотобранный клип удаляется через 90 дней, отобранное и согласие храним, пока используем. Хочешь отозвать — напиши боту «убери мой клип» или на privacy@funkylauncher.com. Подробнее — в <a href="/legal.html#clips">политике конфиденциальности</a>.</p></div></article>
+  </div>
+  <p class="bye">Спасибо, что пробуешь, пишешь и ждёшь обновления. Увидимся в игре! <a href="/download/">Скачать Funky Launcher ›</a></p>
+</main>
+<footer class="wrap v5"><p class="fine">Funky Launcher — независимая неофициальная программа, сборки — фанатские. Они не одобрены и не поддерживаются CD PROJEKT RED, Bethesda Game Studios, Bethesda Softworks, ZeniMax Media, Rockstar Games, Take-Two Interactive, Nexus Mods и Wabbajack. Названия игр и товарные знаки принадлежат их владельцам. Моды принадлежат их авторам.</p></footer>
+<script src="/assets/support-chat.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0bbf324ca83440c693bdeb9b1338dcdc"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
