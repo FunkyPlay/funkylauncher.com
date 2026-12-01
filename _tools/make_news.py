@@ -217,6 +217,8 @@ def list_page(lang, items):
                     f'alt="" width="1600" height="900" loading="lazy"></a>\n'
                     f'      <div><p class="meta">{human_date(lang, n["date"])}{game}</p>\n'
                     f'      <h2><a href="{href}">{e(a["title"])}</a></h2>\n      <p>{e(a["short"])}</p></div></li>')
+    if not rows:
+        rows.append(f'    <li><p>{"Первые новости появятся здесь сегодня." if lang == "ru" else "The first news will appear here today."}</p></li>')
     other = "/en/news/" if lang == "ru" else "/novosti/"
     return (head(lang, u["list"], u["list_desc"], url, f"{SITE}/assets/og.jpg", "website", alt) +
             header(lang, other).replace(f'<a href="{u["dir"]}">← {e(u["list"])}</a>',
