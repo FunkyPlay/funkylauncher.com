@@ -116,6 +116,34 @@ ul { margin-left: 1.3rem; }
 .others { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; margin-top: .4rem; }
 .small { font-size: .8rem; opacity: .8; margin-top: 2.5rem; }"""
 
+# Telegram news channels (Design, agreed with Funky 01.12.2026): RU @FunkyPlayTV, EN @FunkyLauncher.
+# The pink button stays the only one on a page ("Download"), so the channel button is an outline one.
+TG = {"ru": ("https://t.me/FunkyPlayTV", "@FunkyPlayTV", "Новости выходят в Telegram",
+             "Свежие новости о модах и играх — каждый день в канале", "Открыть канал в Telegram",
+             "Новости о модах и играх — в Telegram:"),
+      "en": ("https://t.me/FunkyLauncher", "@FunkyLauncher", "News comes out on Telegram",
+             "Fresh news about mods and games every day on the channel", "Open the Telegram channel",
+             "News about mods and games is on Telegram:")}
+TG_CSS = """.tg { margin: 1.6rem 0; padding: 1.1rem 1.2rem; border: 1px solid var(--line); border-left: 4px solid var(--cyan);
+  border-radius: 14px; background: var(--card); }
+.tg h2 { font-size: 1.15rem; margin: 0 0 .3rem; }
+.tg p { margin: 0 0 .7rem; }
+.btn2 { display: inline-block; padding: .75rem 1.4rem; border-radius: 12px; border: 2px solid var(--cyan); color: var(--cyan);
+  font-weight: 700; text-decoration: none; }
+.btn2:hover { background: rgba(122,232,255,.1); }
+.tgline { margin-top: 1.4rem; }"""
+
+
+def tg_block(lang) -> str:
+    href, handle, title, text, btn, _ = TG[lang]
+    return (f'  <div class="tg"><h2>{title}</h2>\n  <p>{text} <a href="{href}" rel="noopener">{handle}</a>.</p>\n'
+            f'  <a class="btn2" href="{href}" rel="noopener">{btn}</a></div>')
+
+
+def tg_line(lang) -> str:
+    href, handle, *_, line = TG[lang]
+    return f'  <p class="tgline">{line} <a href="{href}" rel="noopener">{handle}</a></p>'
+
 
 def ld(lang, url, name, game, img, short) -> str:
     import json

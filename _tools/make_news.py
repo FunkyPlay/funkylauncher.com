@@ -18,7 +18,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from make_modlists import CSS, ROOT, SITE, clean, inline, write  # noqa: E402
+from make_modlists import CSS, ROOT, SITE, TG_CSS, clean, inline, tg_block, write  # noqa: E402
 
 SRC = os.path.expanduser(r"~\OneDrive\Рабочий стол\CLAUDE\Моддинг\Сайт\Новости\входящие")
 NAME = re.compile(r"^(\d{4}-\d{2}-\d{2})-[a-z0-9-]+$")
@@ -128,6 +128,7 @@ def head(lang, title, desc, url, img, kind, alt, extra=""):
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 {extra}<style>
 {CSS}
+{TG_CSS}
 h1 {{ font-size: clamp(1.6rem, 1.1rem + 2.2vw, 2.4rem); line-height: 1.1; }}
 .meta {{ color: var(--muted); font-size: .9rem; margin: .2rem 0 .4rem; }}
 .meta b {{ color: var(--cyan); font-weight: 600; }}
@@ -199,7 +200,7 @@ def item_page(lang, n):
             f'  <p class="meta"><time datetime="{iso}">{human_date(lang, n["date"])}</time>{game}</p>\n'
             f'  <h1><span>{e(a["title"])}</span></h1>\n'
             f'  <img class="pic" src="/assets/news/{n["name"]}.jpg" alt="{e(a["title"])}" width="1600" height="900">\n'
-            f'{render(a["text"])}\n{src}'
+            f'{render(a["text"])}\n{src}' + tg_block(lang) + "\n" +
             f'  <p class="others"><a href="{u["dir"]}">{e(u["more"])} →</a></p>\n' + foot(lang))
 
 
@@ -223,7 +224,8 @@ def list_page(lang, items):
     return (head(lang, u["list"], u["list_desc"], url, f"{SITE}/assets/og.jpg", "website", alt) +
             header(lang, other).replace(f'<a href="{u["dir"]}">← {e(u["list"])}</a>',
                                         f'<a href="{u["home"]}">← funkylauncher.com</a>') +
-            f'  <p class="sub">{e(u["sub"])}</p>\n  <h1><span>{e(u["list"])}</span></h1>\n'
+            f'  <p class="sub">{e(u["sub"])}</p>\n  <h1><span>{e(u["list"])}</span></h1>\n' +
+            tg_block(lang) + "\n" +
             f'  <ul class="feed">\n' + "\n".join(rows) + "\n  </ul>\n" + foot(lang))
 
 
