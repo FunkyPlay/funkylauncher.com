@@ -38,7 +38,7 @@
   var st = load();               // {install, key, consent, seen}
   var msgs = [], last = 0, timer = null, file = null, open = false;
 
-  var css = '.flsc-b{position:fixed;right:16px;bottom:16px;z-index:9998;display:flex;align-items:center;gap:.5rem;padding:.8rem 1.1rem;border:0;border-radius:999px;background:#ff3fd2;color:#14000f;font:700 1rem "Segoe UI",system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 30px -8px rgba(255,63,210,.7)}' +
+  var css = '.flsc-b{position:fixed;right:16px;bottom:16px;z-index:9998;display:flex;align-items:center;gap:.5rem;padding:.8rem 1.1rem;border:0;border-radius:999px;background:rgba(40,40,50,.82);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.12);color:#f5f5f7;font:600 1rem "Segoe UI",system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 30px -10px rgba(0,0,0,.7)}' +
     '.flsc-b svg{width:20px;height:20px}.flsc-b i{position:absolute;top:4px;right:6px;width:10px;height:10px;border-radius:50%;background:#7ae8ff;display:none}.flsc-b.new i{display:block}' +
     '.flsc-b:focus-visible,.flsc button:focus-visible,.flsc a:focus-visible,.flsc textarea:focus-visible{outline:3px solid #7ae8ff;outline-offset:2px}' +
     '.flsc{position:fixed;right:16px;bottom:16px;z-index:9999;width:min(380px,calc(100vw - 32px));height:min(600px,calc(100vh - 32px));display:none;flex-direction:column;background:#11111c;border:1px solid #24243a;border-radius:16px;color:#fff;font:.95rem/1.45 "Segoe UI",system-ui,sans-serif;box-shadow:0 20px 60px -10px rgba(0,0,0,.8);overflow:hidden}' +
