@@ -266,16 +266,74 @@ def build(folder):
             write(f"en/news/{n['name']}/index.html", item_page("en", n))
     write("novosti/index.html", list_page("ru", items))
     write("en/news/index.html", list_page("en", [n for n in items if "en" in n]))
+    update_home(items)
     for n in items:
         print(f"ok  {SITE}/novosti/{n['name']}/" + (f"   {SITE}/en/news/{n['name']}/" if "en" in n else ""))
     print(f"новостей: {len(items)}, с ошибками: {bad}")
     return bad
 
 
+HOME_UI = {"ru": {"h": "Новости.", "all": "Все новости →", "dir": "/novosti/"},
+           "en": {"h": "News.", "all": "All news →", "dir": "/en/news/"}}
+
+
+def home_block(items):
+    """Three latest news for the home page, RU and EN in ru/en wrappers (the EN home is made from it)."""
+    e = html.escape
+    parts = []
+    for lang in ("ru", "en"):
+        u = HOME_UI[lang]
+        cards = []
+        for n in [n for n in items if lang in n][:3]:
+            a, href = n[lang], f"{u['dir']}{n['name']}/"
+            game = f" · {e(n['game'])}" if n["game"] else ""
+            cards.append(f'      <a class="card rv" href="{href}"><img src="/assets/news/{n["name"]}.jpg" alt="" '
+                         f'width="1600" height="900" loading="lazy"><div class="tx"><p class="meta">'
+                         f'{human_date(lang, n["date"])}{game}</p><h4>{e(a["title"])}</h4></div></a>')
+        if not cards:
+            return ""
+        parts.append(f'    <div class="{lang}"><div class="news3">\n' + "\n".join(cards) + "\n    </div></div>")
+    ru, en = HOME_UI["ru"], HOME_UI["en"]
+    return ('  <section class="wrap" id="news">\n'
+            f'    <h2 class="rv"><span class="ru">{ru["h"]}</span><span class="en">{en["h"]}</span></h2>\n'
+            + "\n".join(parts) + "\n"
+            f'    <p class="more rv"><span class="ru"><a class="link" href="{ru["dir"]}">{ru["all"]}</a></span>'
+            f'<span class="en"><a class="link" href="{en["dir"]}">{en["all"]}</a></span></p>\n'
+            '  </section>\n')
+
+
+def update_home(items):
+    """Put the three latest news between <!-- news:start/end --> on index.html and rebuild en/index.html."""
+    path = os.path.join(ROOT, "index.html")
+    if not os.path.exists(path):
+        return
+    page = open(path, encoding="utf-8").read()
+    pat = re.compile(r"(<!-- news:start -->\n).*?(  <!-- news:end -->)", re.S)
+    if not pat.search(page):
+        print("внимание: на главной нет меток news:start/end — блок новостей не обновлён")
+        return
+    new = pat.sub(lambda m: m.group(1) + home_block(items) + m.group(2), page, count=1)
+    if new != page:
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(new)
+    try:
+        sys.path.insert(0, r"C:\Dev\funkyadmin")
+        from funkyadmin.en_page import make_en
+    except ImportError:
+        print("внимание: нет funkyadmin — английская главная не пересобрана")
+        return
+    en = make_en(new)
+    en_path = os.path.join(ROOT, "en", "index.html")
+    if not os.path.exists(en_path) or open(en_path, encoding="utf-8").read() != en:
+        with open(en_path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(en)
+
+
 def publish():
     run = lambda *a: subprocess.run(a, cwd=ROOT, check=True)  # noqa: E731
     subprocess.run([sys.executable, os.path.join(ROOT, "_tools", "make_sitemap.py")], cwd=ROOT, check=True)
-    run("git", "add", "-A", "--", *[p for p in ("novosti", "en/news", "assets/news", "sitemap.xml")
+    run("git", "add", "-A", "--", *[p for p in ("novosti", "en/news", "assets/news", "sitemap.xml",
+                                                                 "index.html", "en/index.html")
                                     if os.path.exists(os.path.join(ROOT, p))])
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode == 0:
         print("нового нет — ничего не выкладываю")
