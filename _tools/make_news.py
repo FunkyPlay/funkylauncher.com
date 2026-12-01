@@ -273,7 +273,8 @@ def build(folder):
 def publish():
     run = lambda *a: subprocess.run(a, cwd=ROOT, check=True)  # noqa: E731
     subprocess.run([sys.executable, os.path.join(ROOT, "_tools", "make_sitemap.py")], cwd=ROOT, check=True)
-    run("git", "add", "novosti", "en/news", "assets/news", "sitemap.xml")
+    run("git", "add", "-A", "--", *[p for p in ("novosti", "en/news", "assets/news", "sitemap.xml")
+                                    if os.path.exists(os.path.join(ROOT, p))])
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode == 0:
         print("нового нет — ничего не выкладываю")
         return
