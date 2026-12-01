@@ -13,10 +13,6 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # game, modlist, [(ru slug, en slug, ru text, en text)]
 GAMES = [
-    ("Cyberpunk 2077", "Neon Nights", [
-        ("kak-ustanovit-mody-cyberpunk-2077", "how-to-install-cyberpunk-2077-mods", "Как установить моды", "How to install mods"),
-        ("cyberpunk-2077-vyletaet-s-modami", "cyberpunk-2077-crashing-with-mods", "Если игра вылетает", "If the game crashes"),
-    ]),
     ("Starfield", "Nova Nights", [
         ("kak-ustanovit-mody-starfield", "how-to-install-starfield-mods", "Как установить моды", "How to install mods"),
         ("starfield-vyletaet-s-modami", "starfield-crashing-with-mods", "Если игра вылетает", "If the game crashes"),
@@ -24,6 +20,10 @@ GAMES = [
     ("Fallout 4", "Atomic Nights", [
         ("kak-ustanovit-mody-fallout-4", "how-to-install-fallout-4-mods", "Как установить моды", "How to install mods"),
         ("fallout-4-vyletaet-s-modami", "fallout-4-crashing-with-mods", "Если игра вылетает", "If the game crashes"),
+    ]),
+    ("Cyberpunk 2077", "Neon Nights", [
+        ("kak-ustanovit-mody-cyberpunk-2077", "how-to-install-cyberpunk-2077-mods", "Как установить моды", "How to install mods"),
+        ("cyberpunk-2077-vyletaet-s-modami", "cyberpunk-2077-crashing-with-mods", "Если игра вылетает", "If the game crashes"),
     ]),
 ]
 COMMON = [

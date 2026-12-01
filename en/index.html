@@ -20,228 +20,228 @@
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#07070d">
+<meta name="theme-color" content="#060609">
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@1,800&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg: #07070d; --bg2: #0e0e18; --card: #14141f; --line: #24243a;
-  --text: #ffffff; --muted: #b3b3c6; --pink: #ff3fd2; --cyan: #7ae8ff;
-  --grad: linear-gradient(95deg, var(--pink), var(--cyan));
-  --head: "Bahnschrift", "Barlow Condensed", "Arial Narrow", sans-serif;
-  --step-hero: clamp(2.8rem, 1.2rem + 7vw, 7.2rem);
-  --step-h2: clamp(2rem, 1.2rem + 3vw, 3.6rem);
-  --step-body: clamp(1rem, .95rem + .25vw, 1.15rem);
-  --space: clamp(2.6rem, 1.8rem + 3.2vw, 5rem);
-  --ease: cubic-bezier(.16, 1, .3, 1);
-}
+/* style v5 (Design 01.12.2026, "Стиль v5 — правила"; mockup site_v5.html) */
+:root { --bg: #060609; --card: #16161B; --card2: #22222A; --line: #232329; --text: #F5F5F7; --text2: #D4D4DC; --muted: #A1A1AA;
+  --pink: #FF3FD2; --cyan: #7AE8FF; --onpink: #12020E; --grad: linear-gradient(90deg, var(--pink), var(--cyan)); }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body { background: var(--bg); color: var(--text); font: var(--step-body)/1.6 "Segoe UI", system-ui, -apple-system, sans-serif; overflow-x: hidden; }
+html { scroll-behavior: smooth; background: var(--bg); }
+body { background: var(--bg); color: var(--text); font: 17px/1.55 Inter, "Segoe UI", system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 main { overflow-x: clip; }
 img { max-width: 100%; height: auto; display: block; }
-a { color: var(--cyan); }
-.wrap { max-width: 1160px; margin: 0 auto; padding-inline: clamp(1rem, 4vw, 2rem); }
-section { padding-block: var(--space); position: relative; scroll-margin-top: 40px; }
-.head { font-family: var(--head); font-weight: 800; font-style: italic; font-stretch: 75%; text-transform: uppercase; letter-spacing: -.01em; }
-h1 { font-size: var(--step-hero); line-height: .92; }
-h2 { font-size: var(--step-h2); line-height: 1; margin-bottom: 1.2rem; }
-h3 { font-size: 1.25rem; margin-bottom: .4rem; }
-p { max-width: 62ch; color: var(--muted); }
-.grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding: .14em .16em .06em 0; margin-right: -.16em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.kicker { font-family: var(--head); font-style: italic; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--pink); font-size: .95rem; margin-bottom: 1rem; }
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; border-radius: 8px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-inline: 24px; }
+section.wrap { padding-top: 130px; scroll-margin-top: 90px; }
+h1, h2, h3, h4 { letter-spacing: -.03em; font-weight: 700; }
+h1 { font-size: clamp(44px, 7vw, 92px); line-height: 1.02; letter-spacing: -.04em; }
+h2 { font-size: clamp(34px, 4.6vw, 60px); line-height: 1.05; text-align: center; }
+.grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.kicker { text-align: center; color: var(--cyan); font-weight: 600; font-size: 15px; margin-bottom: 14px; }
+.sub { text-align: center; color: var(--muted); font-size: 19px; margin: 16px auto 54px; max-width: 640px; }
+p { color: var(--muted); }
 
-/* background: thin slanted lines + glow, no city, no game */
-.bg { position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(60rem 40rem at 95% -10%, rgba(255,63,210,.16), transparent 60%),
-    radial-gradient(50rem 40rem at -10% 110%, rgba(122,232,255,.10), transparent 60%),
-    repeating-linear-gradient(115deg, transparent 0 90px, rgba(255,63,210,.05) 90px 91px, transparent 91px 180px, rgba(122,232,255,.04) 180px 181px),
-    var(--bg); }
-
-/* header */
-header { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px); background: rgba(7,7,13,.72); border-bottom: 1px solid rgba(255,255,255,.06); }
-.bar { display: flex; align-items: center; gap: 1.2rem; height: 68px; }
-.logo { display: flex; align-items: center; gap: .7rem; text-decoration: none; }
-.logo img.i { width: 38px; height: 38px; }
-.logo img.w { height: 30px; width: auto; }
-nav { margin-left: auto; display: flex; gap: 1.4rem; align-items: center; }
-nav a { color: var(--muted); text-decoration: none; font-size: .95rem; transition: color .2s var(--ease); }
-nav a:hover { color: var(--text); }
-.lang { border: 1px solid var(--line); border-radius: 8px; padding: .3rem .6rem; color: var(--text) !important; font-weight: 600; }
-@media (max-width: 760px) { nav a:not(.lang):not(.btn) { display: none; } .logo img.w { display: none; } }
+/* header: floating pill */
+header { position: sticky; top: 14px; z-index: 10; margin: 14px auto 0; max-width: 1132px; width: calc(100% - 28px); display: flex; align-items: center; gap: 26px;
+  padding: 10px 12px 10px 20px; border-radius: 999px; background: rgba(20,20,28,.62); border: 1px solid rgba(255,255,255,.09);
+  -webkit-backdrop-filter: blur(30px); backdrop-filter: blur(30px); font-size: 14px; font-weight: 500; }
+.logo { display: flex; align-items: center; gap: 3px; color: var(--text); font: italic 800 21px "Barlow Condensed", "Segoe UI", sans-serif; letter-spacing: .05em; margin-right: auto; white-space: nowrap; text-decoration: none !important; }
+.logo img { width: 32px; height: 32px; border-radius: 9px; }
+.logo i { background: var(--grad); color: var(--bg); padding: 0 7px; border-radius: 6px; margin-left: 6px; }
+header nav { display: flex; align-items: center; gap: 24px; }
+header nav a { color: var(--text2); }
+header nav a:hover { color: var(--text); text-decoration: none; }
+.lang { font-weight: 600; }
 
 /* buttons */
-.btn { display: inline-flex; align-items: center; gap: .6rem; padding: 1.05rem 2rem; border-radius: 12px; background: var(--pink); color: #14000f; font-weight: 800; text-decoration: none; letter-spacing: .02em;
-  box-shadow: 0 10px 40px -10px rgba(255,63,210,.7); transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
-.btn:hover { transform: translateY(-3px); box-shadow: 0 16px 50px -10px rgba(255,63,210,.9); }
-.btn:active { transform: translateY(0); }
-.btn:focus-visible, a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
-.btn.small { padding: .55rem 1.1rem; font-size: .9rem; box-shadow: none; }
-.ghost { display: inline-flex; padding: 1rem 1.6rem; border-radius: 12px; border: 1px solid var(--line); color: var(--text); text-decoration: none; transition: border-color .2s var(--ease); }
-.ghost:hover { border-color: var(--cyan); }
-.note { font-size: .88rem; color: var(--muted); margin-top: 1rem; }
+.btn { display: inline-block; padding: 16px 34px; border-radius: 999px; background: var(--pink); color: var(--onpink) !important; font-weight: 700; font-size: 17px;
+  box-shadow: 0 12px 44px rgba(255,63,210,.38); text-decoration: none !important; transition: transform .25s, box-shadow .25s; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 16px 54px rgba(255,63,210,.5); }
+.btn.s { padding: 9px 20px; font-size: 14px; box-shadow: none; }
+.link { color: var(--cyan); font-weight: 600; }
 
 /* hero */
-.hero { padding-top: clamp(2.5rem, 2rem + 4vw, 5.5rem); display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2rem, 4vw, 4rem); align-items: center; }
-.hero p.lead { font-size: clamp(1.1rem, 1rem + .4vw, 1.3rem); margin: 1.6rem 0 2.2rem; color: #d6d6e4; }
-.art { position: relative; }
-.art::before { content: ""; position: absolute; left: 6%; top: -35%; height: 170%; width: 46%; transform: skewX(-18deg); background: linear-gradient(180deg, rgba(255,63,210,.16), rgba(122,232,255,.08)); border-left: 4px solid var(--pink); box-shadow: -8px 0 40px rgba(255,63,210,.5); pointer-events: none; }
-.shot { position: relative; width: 158%; transform-origin: left center; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,63,210,.5); box-shadow: 0 0 0 1px rgba(122,232,255,.15), 0 40px 90px -30px rgba(255,63,210,.55); transform: perspective(1400px) rotateY(-9deg) rotateX(3deg); transition: transform .6s var(--ease); }
-.shot:hover { transform: perspective(1400px) rotateY(-3deg) rotateX(1deg); }
-@media (max-width: 900px) { .hero { grid-template-columns: 1fr; } .shot { transform: none; width: 100%; } .shot:hover { transform: none; } .art::before { display: none; } }
+.hero { position: relative; text-align: center; padding-top: 110px; }
+.hero::before { content: ""; position: absolute; left: 50%; top: -120px; width: 1500px; max-width: 160vw; height: 1000px; transform: translateX(-50%);
+  background: radial-gradient(520px 380px at 34% 55%, rgba(255,63,210,.22), transparent 70%), radial-gradient(520px 380px at 66% 60%, rgba(122,232,255,.16), transparent 70%); pointer-events: none; }
+.hero > * { position: relative; }
+.hero .lead { max-width: 640px; margin: 26px auto 34px; font-size: 21px; color: #c9c9d2; }
+.row { display: flex; justify-content: center; align-items: center; gap: 24px; flex-wrap: wrap; }
+.note { margin-top: 18px; font-size: 13px; color: var(--muted); }
+.shot { margin: 70px auto 0; max-width: 1132px; border-radius: 26px; overflow: hidden; border: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 60px 160px rgba(255,63,210,.18), 0 30px 80px rgba(0,0,0,.7); }
 
-/* pain vs us */
-.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 2.5rem; }
-.vs > div { border-radius: 16px; padding: 1.8rem; background: var(--card); border: 1px solid var(--line); }
-.vs .us { border-color: rgba(255,63,210,.55); background: linear-gradient(160deg, rgba(255,63,210,.10), var(--card) 55%); }
-.vs ol { margin: 1rem 0 0 1.2rem; color: var(--muted); }
-.vs ol li { margin: .25rem 0; }
-.vs .us ol { color: var(--text); }
-@media (max-width: 760px) { .vs { grid-template-columns: 1fr; } }
+/* games 2x2 */
+.games { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.game { position: relative; min-height: 330px; border-radius: 30px; overflow: hidden; background: #111 center/cover; border: 1px solid var(--line); display: flex; align-items: flex-end; padding: 32px; color: var(--text); }
+.game::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(6,6,9,.95) 0%, rgba(6,6,9,.25) 60%, transparent); }
+.game > * { position: relative; }
+.game h3 { font-size: 42px; line-height: 1.05; }
+.game small { display: block; font-size: 15px; font-weight: 600; color: var(--cyan); margin-top: 4px; }
+.game p { color: var(--text2); font-size: 16px; margin-top: 8px; max-width: 460px; }
+.game .more { display: inline-block; margin-top: 10px; font-weight: 600; font-size: 15px; }
+.game .tag { position: absolute; left: 22px; top: 22px; padding: 6px 13px; border-radius: 999px; background: rgba(10,10,16,.6); border: 1px solid var(--line); font-size: 12.5px; font-weight: 600; color: var(--pink); }
+a.game:hover { text-decoration: none; border-color: rgba(255,255,255,.2); }
 
-/* modlists */
-.lists { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 2.5rem; }
-.ml { border-radius: 16px; padding: 1.6rem; background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; gap: .5rem; min-height: 210px; }
-.ml { overflow: hidden; }
-.ml img.pic { width: calc(100% + 3.2rem); max-width: none; height: 150px; object-fit: cover; object-position: right center; margin: -1.6rem -1.6rem .5rem; }
-.ml.main { border-color: rgba(255,63,210,.55); }
-.ml.main .chip { background: rgba(255,63,210,.14); color: var(--pink); }
-.chip { align-self: flex-start; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: .25rem .6rem; border-radius: 6px; background: rgba(122,232,255,.12); color: var(--cyan); }
-.chip.soon { background: rgba(255,255,255,.06); color: var(--muted); }
-.ml .t { font-family: var(--head); font-style: italic; font-weight: 800; font-size: 2rem; text-transform: uppercase; line-height: 1; }
-.ml p { font-size: .95rem; }
-.ml > .ru:last-child, .ml > .en:last-child { margin-top: auto; padding-top: .4rem; }
-.ml .more { font-weight: 700; text-decoration: none; color: var(--cyan); }
-.ml .more:hover { text-decoration: underline; }
-.ml.next { grid-column: 1 / -1; min-height: 0; flex-direction: row; flex-wrap: wrap; align-items: center; gap: .5rem 1.2rem; }
-.ml.next .t { font-size: 1.5rem; }
-.ml.next p { flex: 1 1 22rem; margin: 0; }
-.lists > .ru { grid-column: 1 / -1; }
-.ml.tr { min-height: 0; border-color: rgba(122,232,255,.45); display: grid; grid-template-columns: 1fr minmax(15rem, 19rem); grid-template-areas: "t s" "b s"; gap: .6rem 2.5rem; align-items: start; }
-.ml.tr .t { font-size: 1.6rem; grid-area: t; }
-.ml.tr .tb { grid-area: b; display: flex; flex-direction: column; gap: .5rem; }
-.ml.tr p { max-width: 75ch; margin: 0; }
-.ml.tr .fine { font-size: .8rem; opacity: .75; margin-top: .4rem; }
-.ml.tr .stats { grid-area: s; display: flex; flex-direction: column; gap: 1rem; align-self: center; }
-.ml.tr .stat { border: 1px solid rgba(255,63,210,.45); border-radius: 14px; padding: 1rem 1.2rem; background: rgba(0,0,0,.25); }
-.ml.tr .stat .n { display: inline-block; font-family: var(--head); font-style: italic; font-weight: 800; font-size: 2.6rem; line-height: 1.05; white-space: nowrap; }
-.ml.tr .stat .c { display: block; color: var(--cyan); font-size: .9rem; font-weight: 600; }
-.ml.tr .stat .l { display: block; color: var(--muted); font-size: .85rem; margin-bottom: .2rem; }
-@media (max-width: 760px) { .ml.tr { grid-template-columns: 1fr; grid-template-areas: "t" "s" "b"; gap: .8rem; } .ml.tr .stats { flex-direction: row; } .ml.tr .stat { flex: 1 1 0; padding: .8rem .9rem; } .ml.tr .stat .n { font-size: 1.7rem; } .ml.tr .stat .c { font-size: .8rem; } }
-@media (max-width: 900px) { .lists { grid-template-columns: 1fr; } }
+/* cards */
+.card { border-radius: 30px; background: var(--card); border: 1px solid var(--line); padding: 34px 32px; }
+.card.special { background: linear-gradient(140deg, rgba(255,63,210,.16), rgba(122,232,255,.08) 70%), var(--card); }
+.card h4 { font-size: 23px; letter-spacing: -.02em; margin-bottom: 8px; }
+.card p { font-size: 16px; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.num { font-size: 64px; line-height: 1; font-weight: 700; letter-spacing: -.04em; background: linear-gradient(135deg, var(--pink), var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 22px; }
+.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+.vs .card { padding: 28px 30px; }
+.vs h3 { font-size: 19px; margin-bottom: 10px; }
+.vs ol { margin-left: 1.2rem; color: var(--muted); font-size: 16px; }
+.vs .special ol { color: var(--text2); }
+.vs li { margin: 4px 0; }
+
+/* translated mods (RU only) */
+.tr { margin-top: 18px; display: grid; grid-template-columns: 1fr minmax(15rem, 19rem); gap: 18px 40px; align-items: start; }
+.tr .t { font-size: 26px; font-weight: 700; letter-spacing: -.02em; grid-column: 1 / -1; }
+.tr .tb p { font-size: 16px; margin-bottom: 10px; }
+.tr .fine { font-size: 13px; }
+.tr .stats { display: flex; flex-direction: column; gap: 14px; }
+.stat { border-radius: 20px; padding: 16px 20px; background: rgba(255,255,255,.05); border: 1px solid var(--line); }
+.stat .l { display: block; color: var(--muted); font-size: 14px; }
+.stat .n { display: inline-block; font-size: 40px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; white-space: nowrap; }
+.stat .c { display: block; color: var(--cyan); font-size: 14px; font-weight: 600; }
 
 /* tools */
-.tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.2rem 1.6rem; margin-top: 3rem; }
-.tool { border-left: 2px solid var(--line); padding-left: 1.1rem; transition: border-color .3s var(--ease); }
-.tool:hover { border-color: var(--pink); }
-.tool .ic { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; margin-bottom: .8rem; color: var(--bg); background: var(--pink); }
-.tool .ic.c { background: var(--cyan); }
-.tool .ic.t2 { background: #dc71e2; }
-.tool .ic.t3 { background: #b9a2f2; }
-.tool .ic.t4 { background: #9ac5f8; }
-.tool .ic.g { background: linear-gradient(135deg, var(--pink), var(--cyan)); }
-.tool .ic svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-.tool .ic svg .f { fill: currentColor; stroke: none; }
-.tool p { font-size: .95rem; }
-.tool .chip { margin-top: .6rem; }
-@media (max-width: 900px) { .tools { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 560px) { .tools { grid-template-columns: 1fr; } }
-.wide { margin-top: 3.5rem; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); border-bottom: 0; -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent); mask-image: linear-gradient(180deg, #000 72%, transparent); }
+.tools { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 1fr; gap: 18px; }
+.tools .card { padding: 26px 24px; }
+.tools .wide { grid-column: span 2; }
+.tools h4 { font-size: 19px; }
+.tools p { font-size: 15px; }
 
 /* trust */
-.trust { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-top: 2.5rem; }
-.trust div { padding: 1.3rem; border-radius: 14px; background: var(--bg2); border: 1px solid var(--line); }
-.trust b { display: block; color: var(--text); margin-bottom: .3rem; }
-.trust span { color: var(--muted); font-size: .92rem; }
-@media (max-width: 900px) { .trust { grid-template-columns: 1fr 1fr; } }
-
+.trust { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 1fr; gap: 18px; }
+.trust .card { padding: 26px 24px; }
+.trust b { display: block; font-size: 17px; margin-bottom: 6px; color: var(--text); }
+.trust span { color: var(--muted); font-size: 15px; }
 
 /* faq */
-details { border-bottom: 1px solid var(--line); padding: 1.2rem 0; }
-summary { cursor: pointer; font-weight: 700; font-size: 1.1rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
-summary::after { content: "+"; color: var(--pink); font-size: 1.4rem; line-height: 1; transition: transform .3s var(--ease); }
+.faq { max-width: 860px; margin: 0 auto; padding: 8px 32px; }
+details { border-bottom: 1px solid var(--line); padding: 20px 0; }
+details:last-child { border-bottom: 0; }
+summary { cursor: pointer; font-weight: 600; font-size: 18px; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--pink); font-size: 1.5rem; line-height: 1; transition: transform .3s; }
 details[open] summary::after { transform: rotate(45deg); }
-details p { margin-top: .8rem; }
+details p { margin-top: 10px; font-size: 16px; }
+
+/* help block (generated by _tools/make_help_block.py) */
+#help .head { margin-bottom: 54px; }
+.hws { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.hws.n2 { grid-template-columns: 1fr 1fr; } .hws.n1 { grid-template-columns: 1fr; }
+.hw { border-radius: 30px; background: var(--card); border: 1px solid var(--line); padding: 28px 28px; }
+.hw .g { font-size: 26px; font-weight: 700; letter-spacing: -.03em; }
+.hw .m { color: var(--cyan); font-size: 14px; font-weight: 600; margin: 4px 0 14px; }
+.hw ul { list-style: none; display: grid; gap: 8px; }
+.hw li::before { content: "›"; color: var(--muted); margin-right: 8px; }
+.hwc { text-align: center; margin: 22px auto 0; font-size: 16px; color: var(--muted); max-width: none; }
 
 /* final + footer */
-.final { text-align: center; }
-.final p { margin: 1.2rem auto 2.2rem; }
-.hws { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 2.5rem; }
-.hw { border-radius: 16px; padding: 1.6rem; background: var(--card); border: 1px solid var(--line); }
-.hw .g { font-family: var(--head); font-style: italic; font-weight: 800; font-size: 2rem; text-transform: uppercase; line-height: 1; }
-.hw .m { color: var(--cyan); font-size: .9rem; font-weight: 600; margin: .35rem 0 1rem; }
-.hw ul { list-style: none; display: grid; gap: .55rem; }
-.hw li::before { content: "›"; color: var(--muted); margin-right: .5rem; }
-.hw a, .hwc a { color: var(--cyan); text-decoration: none; }
-.hw a:hover, .hwc a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.hwc { margin-top: 1.4rem; font-size: .95rem; color: var(--muted); max-width: none; }
-.hws.n2 { grid-template-columns: 1fr 1fr; } .hws.n1 { grid-template-columns: 1fr; }
-@media (max-width: 900px) { .hws, .hws.n2 { grid-template-columns: 1fr; } }
-footer { border-top: 1px solid var(--line); padding: 2.5rem 0 3rem; color: var(--muted); font-size: .9rem; }
-footer .row { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; }
-footer a { color: var(--muted); text-decoration: none; }
-footer a:hover { color: var(--text); }
-footer .unofficial { margin-top: 1.4rem; font-size: .78rem; line-height: 1.55; opacity: .7; }
+.end { text-align: center; padding: 150px 0 120px; }
+.end h2 { margin-bottom: 16px; }
+.end p { margin: 0 auto 34px; font-size: 19px; }
+footer { border-top: 1px solid var(--line); padding: 30px 0 50px; font-size: 14px; color: var(--muted); }
+footer .row { justify-content: space-between; gap: 14px 24px; }
+footer .links { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+footer a { color: var(--muted); }
+footer a:hover { color: var(--text); text-decoration: none; }
+footer .unofficial { margin-top: 20px; font-size: 12.5px; line-height: 1.55; color: #77778a; }
 
 /* language */
 [data-lang="en"] .ru, [data-lang="ru"] .en { display: none !important; }
 
 /* reveal */
-.rv { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.rv { opacity: 0; transform: translateY(20px); transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); }
 .rv.on { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } .shot, .btn { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } .btn { transition: none; } html { scroll-behavior: auto; } }
+
+@media (max-width: 1000px) { .tools { grid-template-columns: 1fr 1fr; } .trust { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 820px) {
+  header nav a.m { display: none; }
+  .games, .steps, .vs, .tools, .trust, .hws, .hws.n2 { grid-template-columns: 1fr; grid-auto-rows: auto; } .tools .wide { grid-column: auto; }
+  .game { min-height: 280px; padding: 24px; } .game h3 { font-size: 36px; }
+  section.wrap { padding-top: 90px; } .hero { padding-top: 70px; } .hero .lead { font-size: 18px; }
+  .tr { grid-template-columns: 1fr; } .tr .stats { flex-direction: row; } .stat { flex: 1 1 0; } .stat .n { font-size: 28px; }
+  .card { padding: 26px 22px; border-radius: 24px; } .faq { padding: 4px 22px; } .end { padding: 110px 0 90px; }
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Funky Launcher","url":"https://funkylauncher.com/","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11","downloadUrl":"https://funkylauncher.com/download/","image":"https://funkylauncher.com/assets/icon.png","license":"https://www.gnu.org/licenses/gpl-3.0.html","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"FunkyPlay","url":"https://funkylauncher.com/"}}
 </script>
 </head>
 <body data-lang="en">
-<div class="bg"></div>
 
 <header>
-  <div class="wrap bar">
-    <a class="logo" href="#top" aria-label="Funky Launcher"><img class="i" src="../assets/icon.png" alt=""><img class="w" src="../assets/wordmark.png" alt="Funky Launcher"></a>
-    <nav>
-      <a href="#how"><span class="en" data-e="nav.01">How it works</span></a>
-      <a href="#tools"><span class="en" data-e="nav.02">Tools</span></a>
-      <a href="#faq">FAQ</a>
-      <a class="en" href="/en/news/">News</a>
-      <a class="lang" href="/" hreflang="ru" lang="ru" id="lang">RU</a>
-      <a class="btn small" href="/en/download/" data-h="download"><span class="en" data-e="nav.03">Download</span></a>
-    </nav>
-  </div>
+  <a class="logo" href="#top" aria-label="Funky Launcher"><img src="../assets/v5/icon-tile.png" alt="" width="32" height="32">UNKY<i>LAUNCHER</i></a>
+  <nav>
+    <a class="m" href="#lists"><span class="en">Modlists</span></a>
+    <a class="m" href="#how"><span class="en" data-e="nav.01">How it works</span></a>
+    <a class="m" href="#tools"><span class="en" data-e="nav.02">Tools</span></a>
+    <a class="m" href="#faq"><span class="en">FAQ</span></a>
+    <a class="m ru" href="/novosti/">Новости</a><a class="m en" href="/en/news/">News</a>
+    <a class="lang" href="/" hreflang="ru" lang="ru" id="lang">RU</a>
+    <a class="btn s" href="/en/download/" data-h="download"><span class="en" data-e="nav.03">Download</span></a>
+  </nav>
 </header>
 
 <main id="top">
   <!-- 1. promise -->
   <section class="wrap hero">
-    <div>
-      <div class="kicker">FunkyPlay · <span class="en" data-e="hero.01">mods · modlists · tools</span></div>
-      <h1 class="head"><span class="en" data-e="hero.02">Game mods —<br><span class="grad">one button</span></span></h1>
-      <p class="lead"><span class="en" data-e="hero.03">Funky Launcher checks your game, downloads the mods and installs a ready modlist by itself. No "download, unpack, drop into the folder". Mods live in their own folder, and one button brings back the clean game.</span></p>
-      <a class="btn" href="/en/download/" data-h="download">⬇ <span class="en" data-e="hero.04">Download free</span></a>
-      <div class="note"><span class="en" data-e="hero.05">Windows 10/11 · no install · open source</span></div>
+    <div class="kicker"><span class="en" data-e="hero.01">A free launcher and modlists</span></div>
+    <h1><span class="en" data-e="hero.02">Games with mods.<br><span class="grad">Download, install, play.</span></span></h1>
+    <p class="lead"><span class="en" data-e="hero.03">Funky Launcher is about games with mods. Pick a game, install a ready modlist step by step and play. The launcher and the modlists are free.</span></p>
+    <div class="row">
+      <a class="btn" href="/en/download/" data-h="download"><span class="en" data-e="hero.04">Download free</span></a>
+      <a class="link" href="#how"><span class="en">How it works ›</span></a>
     </div>
-    <div class="art"><div class="shot rv"><img src="../assets/shot-hero.jpg" data-i="shot-hero" alt="Funky Launcher" width="1600" height="996"></div></div>
+    <p class="note"><span class="en">You need the game itself and the DLC listed for the modlist.</span><br><span class="en" data-e="hero.05">Windows 10/11 · no install · open source</span></p>
+    <div class="shot"><img src="../assets/v5/shot-home.jpg" data-i="shot-hero" alt="Funky Launcher" width="1600" height="964"></div>
   </section>
 
-  <!-- 2. pain → 3. solution -->
+  <!-- modlists: game big, modlist small (Funky); Cyberpunk not first; GTA V fourth, "Beta" -->
+  <section class="wrap" id="lists">
+    <h2 class="rv"><span class="en" data-e="lists.02">Four games. <span class="grad">One launcher.</span></span></h2>
+    <p class="sub rv"><span class="en" data-e="lists.01">Ready modlists. The launcher and the modlists are free.</span></p>
+    <div class="games">
+      <div class="game rv" style="background-image:url('assets/v5/game-starfield.jpg');background-position:45% 50%"><div><h3>Starfield</h3><small>Nova Nights</small><p><span class="en" data-e="lists.06">Hundreds of mods: ships, outposts, living cities.</span></p><span class="en"><a class="more" href="/en/nova-nights/">About the modlist ›</a></span></div></div>
+      <div class="game rv" style="background-image:url('assets/v5/game-fallout4.jpg');background-position:50% 55%"><div><h3>Fallout 4</h3><small>Atomic Nights</small><p><span class="en" data-e="lists.09">170+ mods in a vanilla+ style.</span></p><span class="en"><a class="more" href="/en/atomic-nights/">About the modlist ›</a></span></div></div>
+      <div class="game rv" style="background-image:url('assets/v5/game-cyberpunk.jpg');background-position:50% 30%"><div><h3>Cyberpunk 2077</h3><small>Neon Nights</small><p><span class="en" data-e="lists.04">Hundreds of mods: visuals and weather, a living city, apartments and cars.</span></p><span class="en"><a class="more" href="/en/neon-nights/">About the modlist ›</a></span></div></div>
+      <div class="game rv" style="background-image:url('assets/v5/game-gta.jpg');background-position:50% 20%"><span class="tag"><span class="en">Beta</span></span><div><h3>GTA V Enhanced</h3><small><span class="en">Beta modlist</span></small><p><span class="en" data-e="lists.08">Early version: driving, police, a living city; new visuals on High and Ultra. Story mode only, not for GTA Online.</span></p></div></div>
+    </div>
+    
+  </section>
+
+  <!-- how: three steps + the usual way -->
   <section class="wrap" id="how">
-    <div class="kicker rv"><span class="en" data-e="how.01">How it works</span></div>
-    <h2 class="head rv"><span class="en" data-e="how.02">An evening of guides <span class="grad">or one button</span></span></h2>
+    <h2 class="rv"><span class="en" data-e="how.02">Three steps <span class="grad">to the game.</span></span></h2>
+    <p class="sub rv"><span class="en" data-e="how.01">No more "download, unpack, copy into the folder".</span></p>
+    <div class="steps">
+      <div class="card rv"><div class="num">1</div><h4><span class="en">Download the launcher</span></h4><p><span class="en">One file. No installation needed.</span></p></div>
+      <div class="card rv"><div class="num">2</div><h4><span class="en">Pick a modlist</span></h4><p><span class="en">The launcher checks your game and free disk space.</span></p></div>
+      <div class="card rv"><div class="num">3</div><h4><span class="en">Press "Install"</span></h4><p><span class="en">In most modlists mods go into their own folder. Then press "Play".</span></p></div>
+    </div>
     <div class="vs">
-      <div class="rv">
+      <div class="card rv">
         <h3><span class="en" data-e="how.03">The usual way</span></h3>
         
         <ol class="en" data-e="how.04"><li>Find hundreds of mods and the right versions</li><li>Download, unpack, drop into the game folder</li><li>Find the mods your mods need</li><li>Install and configure a mod manager</li><li>The game won't start — hunt for what broke</li></ol>
       </div>
-      <div class="us rv">
+      <div class="card special rv">
         <h3>Funky Launcher</h3>
         
         <ol class="en" data-e="how.05"><li>Download the launcher</li><li>Pick a modlist in the library</li><li>Press Install — the launcher checks the game and sets everything up</li><li>Press Play</li></ol>
@@ -249,80 +249,44 @@ footer .unofficial { margin-top: 1.4rem; font-size: .78rem; line-height: 1.55; o
     </div>
   </section>
 
-  <!-- modlists -->
-  <section class="wrap" id="lists">
-    <div class="kicker rv"><span class="en" data-e="lists.01">Modlists</span></div>
-    <h2 class="head rv"><span class="en" data-e="lists.02">Different games. <span class="grad">One launcher</span></span></h2>
-    <div class="lists">
-      <div class="ml main rv">
-        <img class="pic" src="../assets/list-neon.jpg" data-i="list-neon" alt="" width="900" height="400" loading="lazy">
-        <span class="chip"><span class="en" data-e="lists.03">Available</span></span>
-        <div class="t">Neon Nights</div>
-        <p><span class="en" data-e="lists.04">Cyberpunk 2077 2.5 + Phantom Liberty. 400+ mods: new visuals and weather, a livelier Night City, apartments, hundreds of outfits, romances and cars. Russian or English modlist version.</span></p>
-        <span class="en"><a class="more" href="/en/neon-nights/">About the modlist →</a></span>
-      </div>
-      <div class="ml rv">
-        <img class="pic" src="../assets/list-starfield.jpg" data-i="list-starfield" alt="" width="900" height="400" loading="lazy">
-        <span class="chip"><span class="en" data-e="lists.03">Available</span></span>
-        <div class="t">Nova Nights</div>
-        <p><span class="en" data-e="lists.06">Starfield 1.16.244 + Shattered Space. 400+ mods: a handier interface, ship building, outposts, livelier cities, smarter enemies, a fresh look.</span></p>
-        <span class="en"><a class="more" href="/en/nova-nights/">About the modlist →</a></span>
-      </div>
-      <div class="ml rv">
-        <img class="pic" src="../assets/list-atomic.jpg" data-i="list-atomic" alt="" width="900" height="400" loading="lazy">
-        <span class="chip"><span class="en" data-e="lists.03">Available</span></span>
-        <div class="t">Atomic Nights</div>
-        <p><span class="en" data-e="lists.09">Fallout 4 1.11.240 + all 6 DLC. 180+ "vanilla+" mods: more beautiful, stable and handy. A new interface, settlements, quests and locations.</span></p>
-        <span class="en"><a class="more" href="/en/atomic-nights/">About the modlist →</a></span>
-      </div>
-      <div class="ml next rv">
-        <span class="chip soon"><span class="en" data-e="lists.05">In progress</span></span>
-        <div class="t">GTA V Enhanced</div>
-        <p><span class="en" data-e="lists.08">The next modlist. Which game comes after it — we decide together with the community.</span></p>
-      </div>
-      
-    </div>
-  </section>
-
   <!-- tools -->
   <section class="wrap" id="tools">
-    <div class="kicker rv"><span class="en" data-e="tools.01">Tools</span></div>
-    <h2 class="head rv"><span class="en" data-e="tools.02">Not just mods. <span class="grad">Free</span></span></h2>
+    <h2 class="rv"><span class="en" data-e="tools.02">Not just mods.</span></h2>
+    <p class="sub rv"><span class="en" data-e="tools.01">Tools for gaming and your PC — free too.</span></p>
     <div class="tools">
-      <div class="tool rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.2-5.1"/><path d="M19.5 3.5v4.2h-4.2"/></svg></div><h3><span class="en" data-e="tools.03">Save backup</span></h3><p><span class="en" data-e="tools.04">A copy of your saves before every launch, with one-click restore.</span></p></div>
-      <div class="tool rv"><div class="ic t3"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M13.5 2 5 13.5h5.2L9 22l9-12h-5.4z"/></svg></div><h3><span class="en" data-e="tools.05">Game mode</span></h3><p><span class="en" data-e="tools.06">Closes your browser, torrent client and other apps while you play, then starts them again.</span></p></div>
-      <div class="tool rv"><div class="ic t4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19.5 7"/></svg></div><h3><span class="en" data-e="tools.07">Can my PC run it?</span></h3><p><span class="en" data-e="tools.08">A PC check before you install: can it run the modlist, on which settings, and what to fix.</span></p></div>
-      <div class="tool rv"><div class="ic t2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><circle class="f" cx="12" cy="12" r="3.6"/></svg></div><h3><span class="en" data-e="tools.09">Recording mode</span></h3><p><span class="en" data-e="tools.10">A clean desktop for recording and streaming in one click.</span></p></div>
-      <div class="tool rv"><div class="ic c"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M7 4.5 19 12 7 19.5z"/></svg></div><h3>Funky <span class="en" data-e="tools.11">Player</span></h3><p><span class="en" data-e="tools.12">Step through any video frame by frame: save a frame, cut a clip from your game recording.</span></p></div>
-      <div class="tool rv"><div class="ic g"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="3.2"/><path d="M6.2 6.2l3.5 3.5M14.3 14.3l3.5 3.5M17.8 6.2l-3.5 3.5M9.7 14.3l-3.5 3.5"/></svg></div><h3>Funky <span class="en" data-e="tools.14">Help</span></h3><p><span class="en" data-e="tools.15">Won't install? Share access with one button and we'll fix it — only while the window is open.</span></p></div>
+      <div class="card special wide rv"><h4><span class="en" data-e="tools.07">Can my PC run it?</span></h4><p><span class="en" data-e="tools.08">A PC check before you install: can it run the modlist, on which settings, and what to fix.</span></p></div>
+      <div class="card rv"><h4><span class="en" data-e="tools.03">Save backup</span></h4><p><span class="en" data-e="tools.04">A copy of your saves before every launch, with one-click restore.</span></p></div>
+      <div class="card rv"><h4><span class="en" data-e="tools.05">Game mode</span></h4><p><span class="en" data-e="tools.06">Closes your browser, torrent client and other apps while you play, then starts them again.</span></p></div>
+      <div class="card rv"><h4><span class="en" data-e="tools.09">Recording mode</span></h4><p><span class="en" data-e="tools.10">A clean desktop for recording and streaming in one click.</span></p></div>
+      <div class="card rv"><h4>Funky <span class="en" data-e="tools.11">Player</span></h4><p><span class="en" data-e="tools.12">Step through any video frame by frame: save a frame, cut a clip from your game recording.</span></p></div>
+      <div class="card rv"><h4>Funky <span class="en" data-e="tools.14">Help</span></h4><p><span class="en" data-e="tools.15">Won't install? Share access with one button and we'll fix it — only while the window is open.</span></p></div>
+      <div class="card rv"><h4><span class="en">A clean game whenever you want</span></h4><p><span class="en">In most modlists mods sit apart, and one button cleans the game folder.</span></p></div>
     </div>
-    <div class="wide rv"><img src="../assets/shot-tools-crop.jpg" data-i="shot-tools" alt="Funky Launcher — tools" width="1600" height="572" loading="lazy"></div>
   </section>
 
-  <!-- 4–5. proof / why -->
+  <!-- trust -->
   <section class="wrap">
-    <div class="kicker rv"><span class="en" data-e="trust.01">Why you can trust it</span></div>
-    <h2 class="head rv"><span class="en" data-e="trust.02">Honest and <span class="grad">open</span></span></h2>
+    <h2 class="rv"><span class="en" data-e="trust.02">Honest and <span class="grad">open.</span></span></h2>
+    <p class="sub rv"><span class="en" data-e="trust.01">Why you can trust it</span></p>
     <div class="trust">
-      <div class="rv"><b><span class="en" data-e="trust.03">Open source</span></b><span><span class="en" data-e="trust.04">The whole launcher is on GitHub, and the .exe is built from that source code on GitHub's servers.</span></span></div>
-      <div class="rv"><b><span class="en" data-e="trust.05">Mods from Nexus</span></b><span><span class="en" data-e="trust.06">Downloaded from the authors' pages — nothing is re-uploaded.</span></span></div>
-      <div class="rv"><b><span class="en" data-e="trust.07">Clean game in one click</span></b><span><span class="en" data-e="trust.08">Mods live in their own folder; only a few small loader files (2–6, depending on the game) go into the game folder, and "Restore clean game" removes them.</span></span></div>
-      <div class="rv"><b><span class="en" data-e="trust.09">No data collected</span></b><span><span class="en" data-e="trust.10">The launcher sends no data about you or your PC.</span></span></div>
+      <div class="card rv"><b><span class="en" data-e="trust.03">Open source</span></b><span><span class="en" data-e="trust.04">The whole launcher is on GitHub, and the .exe is built from that source code on GitHub's servers.</span></span></div>
+      <div class="card rv"><b><span class="en" data-e="trust.05">Mods mostly from Nexus</span></b><span><span class="en" data-e="trust.06">Downloaded from the authors' pages — nothing is re-uploaded.</span></span></div>
+      <div class="card rv"><b><span class="en" data-e="trust.07">Clean game in one click</span></b><span><span class="en" data-e="trust.08">In Cyberpunk 2077, Starfield and Fallout 4 mods live in their own folder; only a few small helper files go into the game folder. In GTA V mods go straight into the game folder. “Restore clean game” removes what the launcher added.</span></span></div>
+      <div class="card rv"><b><span class="en" data-e="trust.09">No data collected</span></b><span><span class="en" data-e="trust.10">The launcher doesn't send data about you or your PC on its own — only what you choose to send: a report, a support message, a vote.</span></span></div>
     </div>
   </section>
 
-
-  <!-- 7. FAQ -->
+  <!-- FAQ -->
   <section class="wrap" id="faq">
-    <div class="kicker rv">FAQ</div>
-    <h2 class="head rv"><span class="en" data-e="faq.01">Frequently <span class="grad">asked</span></span></h2>
-    <div class="rv">
+    <h2 class="rv"><span class="en" data-e="faq.01">Frequently <span class="grad">asked.</span></span></h2>
+    <p class="sub rv"><span class="en">Quick answers.</span></p>
+    <div class="card faq rv">
       <details><summary><span class="en" data-e="faq.02">Is it really free?</span></summary><p><span class="en" data-e="faq.03">Yes. The launcher and all modlists are free, and so is support.</span></p></details>
       <details><summary><span class="en" data-e="faq.04">Do I need Nexus Premium?</span></summary><p><span class="en" data-e="faq.05">No. A free Nexus Mods account works — you press "Slow download" for each mod, and it takes longer. With Premium everything downloads by itself.</span></p></details>
       <details><summary><span class="en" data-e="faq.06">Windows says "Unknown publisher". Is it safe?</span></summary><p><span class="en" data-e="faq.07">The launcher isn't code-signed yet. The code is open on GitHub, the file is built from it on GitHub's servers, and you can check it against the checksum. Click "More info" → "Run anyway".</span></p></details>
-      <details><summary><span class="en" data-e="faq.08">What does the launcher do to my game folder?</span></summary><p><span class="en" data-e="faq.09">The modlist goes into its own folder. The launcher puts only a few small loader files into the game folder (6 for Cyberpunk 2077, 2 for Starfield and Fallout 4), because the mods need them to run. "Restore clean game" removes them.</span></p></details>
+      <details><summary><span class="en" data-e="faq.08">What does the launcher do to my game folder?</span></summary><p><span class="en" data-e="faq.09">In Cyberpunk 2077, Starfield and Fallout 4 the modlist goes into its own folder, and the launcher puts only a few small loader files into the game folder (6 for Cyberpunk 2077, 2 for Starfield and Fallout 4), because the mods need them to run. In GTA V mods go straight into the game folder, and the launcher records every file it adds. “Restore clean game” removes what the launcher added.</span></p></details>
       <details><summary><span class="en" data-e="faq.10">What if it doesn't start?</span></summary><p><span class="en" data-e="faq.11">Press "Make an error report" in the launcher and send it to <a href="https://t.me/FunkyLauncherBot">@FunkyLauncherBot</a> — we'll sort it out.</span></p></details>
-      <details><summary><span class="en" data-e="faq.12">Which games are next?</span></summary><p><span class="en" data-e="faq.13">Neon Nights (Cyberpunk 2077), Nova Nights (Starfield) and Atomic Nights (Fallout 4) are out, GTA V Enhanced is in progress.</span></p></details>
+      <details><summary><span class="en" data-e="faq.12">Which games are next?</span></summary><p><span class="en" data-e="faq.13">Neon Nights (Cyberpunk 2077), Nova Nights (Starfield) and Atomic Nights (Fallout 4) are out, GTA V Enhanced is in beta.</span></p></details>
     </div>
   </section>
 
@@ -331,12 +295,6 @@ footer .unofficial { margin-top: 1.4rem; font-size: .78rem; line-height: 1.55; o
     <div class="kicker rv"><span class="en">Help</span></div>
     <h2 class="head rv"><span class="en">How to install <span class="grad">mods</span></span></h2>
     <div class="hws n3">
-      <div class="hw rv">
-        <div class="g">Cyberpunk 2077</div>
-        <div class="m">Neon Nights</div>
-        
-        <ul class="en"><li><a href="/en/how-to-install-cyberpunk-2077-mods/">How to install mods</a></li><li><a href="/en/cyberpunk-2077-crashing-with-mods/">If the game crashes</a></li></ul>
-      </div>
       <div class="hw rv">
         <div class="g">Starfield</div>
         <div class="m">Nova Nights</div>
@@ -349,24 +307,30 @@ footer .unofficial { margin-top: 1.4rem; font-size: .78rem; line-height: 1.55; o
         
         <ul class="en"><li><a href="/en/how-to-install-fallout-4-mods/">How to install mods</a></li><li><a href="/en/fallout-4-crashing-with-mods/">If the game crashes</a></li></ul>
       </div>
+      <div class="hw rv">
+        <div class="g">Cyberpunk 2077</div>
+        <div class="m">Neon Nights</div>
+        
+        <ul class="en"><li><a href="/en/how-to-install-cyberpunk-2077-mods/">How to install mods</a></li><li><a href="/en/cyberpunk-2077-crashing-with-mods/">If the game crashes</a></li></ul>
+      </div>
     </div>
     
     <div class="en"><p class="hwc">General: <a href="/en/how-to-install-a-modlist/">How to install a modlist</a> · <a href="/en/how-to-remove-mods/">How to remove mods</a> · <a href="/en/faq/">Questions and answers</a></p></div>
   </section>
 <!-- help:end -->
 
-  <!-- 8. final -->
-  <section class="wrap final">
-    <h2 class="head rv"><span class="en" data-e="final.01">Enough guides. <span class="grad">Play</span></span></h2>
+  <!-- final -->
+  <section class="wrap end">
+    <h2 class="rv"><span class="en" data-e="final.01">Enough guides. <span class="grad">Time to play.</span></span></h2>
     <p class="rv"><span class="en" data-e="final.02">Download Funky Launcher and install your first modlist tonight.</span></p>
-    <a class="btn rv" href="/en/download/" data-h="download">⬇ <span class="en" data-e="final.03">Download free</span></a>
+    <a class="btn rv" href="/en/download/" data-h="download"><span class="en" data-e="final.03">Download free</span></a>
   </section>
 </main>
 
 <footer>
   <div class="wrap row">
     <div>© 2026 FunkyPlay · Funky Launcher · GPL-3.0</div>
-    <div style="display:flex;gap:1.4rem;flex-wrap:wrap">
+    <div class="links">
       <a href="https://github.com/FunkyPlay/FunkyLauncher" data-h="github">GitHub</a>
       
       <a class="en" href="https://t.me/FunkyLauncher" data-h="telegram-en">Telegram</a>
@@ -380,7 +344,7 @@ footer .unofficial { margin-top: 1.4rem; font-size: .78rem; line-height: 1.55; o
       <a href="../legal.html"><span class="en" data-e="footer.02">Legal</span></a>
     </div>
   </div>
-  <p class="wrap unofficial"><span class="en">Funky Launcher is an independent, unofficial project. It is not affiliated with or endorsed by any game publisher or developer, or by Nexus Mods or Wabbajack. All game names and trademarks belong to their respective owners.</span></p>
+  <p class="wrap unofficial"><span class="en">Funky Launcher is an independent, unofficial app; the modlists are fan-made. They are not approved or endorsed by CD PROJEKT RED, Bethesda Game Studios, Bethesda Softworks, ZeniMax Media, Rockstar Games, Take-Two Interactive, Nexus Mods or Wabbajack. All game names and trademarks belong to their owners. Mods belong to their authors. Cyberpunk 2077 is a trademark of CD PROJEKT S.A. Starfield, Fallout and Bethesda are trademarks of the ZeniMax group of companies.</span></p>
 </footer>
 
 <script>
