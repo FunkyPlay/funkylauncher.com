@@ -7,7 +7,7 @@
   var STORE = 'fl_support_v1';
   var EN = (document.documentElement.lang || '').slice(0, 2) === 'en';
   var T = EN ? {
-    btn: 'Support', title: 'Funky Launcher support', hello: 'Ask about the launcher or a modlist — we reply here, usually within a day. Keep this page or come back later: replies are saved in this browser.',
+    btn: 'Support', title: 'Funky Launcher support', hello: 'Ask about the launcher or a modlist — we reply here, usually within a day. Keep this page or come back later: replies are saved in this browser. Replies may come from an AI assistant.',
     ph: 'Your message…', send: 'Send', attach: 'Screenshot', close: 'Close',
     consent: 'We will receive your message, a screenshot (if you attach one) and a random ID saved in this browser — only to reply to you. Data is stored on our server in Germany: screenshots for 90 days, messages and replies for 12 months after your last contact. Don\'t send passwords or personal documents. You can delete your data at any time with the button below or by writing "delete my data" — we will do it within 10 working days.',
     ok: 'Got it', more: 'Privacy policy', policy: '/legal.html#support-chat-site-en',
@@ -17,7 +17,7 @@
     file: 'File', fileBad: 'Only PNG or JPG up to 10 MB.', sending: 'Sending…',
     e429: 'Too many messages. Please try again in an hour.', eNet: 'No connection to the support server. Try again a bit later.', eGen: 'Could not send. Try again a bit later.'
   } : {
-    btn: 'Поддержка', title: 'Поддержка Funky Launcher', hello: 'Спросите про лаунчер или сборку — ответим здесь, обычно в течение дня. Можно закрыть страницу и вернуться позже: переписка сохраняется в этом браузере.',
+    btn: 'Поддержка', title: 'Поддержка Funky Launcher', hello: 'Спросите про лаунчер или сборку — ответим здесь, обычно в течение дня. Можно закрыть страницу и вернуться позже: переписка сохраняется в этом браузере. Отвечать может ИИ-помощник.',
     ph: 'Ваше сообщение…', send: 'Отправить', attach: 'Скриншот', close: 'Закрыть',
     consent: 'Мы получим ваш текст, скриншот (если приложите) и случайный номер, сохранённый в этом браузере, — только чтобы ответить вам. Данные хранятся на нашем сервере в Германии: скриншоты 90 дней, сообщения и ответы 12 месяцев после последнего обращения. Не отправляйте пароли и личные документы. Удалить данные можно в любой момент кнопкой ниже или написав «удалить мои данные» — сделаем за 10 рабочих дней.',
     ok: 'Понятно', more: 'Политика конфиденциальности', policy: '/legal.html#support-chat-site',
