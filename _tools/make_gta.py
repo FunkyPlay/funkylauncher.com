@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_modlists as M  # noqa: E402
 
 SRC = os.path.expanduser(r"~\OneDrive\Рабочий стол\CLAUDE\Моддинг\Контент\Страница GTA V (бета) и вопросы — RU и EN (02.12).md")
-SLUG, NAME, GAME, IMG = "gta-v", "GTA V Enhanced", "Grand Theft Auto V Enhanced", "v5/game-gta.jpg"
+SLUG, NAME, GAME, IMG = "gta-v", "GTA V Enhanced", "Grand Theft Auto V Enhanced", "ml-gta.jpg"  # frame from Design 02.12
 KEYS = {"ru": ("Заголовок вкладки", "Описание", "Бейдж", "Подзаголовок", "Под кнопкой", "Мелко", "Другие сборки"),
         "en": ("Tab title", "Description", "Badge", "Subtitle", "Under the button", "Fine print", "Other modlists")}
 
@@ -81,8 +81,9 @@ def build(md):
         page = page.replace(f'content="{e(u["title"].format(n=NAME, g=GAME))}"', f'content="{e(title)}"')
         page = page.replace(f'<div class="badge">{e(u["badge"])}</div>', f'<div class="badge">{e(badge)}</div>')
         page = page.replace(f'<p class="sub">{e(u["sub"].format(g=GAME))}</p>', f'<p class="sub">{e(sub)}</p>')
-        page = page.replace(f'alt="{e(NAME)} — {e(GAME)}" width="1600" height="900"', f'alt="" width="1280" height="720"')
+        page = page.replace(f'alt="{e(NAME)} — {e(GAME)}" width="1600" height="900"', f'alt="" width="1600" height="900"')
         page = page.replace(".small {", "h3 { font-size: 1.05rem; margin: 1.1rem 0 .3rem; }\n.small {", 1)
+        page = page.replace("http://www.dev-c.com/", "https://www.dev-c.com/")
         M.write(f"{SLUG}/index.html" if lang == "ru" else f"en/{SLUG}/index.html", page)
 
 
