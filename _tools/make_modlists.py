@@ -115,6 +115,7 @@ ul { margin-left: 1.3rem; }
 .free { font-size: .92rem; margin-top: 0; }
 .others { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; margin-top: .4rem; }
 .gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.vid { margin-top: .9rem; font-weight: 600; }
 .gal img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
 .gal:focus-visible, .gal a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; border-radius: 12px; }
 @media (max-width: 640px) { .gal { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 86%; overflow-x: auto;
@@ -159,6 +160,13 @@ GALLERY = {
                                  ("Взрыв вдалеке", "A distant explosion")]),
 }
 
+# Published videos, RU / EN (Social 02.12). A plain link, not an embed: the page loads nothing from YouTube by itself.
+VIDEO = {
+    "nova-nights": ("https://youtu.be/fowCyq6HQX4", "https://youtube.com/shorts/ubkTjITZkew"),
+    "neon-nights": ("https://youtu.be/fV1Kl6o7K7o", "https://youtube.com/shorts/EQ3I9orUWiE"),
+    "atomic-nights": ("https://youtube.com/shorts/C5JDkKOFfsg", "https://youtube.com/shorts/-5NKgOyjVMA"),
+}
+
 
 def gallery(lang, slug) -> str:
     if slug not in GALLERY:
@@ -168,7 +176,8 @@ def gallery(lang, slug) -> str:
     title = ("Как выглядит сборка", "How the modlist looks")[i]
     items = "".join(f'<a href="/assets/gallery/{name}-{n}.jpg"><img src="/assets/gallery/{name}-{n}.jpg" alt="{html.escape(a[i])}" '
                     f'width="1600" height="900" loading="lazy"></a>' for n, a in enumerate(alts, 1))
-    return f'  <h2>{title}</h2>\n  <div class="gal" tabindex="0" role="group" aria-label="{title}">{items}</div>\n'
+    return (f'  <h2>{title}</h2>\n  <div class="gal" tabindex="0" role="group" aria-label="{title}">{items}</div>\n'
+            f'  <p class="vid"><a href="{VIDEO[slug][i]}" rel="noopener">{("▶ Смотреть ролик на YouTube", "▶ Watch the video on YouTube")[i]}</a></p>\n')
 
 
 def ld(lang, url, name, game, img, short) -> str:
