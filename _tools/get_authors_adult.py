@@ -1,22 +1,50 @@
-import json,sys,time,urllib.request
-sys.path.insert(0,'_tools'); import make_authors as A
-Q="query($ids:[CompositeDomainWithIdInput!]!){legacyModsByDomain(ids:$ids){nodes{modId name adultContent game{domainName}}}}"
-ids=set(); F='C:/Dev/fl-rc-0126/addons/'
-for k,_,_ in A.GAMES:
-    ab=json.load(open(F+k+'-about.json',encoding='utf-8'))['mods']
-    for m in json.load(open(F+k+'-main.json',encoding='utf-8'))['mods']:
-        n=m.get('nexus') or {}; i=ab.get(m['modFolder'],{}).get('nexusModId') or n.get('modId')
-        if i and n.get('game'): ids.add((n['game'],int(i)))
-ids=sorted(ids); got={}
-for i in range(0,len(ids),20):
-    b=json.dumps({'query':Q,'variables':{'ids':[{'gameDomain':g,'modId':m} for g,m in ids[i:i+20]]}}).encode()
-    r=urllib.request.Request('https://api.nexusmods.com/v2/graphql',b,{'Content-Type':'application/json','User-Agent':'FunkyLauncher-tools'})
-    d=json.load(urllib.request.urlopen(r,timeout=60))
-    if d.get('errors'): sys.exit(d['errors'])
-    for n in d['data']['legacyModsByDomain']['nodes']: got[n['game']['domainName'],n['modId']]=(n['adultContent'],n['name'])
-    time.sleep(.5)
-adult=sorted(k for k,v in got.items() if v[0]); miss=[k for k in ids if k not in got]
-print('модов',len(ids),'получено',len(got),'18+',len(adult),'не нашлось',miss)
-for k in adult: print('  ',k,got[k][1])
-print('контроль 14896/7822/7833:',[got.get(('cyberpunk2077',x)) for x in (14896,7822,7833)])
-json.dump({'checked':'2026-12-02','adult':[f'{g}/{m}' for g,m in adult],'unknown':[f'{g}/{m}' for g,m in miss]},open('_tools/authors_adult.json','w',encoding='utf-8',newline='\n'),indent=1)
+"""The "adult content" mark of the mods in our modlists, kept in authors_adult.json (Legal 02.12.2026).
+Run before rebuilding the "Mod authors" page:  python _tools/get_authors_adult.py <folder with the launcher's addons>
+Public Nexus API (GraphQL v2, no key), by hand only: not a scheduled task (Legal). Asks only about mods that are not
+in the file yet; a mod not in the file is not shown on the page.
+"""
+import json
+import os
+import sys
+import time
+import urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import make_authors as A  # noqa: E402
+
+Q = ("query($ids:[CompositeDomainWithIdInput!]!){legacyModsByDomain(ids:$ids){nodes{modId adultContent game{domainName}}}}")
+
+
+def wanted(folder):
+    out = set()
+    for key, _, _ in A.GAMES:
+        about = json.load(open(os.path.join(folder, f"{key}-about.json"), encoding="utf-8"))["mods"]
+        for m in json.load(open(os.path.join(folder, f"{key}-main.json"), encoding="utf-8"))["mods"]:
+            p = A.page_id(m, about.get(m.get("modFolder", ""), {}))
+            if p:
+                out.add(p)
+    return out
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        sys.exit("нужна папка addons лаунчера")
+    data, all_ids = A.ADULT, wanted(sys.argv[1])
+    new = sorted(all_ids - set(data["adult"]) - set(data["ok"]))
+    for i in range(0, len(new), 20):  # the API answers about at most 20 mods at a time
+        ids = [{"gameDomain": x.split("/")[0], "modId": int(x.split("/")[1])} for x in new[i:i + 20]]
+        req = urllib.request.Request("https://api.nexusmods.com/v2/graphql", json.dumps({"query": Q, "variables": {"ids": ids}}).encode(),
+                                     {"Content-Type": "application/json", "User-Agent": "FunkyLauncher-tools"})
+        d = json.load(urllib.request.urlopen(req, timeout=60))
+        if d.get("errors"):
+            sys.exit(str(d["errors"]))
+        for n in d["data"]["legacyModsByDomain"]["nodes"]:
+            data["adult" if n["adultContent"] else "ok"].append(f"{n['game']['domainName']}/{n['modId']}")
+        time.sleep(0.5)
+    for k in ("adult", "ok"):
+        data[k] = sorted(set(data[k]))
+    data["checked"] = time.strftime("%Y-%m-%d") if new else data["checked"]
+    with open(A.ADULT_FILE, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(data, f, indent=0)
+    left = sorted(all_ids - set(data["adult"]) - set(data["ok"]))
+    print(f"модов {len(all_ids)}, спрошено новых {len(new)}, 18+ в файле {len(data['adult'])}, без ответа (на странице не будет): {left}")

@@ -23,8 +23,9 @@ HIDDEN = {"cdpr and me", "crash and many others", "dear modding fo4 and doubleyo
           "matilija with a special thanks for inspiration from ljtiger69 and derekm17x and jmpz11 and edgiestswing23 without which this wouldnt be possible"}
 # and the nicknames removed on request, lower case, go here too (Legal: within 10 working days)
 # Legal 02.12: 18+ is hidden by the "adult content" mark of the mod's Nexus page (public API, saved 02.12 in authors_adult.json;
-# refresh it before every rebuild) and, as a second net, by words in the name
-ADULT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "authors_adult.json"), encoding="utf-8"))
+# get_authors_adult.py before every rebuild; a mod that is not in the file is not shown) and, as a second net, by words in the name
+ADULT_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "authors_adult.json")
+ADULT = json.load(open(ADULT_FILE, encoding="utf-8"))
 ADULT_WORDS = re.compile(r"lingerie|nude|naked|nsfw|sex|porn|erotic|topless|strip|adult|обнаж|эрот", re.I)
 TAIL = re.compile(r"\s+\d{3,6}(?:\s+v?[\w.]+)?\s+20\d\d$")  # "Name 30777 2.0.1 2026" -> "Name"
 SLUG = "mod-authors"
@@ -90,8 +91,16 @@ JS = """
 """
 
 
+def page_id(m, about):
+    """"cyberpunk2077/11398" — the mod's page, as in authors_adult.json."""
+    nx = m.get("nexus") or {}
+    mod_id = about.get("nexusModId") or nx.get("modId")
+    return f"{nx['game']}/{mod_id}" if mod_id and nx.get("game") else ""
+
+
 def collect(folder):
     people = {}  # lower-case nick -> {"nick", "id", "mods": [(game, short, title, url)]}
+    ok = set(ADULT["ok"])
     skipped = {"hidden": 0, "adult": 0, "no author": 0}
     for key, game, short in GAMES:
         load = lambda kind: json.load(open(os.path.join(folder, f"{key}-{kind}.json"), encoding="utf-8"))["mods"]  # noqa: E731
@@ -105,9 +114,7 @@ def collect(folder):
             if a.get("hidden"):
                 skipped["hidden"] += 1
                 continue
-            nx = m.get("nexus") or {}
-            page_id = f"{nx.get('game')}/{a.get('nexusModId') or nx.get('modId')}"
-            if page_id in ADULT["adult"] or page_id in ADULT["unknown"] or m.get("adultOnNexus") or ADULT_WORDS.search(f):
+            if page_id(m, a) not in ok or m.get("adultOnNexus") or ADULT_WORDS.search(f):
                 skipped["adult"] += 1
                 continue
             names = [x.strip() for x in a.get("authors") or ([a["author"]] if a.get("author") else []) if x.strip()]
