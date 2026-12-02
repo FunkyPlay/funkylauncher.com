@@ -114,6 +114,11 @@ ul { margin-left: 1.3rem; }
 .btn:focus-visible, a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
 .free { font-size: .92rem; margin-top: 0; }
 .others { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; margin-top: .4rem; }
+.gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.gal img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+.gal:focus-visible, .gal a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; border-radius: 12px; }
+@media (max-width: 640px) { .gal { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 86%; overflow-x: auto;
+  scroll-snap-type: x mandatory; padding-bottom: 8px; } .gal a { scroll-snap-align: start; } }
 .small { font-size: .8rem; opacity: .8; margin-top: 2.5rem; }"""
 
 # Telegram news channels (Design, agreed with Funky 01.12.2026): RU @FunkyPlayTV, EN @FunkyLauncher.
@@ -145,6 +150,27 @@ def tg_line(lang) -> str:
     return f'  <p class="tgline">{line} <a href="{href}" rel="noopener">{handle}</a></p>'
 
 
+# "How the modlist looks": three frames per page (Design 02.12; frames: Моддинг\Сайт\Кадры для страниц (02.12))
+GALLERY = {
+    "nova-nights": ("nova", [("Неон", "Neon"), ("Неон ночью", "Neon at night"), ("Корабль в космосе", "A ship in space")]),
+    "neon-nights": ("neon", [("Найт-Сити ночью", "Night City at night"), ("Найт-Сити под дождём", "Night City in the rain"),
+                             ("Найт-Сити, мокрые улицы", "Night City, wet streets")]),
+    "atomic-nights": ("atomic", [("Содружество", "The Commonwealth"), ("Содружество днём", "The Commonwealth by day"),
+                                 ("Взрыв вдалеке", "A distant explosion")]),
+}
+
+
+def gallery(lang, slug) -> str:
+    if slug not in GALLERY:
+        return ""
+    name, alts = GALLERY[slug]
+    i = 0 if lang == "ru" else 1
+    title = ("Как выглядит сборка", "How the modlist looks")[i]
+    items = "".join(f'<a href="/assets/gallery/{name}-{n}.jpg"><img src="/assets/gallery/{name}-{n}.jpg" alt="{html.escape(a[i])}" '
+                    f'width="1600" height="900" loading="lazy"></a>' for n, a in enumerate(alts, 1))
+    return f'  <h2>{title}</h2>\n  <div class="gal" tabindex="0" role="group" aria-label="{title}">{items}</div>\n'
+
+
 def ld(lang, url, name, game, img, short) -> str:
     import json
     return json.dumps({
@@ -167,7 +193,7 @@ def page(lang, slug, name, game, img, short, body) -> str:
     content = re.sub(r"  <p>([^\n]*?(?:неофициальная|unofficial)[^\n]*)</p>\s*$", r'  <p class="small">\1</p>', content)
     cta = (f'  <div class="cta"><a class="btn" href="{u["btn_href"]}">{e(u["btn"])}</a>\n'
            f'  <p class="free">{e(u["free"])}</p></div>')
-    content = content.replace("  <h2>", cta + "\n  <h2>", 1) if "<h2>" in content else content + "\n" + cta
+    content = content.replace("  <h2>", cta + "\n" + gallery(lang, slug) + "  <h2>", 1) if "<h2>" in content else content + "\n" + cta
     title = u["title"].format(n=name, g=game)
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
