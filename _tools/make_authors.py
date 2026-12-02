@@ -16,20 +16,29 @@ from make_modlists import ROOT, SITE, write  # noqa: E402,F401
 import v5  # noqa: E402
 
 GAMES = [("starfield", "Starfield", "SF"), ("fallout4", "Fallout 4", "FO4"), ("neon-nights", "Cyberpunk 2077", "CP")]  # Cyberpunk not first (Funky)
-HIDDEN = set()  # nicknames removed on request, lower case (Legal: within 10 working days)
+# Legal 02.12: lines that are not one clear name (they were not split by hand) stay off the page, like a removal request
+HIDDEN = {"cdpr and me", "crash and many others", "dear modding fo4 and doubleyouc", "nox and mrbill61 - with tpmg",
+          "haplessaccreditation ghostfc3s and tenhats", "brandoman neeher and cdante", "nova and friends",
+          "downfallnemesis and the great community", "thuggysmurf recluse and formado721",
+          "matilija with a special thanks for inspiration from ljtiger69 and derekm17x and jmpz11 and edgiestswing23 without which this wouldnt be possible"}
+# and the nicknames removed on request, lower case, go here too (Legal: within 10 working days)
+# Legal 02.12: 18+ is hidden by the "adult content" mark of the mod's Nexus page (public API, saved 02.12 in authors_adult.json;
+# refresh it before every rebuild) and, as a second net, by words in the name
+ADULT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "authors_adult.json"), encoding="utf-8"))
+ADULT_WORDS = re.compile(r"lingerie|nude|naked|nsfw|sex|porn|erotic|topless|strip|adult|обнаж|эрот", re.I)
 TAIL = re.compile(r"\s+\d{3,6}(?:\s+v?[\w.]+)?\s+20\d\d$")  # "Name 30777 2.0.1 2026" -> "Name"
 SLUG = "mod-authors"
 T = {
     "ru": {"title": "Авторы модов | Funky Launcher", "desc": "Авторы модов из сборок Funky Launcher: ник, игра, моды и ссылки на страницы модов.",
            "sub": "Авторы модов из наших сборок. Сборки стоят на их работе — спасибо им.", "all": "Все игры",
            "find": "Найти автора или мод", "none": "Никого не нашли.", "more": "Все моды автора", "page": "Страница автора ↗", "mod": "Страница мода ↗",
-           "ask": "Вопрос об авторах или своём моде: support@funkylauncher.com",
+           "ask": "Это твой мод? Вопросы и просьбы убрать — support@funkylauncher.com",
            "fine": "Список составлен по модам из наших сборок. Присутствие в нём не означает, что автор сотрудничает с FunkyPlay "
                    "или одобряет лаунчер и сборки. Исправить или убрать запись: privacy@funkylauncher.com."},
     "en": {"title": "Mod authors | Funky Launcher", "desc": "Authors of the mods in the Funky Launcher modlists: name, game, mods and links to the mod pages.",
            "sub": "Mod authors from our modlists. The modlists stand on their work — thank you.", "all": "All games",
            "find": "Find an author or a mod", "none": "No one found.", "more": "All the author's mods", "page": "Author's page ↗", "mod": "Mod page ↗",
-           "ask": "A question about the authors or your mod: support@funkylauncher.com",
+           "ask": "Is it your mod? Questions and removal requests — support@funkylauncher.com",
            "fine": "This list is based on the mods in our modlists. Being listed does not mean the author works with FunkyPlay "
                    "or endorses the launcher or the modlists. To correct or remove an entry: privacy@funkylauncher.com."},
 }
@@ -96,7 +105,9 @@ def collect(folder):
             if a.get("hidden"):
                 skipped["hidden"] += 1
                 continue
-            if m.get("adultOnNexus"):
+            nx = m.get("nexus") or {}
+            page_id = f"{nx.get('game')}/{a.get('nexusModId') or nx.get('modId')}"
+            if page_id in ADULT["adult"] or page_id in ADULT["unknown"] or m.get("adultOnNexus") or ADULT_WORDS.search(f):
                 skipped["adult"] += 1
                 continue
             names = [x.strip() for x in a.get("authors") or ([a["author"]] if a.get("author") else []) if x.strip()]
@@ -166,6 +177,7 @@ def page(lang, people, total):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(t['title'])}</title>
 <meta name="description" content="{e(t['desc'])}">
+<meta name="robots" content="noindex">
 <link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="ru" href="{SITE}/{SLUG}/">
 <link rel="alternate" hreflang="en" href="{SITE}/en/{SLUG}/">
