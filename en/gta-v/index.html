@@ -51,6 +51,12 @@ ul { margin-left: 1.3rem; }
 .btn:focus-visible, a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
 .free { font-size: .92rem; margin-top: 0; }
 .others { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; margin-top: .4rem; }
+.gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.vid { margin-top: .9rem; font-weight: 600; }
+.gal img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+.gal:focus-visible, .gal a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; border-radius: 12px; }
+@media (max-width: 640px) { .gal { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 86%; overflow-x: auto;
+  scroll-snap-type: x mandatory; padding-bottom: 8px; } .gal a { scroll-snap-align: start; } }
 h3 { font-size: 1.05rem; margin: 1.1rem 0 .3rem; }
 .small { font-size: .8rem; opacity: .8; margin-top: 2.5rem; }
 </style>
@@ -71,7 +77,7 @@ h3 { font-size: 1.05rem; margin: 1.1rem 0 .3rem; }
   <ul>
     <li>Game: Grand Theft Auto V Enhanced, version 1.0.1158.16. Story mode only: do not go into GTA Online with mods.</li>
     <li>Versions: Standard, High, Ultra (the difference is below).</li>
-    <li>Mods in the launcher: Standard — 26+, High — 33+, Ultra — 40+. These are the mods the launcher installs by default; what you install yourself or what is offered only as a link is not counted. The number grows with updates.</li>
+    <li>Mods in the launcher: Standard — 32+, High — 40+, Ultra — 47+. These are the mods the launcher installs by default; what you install yourself or what is offered only as a link is not counted. The number grows with updates.</li>
     <li>You need: the game in this version, a free Nexus Mods account, Script Hook V (from the author's site). High and Ultra also need NaturalVision Enhanced.</li>
     <li>Status: beta. Found a bug? Press "Report a flaw" in the launcher.</li>
   </ul>
@@ -82,6 +88,7 @@ h3 { font-size: 1.05rem; margin: 1.1rem 0 .3rem; }
   <p>🔊 <b>Sound.</b> New gunfire and street sounds.</p>
   <p>⏩ <b>Quick start.</b> Straight into the story, no intro clips.</p>
   <p>🚗 <b>Cars.</b> Turn signals, the Benny's workshop (in High and Ultra; not in Standard yet).</p>
+  <p>🏠 <b>Places to live.</b> SPA II in High and Ultra: apartments, mansions, nightclubs and an office. Standard does not have them.</p>
   <p>🎨 <b>Visuals.</b> NaturalVision Enhanced in High and Ultra; Ultra adds a ReShade preset.</p>
   <h2>Standard, High or Ultra</h2>
   <ul>
@@ -100,7 +107,7 @@ h3 { font-size: 1.05rem; margin: 1.1rem 0 .3rem; }
   <h2>What is not right yet in the beta</h2>
   <ul>
     <li><b>The manual NaturalVision Enhanced step</b> (High and Ultra) is the weakest spot. The launcher shows what to paste and where, and checks the result. Without this step some cars, the Benny's workshop and new pedestrians will not appear.</li>
-    <li><b>Standard has no Benny's workshop.</b> Without NaturalVision Enhanced the game hangs on loading with it, so we have not included it yet.</li>
+    <li><b>Standard has no Benny's workshop and no SPA II.</b> Without NaturalVision Enhanced the game hangs on loading with it, so we have not included it yet.</li>
     <li><b>There are no gore mods in the modlist.</b></li>
     <li><b>After a game update the mods stop working</b> until a new version of Script Hook V comes out. Better not to update the game; we do not promise dates.</li>
     <li>We tested on one PC (a 2560×1440 screen) and have not tried other hardware.</li>
@@ -135,6 +142,7 @@ h3 { font-size: 1.05rem; margin: 1.1rem 0 .3rem; }
     <li>Ped Damage Overhaul V — HJ and fitfondue, <a href="https://www.nexusmods.com/gta5enhanced/mods/69" rel="noopener">https://www.nexusmods.com/gta5enhanced/mods/69</a></li>
     <li>Script Hook V — Alexander Blade, <a href="https://www.dev-c.com/gtav/scripthookv/" rel="noopener">https://www.dev-c.com/gtav/scripthookv/</a></li>
     <li>NaturalVision Enhanced — Razed Mods, <a href="https://www.razedmods.com/gtavenhanced" rel="noopener">https://www.razedmods.com/gtavenhanced</a></li>
+    <li>SPA II — Teamhimes and Im Not MentaL, <a href="https://www.nexusmods.com/gta5enhanced/mods/1632" rel="noopener">https://www.nexusmods.com/gta5enhanced/mods/1632</a></li>
   </ul>
   <p>Ultra adds the "NVE Enhanced - Realistic Reshade Preset" (<a href="https://www.nexusmods.com/gta5enhanced/mods/327" rel="noopener">https://www.nexusmods.com/gta5enhanced/mods/327</a>, ZoomAG) and ReShade effect sets: SweetFX (CeeJay.dk), prod80 effects (prod80 / Bas Veth), qUINT (Pascal Gilcher), Clarity (Ioxa), PPFX Bloom (Pascal Matthäus / Euda) and the standard ReShade effects (crosire and contributors). Players download these files from the authors' GitHub; we do not store them. The full list of mods is in the launcher.</p>
   <p class="small">Mods are downloaded on your PC from the authors' pages — mostly Nexus Mods, some from GitHub and the authors' sites; we do not store or re-upload them. Please support the authors with an Endorse on Nexus. GTA V Enhanced is an unofficial fan modlist. It is not approved or endorsed by Rockstar Games or Take-Two Interactive. Grand Theft Auto and Rockstar Games are trademarks of Take-Two Interactive Software, Inc. Names belong to their owners. Mods belong to their authors.</p>

@@ -23,6 +23,8 @@ LISTS = [  # slug, md heading name, game (RU, EN), big image
     ("atomic-nights", "ATOMIC NIGHTS", "Atomic Nights", ("Fallout 4", "Fallout 4"), "ml-atomic.jpg"),
 ]
 
+BETA = ("gta-v", "GTA V Enhanced")  # built by make_gta.py; here only the link in "Other modlists"
+
 UI = {
     "ru": {"badge": "Доступно в Funky Launcher", "sub": "сборка модов для {g}", "btn": "Скачать Funky Launcher",
            "btn_href": "/download/", "free": "Лаунчер бесплатный. Сборку выбираешь в библиотеке лаунчера.",
@@ -196,7 +198,7 @@ def ld(lang, url, name, game, img, short) -> str:
 def page(lang, slug, name, game, img, short, body) -> str:
     u, e = UI[lang], html.escape
     url = f"{SITE}{u['prefix']}{slug}/"
-    others = " ".join(f'<a href="{u["prefix"]}{s}/">{n}</a>' for s, _, n, _, _ in LISTS if s != slug)
+    others = " ".join(f'<a href="{u["prefix"]}{s}/">{n}</a>' for s, n in [(x[0], x[2]) for x in LISTS] + [BETA] if s != slug)
     content = render(body)
     # the last paragraph is the disclaimer: show it small
     content = re.sub(r"  <p>([^\n]*?(?:неофициальная|unofficial)[^\n]*)</p>\s*$", r'  <p class="small">\1</p>', content)

@@ -51,6 +51,12 @@ ul { margin-left: 1.3rem; }
 .btn:focus-visible, a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
 .free { font-size: .92rem; margin-top: 0; }
 .others { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; margin-top: .4rem; }
+.gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.vid { margin-top: .9rem; font-weight: 600; }
+.gal img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+.gal:focus-visible, .gal a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; border-radius: 12px; }
+@media (max-width: 640px) { .gal { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 86%; overflow-x: auto;
+  scroll-snap-type: x mandatory; padding-bottom: 8px; } .gal a { scroll-snap-align: start; } }
 h3 { font-size: 1.05rem; margin: 1.1rem 0 .3rem; }
 .small { font-size: .8rem; opacity: .8; margin-top: 2.5rem; }
 </style>
@@ -71,7 +77,7 @@ h3 { font-size: 1.05rem; margin: 1.1rem 0 .3rem; }
   <ul>
     <li>Игра: Grand Theft Auto V Enhanced, версия 1.0.1158.16. Только сюжетный режим: в GTA Online с модами не заходи.</li>
     <li>Версии сборки: Стандартная, Высокая, Ультра (чем отличаются — ниже).</li>
-    <li>Модов в лаунчере: Стандартная — 26+, Высокая — 33+, Ультра — 40+. Считаются моды, которые лаунчер ставит по умолчанию; то, что ставишь сам или что даётся только ссылкой, не в счёте. Число растёт с обновлениями.</li>
+    <li>Модов в лаунчере: Стандартная — 32+, Высокая — 40+, Ультра — 47+. Считаются моды, которые лаунчер ставит по умолчанию; то, что ставишь сам или что даётся только ссылкой, не в счёте. Число растёт с обновлениями.</li>
     <li>Нужно: игра этой версии, бесплатный аккаунт Nexus Mods, Script Hook V (с сайта автора). Для Высокой и Ультры ещё NaturalVision Enhanced.</li>
     <li>Статус: бета. Нашёл ошибку — нажми «Сообщить о недочёте» в лаунчере.</li>
   </ul>
@@ -82,6 +88,7 @@ h3 { font-size: 1.05rem; margin: 1.1rem 0 .3rem; }
   <p>🔊 <b>Звук.</b> Новые звуки стрельбы и улиц.</p>
   <p>⏩ <b>Быстрый старт.</b> Сразу в сюжет, без заставок.</p>
   <p>🚗 <b>Машины.</b> Поворотники, мастерская Benny's (в Высокой и Ультре; в Стандартной её пока нет).</p>
+  <p>🏠 <b>Жильё.</b> SPA II в Высокой и Ультре: квартиры, особняки, ночные клубы и офис. В Стандартной их нет.</p>
   <p>🎨 <b>Графика.</b> NaturalVision Enhanced в Высокой и Ультре; в Ультре ещё пресет ReShade.</p>
   <h2>Стандартная, Высокая или Ультра</h2>
   <ul>
@@ -100,7 +107,7 @@ h3 { font-size: 1.05rem; margin: 1.1rem 0 .3rem; }
   <h2>Что в бете пока не так</h2>
   <ul>
     <li><b>Шаг с NaturalVision Enhanced руками</b> (Высокая и Ультра) — самое слабое место. Лаунчер покажет, что вставить и куда, и проверит результат. Без этого шага не будет части машин, мастерской Benny's и новых прохожих.</li>
-    <li><b>Стандартная версия без мастерской Benny's.</b> Без NaturalVision Enhanced игра на ней зависает при загрузке, поэтому мы её пока не включили.</li>
+    <li><b>Стандартная версия без мастерской Benny's и SPA II.</b> Без NaturalVision Enhanced игра на ней зависает при загрузке, поэтому мы её пока не включили.</li>
     <li><b>Модов с кровью в сборке нет.</b></li>
     <li><b>После обновления игры моды перестают работать</b>, пока не выйдет новая версия Script Hook V. Игру лучше не обновлять; сроков мы не обещаем.</li>
     <li>Проверяли на одном ПК (экран 2560×1440), другого железа не пробовали.</li>
@@ -135,6 +142,7 @@ h3 { font-size: 1.05rem; margin: 1.1rem 0 .3rem; }
     <li>Ped Damage Overhaul V — HJ и fitfondue, <a href="https://www.nexusmods.com/gta5enhanced/mods/69" rel="noopener">https://www.nexusmods.com/gta5enhanced/mods/69</a></li>
     <li>Script Hook V — Alexander Blade, <a href="https://www.dev-c.com/gtav/scripthookv/" rel="noopener">https://www.dev-c.com/gtav/scripthookv/</a></li>
     <li>NaturalVision Enhanced — Razed Mods, <a href="https://www.razedmods.com/gtavenhanced" rel="noopener">https://www.razedmods.com/gtavenhanced</a></li>
+    <li>SPA II — Teamhimes и Im Not MentaL, <a href="https://www.nexusmods.com/gta5enhanced/mods/1632" rel="noopener">https://www.nexusmods.com/gta5enhanced/mods/1632</a></li>
   </ul>
   <p>В Ультре ещё: пресет «NVE Enhanced - Realistic Reshade Preset» (<a href="https://www.nexusmods.com/gta5enhanced/mods/327" rel="noopener">https://www.nexusmods.com/gta5enhanced/mods/327</a>, ZoomAG) и наборы эффектов ReShade — SweetFX (CeeJay.dk), prod80 effects (prod80 / Bas Veth), qUINT (Pascal Gilcher), Clarity (Ioxa), PPFX Bloom (Pascal Matthäus / Euda) и стандартные эффекты ReShade (crosire и участники). Эти файлы игрок скачивает с GitHub авторов; мы их не храним. Полный список модов — в лаунчере.</p>
   <p class="small">Моды скачиваются на твоём ПК со страниц авторов — в основном на Nexus Mods, часть с GitHub и сайтов авторов; мы их не храним и не перезаливаем. Поддержите авторов: ставьте Endorse на Nexus. GTA V Enhanced — неофициальная фанатская сборка модов. Она не одобрена и не поддерживается Rockstar Games и Take-Two Interactive. Grand Theft Auto и Rockstar Games — товарные знаки Take-Two Interactive Software, Inc. Названия принадлежат их владельцам. Моды принадлежат их авторам.</p>
