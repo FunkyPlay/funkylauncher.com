@@ -15,19 +15,21 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from make_modlists import ROOT, SITE, write  # noqa: E402,F401
 import v5  # noqa: E402
 
-GAMES = [("neon-nights", "Cyberpunk 2077", "CP"), ("starfield", "Starfield", "SF"), ("fallout4", "Fallout 4", "FO4")]
+GAMES = [("starfield", "Starfield", "SF"), ("fallout4", "Fallout 4", "FO4"), ("neon-nights", "Cyberpunk 2077", "CP")]  # Cyberpunk not first (Funky)
 HIDDEN = set()  # nicknames removed on request, lower case (Legal: within 10 working days)
 TAIL = re.compile(r"\s+\d{3,6}(?:\s+v?[\w.]+)?\s+20\d\d$")  # "Name 30777 2.0.1 2026" -> "Name"
 SLUG = "mod-authors"
 T = {
     "ru": {"title": "Авторы модов | Funky Launcher", "desc": "Авторы модов из сборок Funky Launcher: ник, игра, моды и ссылки на страницы модов.",
            "sub": "Авторы модов из наших сборок. Сборки стоят на их работе — спасибо им.", "all": "Все игры",
-           "find": "Найти автора или мод", "none": "Никого не нашли.", "more": "Все моды автора", "page": "Страница автора ↗",
+           "find": "Найти автора или мод", "none": "Никого не нашли.", "more": "Все моды автора", "page": "Страница автора ↗", "mod": "Страница мода ↗",
+           "ask": "Вопрос об авторах или своём моде: support@funkylauncher.com",
            "fine": "Список составлен по модам из наших сборок. Присутствие в нём не означает, что автор сотрудничает с FunkyPlay "
                    "или одобряет лаунчер и сборки. Исправить или убрать запись: privacy@funkylauncher.com."},
     "en": {"title": "Mod authors | Funky Launcher", "desc": "Authors of the mods in the Funky Launcher modlists: name, game, mods and links to the mod pages.",
            "sub": "Mod authors from our modlists. The modlists stand on their work — thank you.", "all": "All games",
-           "find": "Find an author or a mod", "none": "No one found.", "more": "All the author's mods", "page": "Author's page ↗",
+           "find": "Find an author or a mod", "none": "No one found.", "more": "All the author's mods", "page": "Author's page ↗", "mod": "Mod page ↗",
+           "ask": "A question about the authors or your mod: support@funkylauncher.com",
            "fine": "This list is based on the mods in our modlists. Being listed does not mean the author works with FunkyPlay "
                    "or endorses the launcher or the modlists. To correct or remove an entry: privacy@funkylauncher.com."},
 }
@@ -40,8 +42,9 @@ h1 b { background: linear-gradient(90deg, var(--pink), var(--cyan)); -webkit-bac
 .chips { display: inline-flex; flex-wrap: wrap; background: rgba(255,255,255,.07); border-radius: 23px; padding: 4px; }
 .chips button { border: 0; background: none; color: var(--muted); font-family: inherit; font-weight: 600; font-size: .9rem; line-height: 1; padding: 11px 16px; border-radius: 999px; cursor: pointer; }
 .chips button[aria-pressed=true] { background: rgba(255,255,255,.16); color: var(--text); }
-.au { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
-.au .card { padding: 20px 22px; }
+.au { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.au .card { padding: 20px 22px; display: flex; flex-direction: column; align-items: flex-start; }
+.ask { color: var(--muted); font-size: .9rem; margin-top: 6px; }
 .au h2 { font-size: 1.08rem; letter-spacing: -.01em; overflow-wrap: anywhere; }
 .au .n { color: var(--muted); font-size: .82rem; margin: 2px 0 8px; }
 .au ul { list-style: none; }
@@ -49,7 +52,7 @@ h1 b { background: linear-gradient(90deg, var(--pink), var(--cyan)); -webkit-bac
 .au li a { color: var(--text2); }
 .au li i { font-style: normal; font-weight: 700; font-size: .7rem; color: var(--cyan); margin-right: 7px; }
 .au summary { margin-top: 10px; font-size: .88rem; }
-.au .pg { display: inline-block; margin-top: 12px; font-size: .86rem; color: var(--muted); }
+.au .pg { margin-top: auto; padding-top: 12px; font-size: .86rem; color: var(--muted); }
 .au [hidden], .none[hidden] { display: none; }
 @media (max-width: 960px) { .au { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .au { grid-template-columns: minmax(0, 1fr); } .wrap { padding-left: 16px; padding-right: 16px; } }
@@ -137,7 +140,8 @@ def card(lang, p):
     games = list(dict.fromkeys(x[0] for x in p["mods"]))
     rest = "".join(li(x) for x in p["mods"][3:])
     more = f'<details><summary class="more">{t["more"]}</summary><ul>{rest}</ul></details>' if rest else ""
-    link = f'<a class="pg" href="https://www.nexusmods.com/users/{p["id"]}" rel="noopener nofollow">{t["page"]}</a>' if p["id"] else ""
+    link = f'<a class="pg" href="https://www.nexusmods.com/users/{p["id"]}" rel="noopener nofollow">{t["page"]}</a>' if p["id"] else (
+        f'<a class="pg" href="{e(p["mods"][0][3])}" rel="noopener nofollow">{t["mod"]}</a>' if p["mods"][0][3] else "")
     return (f'<article class="card" data-g="{e("|".join(games))}"><h2>{e(p["nick"])}</h2>'
             f'<p class="n">{len(p["mods"])} {mods_word(lang, len(p["mods"]))} · {e(", ".join(games))}</p>'
             f'<ul>{"".join(li(x) for x in p["mods"][:3])}</ul>{more}{link}</article>')
@@ -182,6 +186,7 @@ def page(lang, people, total):
 <main class="wrap">
   <h1>{h1}</h1>
   <p class="lead">{e(t['sub'])}</p>
+  <p class="ask">{e(t['ask']).replace("support@funkylauncher.com", '<a href="mailto:support@funkylauncher.com">support@funkylauncher.com</a>')}</p>
   <div class="bar"><input id="q" type="search" placeholder="{e(t['find'])}" aria-label="{e(t['find'])}"><div class="chips">{chips}</div></div>
   <div class="au">
 {cards}
