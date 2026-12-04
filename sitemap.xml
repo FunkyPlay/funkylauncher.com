@@ -24,7 +24,7 @@
   </url>
   <url>
     <loc>https://funkylauncher.com/gta-v/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://funkylauncher.com/gta-v/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://funkylauncher.com/en/gta-v/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://funkylauncher.com/en/gta-v/"/>
@@ -51,7 +51,7 @@
   </url>
   <url>
     <loc>https://funkylauncher.com/neon-nights/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://funkylauncher.com/neon-nights/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://funkylauncher.com/en/neon-nights/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://funkylauncher.com/en/neon-nights/"/>
@@ -112,6 +112,9 @@
     <lastmod>2026-12-04</lastmod>
   </url>
   <url>
+    <loc>https://funkylauncher.com/novosti/2026-12-04-launcher-0127-neon-0110/</loc>
+  </url>
+  <url>
     <loc>https://funkylauncher.com/novosti/2026-12-04-witcher-3-living-wilds/</loc>
     <lastmod>2026-12-04</lastmod>
   </url>
@@ -159,7 +162,7 @@
   </url>
   <url>
     <loc>https://funkylauncher.com/en/gta-v/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://funkylauncher.com/gta-v/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://funkylauncher.com/en/gta-v/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://funkylauncher.com/en/gta-v/"/>
@@ -186,7 +189,7 @@
   </url>
   <url>
     <loc>https://funkylauncher.com/en/neon-nights/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://funkylauncher.com/neon-nights/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://funkylauncher.com/en/neon-nights/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://funkylauncher.com/en/neon-nights/"/>
@@ -238,6 +241,9 @@
   <url>
     <loc>https://funkylauncher.com/en/news/2026-12-04-fallout-76-free-week/</loc>
     <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://funkylauncher.com/en/news/2026-12-04-launcher-0127-neon-0110/</loc>
   </url>
   <url>
     <loc>https://funkylauncher.com/en/news/2026-12-04-witcher-3-living-wilds/</loc>
