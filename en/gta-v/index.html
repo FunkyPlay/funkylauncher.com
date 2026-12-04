@@ -113,7 +113,7 @@ h3 { font-size: 1.05rem; margin: 1.1rem 0 .3rem; }
     <li>We tested on one PC (a 2560×1440 screen) and have not tried other hardware.</li>
   </ul>
   <h2>How it installs</h2>
-  <p>The launcher finds the game, checks the version and downloads mods from the authors' pages (mostly on Nexus Mods) through your account. With Nexus Premium files download by themselves; without Premium the launcher walks you through it: you press "Slow download" once for each mod. In GTA V mods go straight into the game folder: the launcher records every file it adds. "Restore clean game" removes the files the launcher installed. After playing, the file ng_encrypt_material.bin and the -forcewin32 line in commandline.txt may stay: the Simple Mods Loader mod creates them, and you can delete the -forcewin32 line by hand. Start the game with the "Play" button in the launcher.</p>
+  <p>The launcher finds the game, checks the version and downloads mods from the authors' pages (mostly on Nexus Mods) through your account. With Nexus Premium files download by themselves; without Premium the launcher walks you through it: you press "Slow download" once for each mod. In GTA V mods go straight into the game folder: the launcher records every file it adds. "Restore clean game" removes the files the launcher installed. Start the game with the "Play" button in the launcher.</p>
   <h2>What you need</h2>
   <ul>
     <li>Grand Theft Auto V Enhanced, version 1.0.1158.16 (not updated).</li>
@@ -128,7 +128,7 @@ h3 { font-size: 1.05rem; margin: 1.1rem 0 .3rem; }
   <h3>Can I play GTA Online with this modlist?</h3>
   <p>No. The modlist is for story mode only. Do not go into GTA Online with mods.</p>
   <h3>What happens to my game?</h3>
-  <p>Mods go straight into the game folder, and the launcher records every file it adds. "Restore clean game" removes the files the launcher installed. After playing, the file ng_encrypt_material.bin and the -forcewin32 line in commandline.txt may stay: the Simple Mods Loader mod creates them, and you can delete the -forcewin32 line by hand.</p>
+  <p>Mods go straight into the game folder, and the launcher records every file it adds. "Restore clean game" removes the files the launcher installed. What a mod created by itself, the launcher does not delete but moves to the gta-leftovers folder in the launcher's data. This is what it does with ng_encrypt_material.bin (a cache of the Simple Mods Loader mod: when the mods come back, it builds the cache again) and with commandline.txt if nothing is left in it after the -forcewin32 line. The mod adds the -forcewin32 line by itself; the launcher takes it out if it was not there before the modlist, and keeps your own lines. In modlists installed by a launcher older than 0.1.27, the line is taken out only when the file holds nothing else; otherwise delete it by hand.</p>
   <h3>What should I do after a game update?</h3>
   <p>After an update the mods stop working until a new version of Script Hook V comes out. It is better not to update the game. If it updated, wait for the Script Hook V update; we cannot name a date.</p>
   <h3>Why &quot;beta&quot;?</h3>
