@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новости | Funky Launcher</title>
+<meta name="description" content="Короткие новости игр и модов: Cyberpunk 2077, Starfield, Fallout 4 и другие. Каждый день.">
+<link rel="canonical" href="https://funkylauncher.com/novosti/">
+<link rel="alternate" hreflang="ru" href="https://funkylauncher.com/novosti/">
+<link rel="alternate" hreflang="en" href="https://funkylauncher.com/en/news/">
+<link rel="alternate" hreflang="x-default" href="https://funkylauncher.com/en/news/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Новости">
+<meta property="og:description" content="Короткие новости игр и модов: Cyberpunk 2077, Starfield, Fallout 4 и другие. Каждый день.">
+<meta property="og:url" content="https://funkylauncher.com/novosti/">
+<meta property="og:image" content="https://funkylauncher.com/assets/og-ru.jpg">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<style>
+:root { --bg: #07070d; --card: #11111c; --line: #24243a; --text: #fff; --muted: #b3b3c6; --pink: #ff3fd2; --cyan: #7ae8ff; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { min-height: 100vh; color: var(--text); font: 1.02rem/1.6 "Segoe UI", system-ui, sans-serif; padding: 1.5rem 16px 3rem;
+  background:
+    radial-gradient(60vw 50vh at 100% 0%, rgba(255,63,210,.18), transparent 70%),
+    radial-gradient(50vw 50vh at 0% 100%, rgba(122,232,255,.13), transparent 70%),
+    var(--bg); background-attachment: fixed; }
+main { max-width: 52rem; margin: 0 auto; }
+header { display: flex; align-items: center; gap: .7rem; margin-bottom: 2rem; }
+header img { width: 34px; height: 34px; }
+a { color: var(--cyan); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.badge { display: inline-block; padding: .25rem .7rem; border: 1px solid var(--cyan); border-radius: 999px; color: var(--cyan);
+  font-weight: 700; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 1rem; }
+h1 { font: 700 clamp(2.2rem, 1.4rem + 4vw, 3.6rem)/1 "Bahnschrift", "Arial Narrow", sans-serif; font-stretch: 75%;
+  text-transform: uppercase; transform: skewX(-9deg); margin-bottom: .5rem; }
+h1 span { background: linear-gradient(90deg, var(--pink), var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+.sub { color: var(--muted); font-size: 1.1rem; margin-bottom: 1.2rem; }
+h2 { font-size: 1.25rem; margin: 1.8rem 0 .6rem; }
+.pic { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); margin: 1.2rem 0 .5rem; }
+p, li { color: var(--muted); max-width: 72ch; margin: .5rem 0; }
+p b, li b { color: var(--text); }
+ul { margin-left: 1.3rem; }
+.cta { margin: 1.4rem 0; }
+.btn { display: inline-block; margin: .3rem 0 .6rem; padding: 1rem 1.8rem; border-radius: 12px; background: var(--pink); color: #14000f;
+  font-weight: 800; text-decoration: none; box-shadow: 0 10px 40px -10px rgba(255,63,210,.8); }
+.btn:focus-visible, a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+.free { font-size: .92rem; margin-top: 0; }
+.others { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; margin-top: .4rem; }
+.gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.vid { margin-top: .9rem; font-weight: 600; }
+.gal img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+.gal:focus-visible, .gal a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; border-radius: 12px; }
+@media (max-width: 640px) { .gal { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 86%; overflow-x: auto;
+  scroll-snap-type: x mandatory; padding-bottom: 8px; } .gal a { scroll-snap-align: start; } }
+.small { font-size: .8rem; opacity: .8; margin-top: 2.5rem; }
+.tg { margin: 1.6rem 0; padding: 1.1rem 1.2rem; border: 1px solid var(--line); border-left: 4px solid var(--cyan);
+  border-radius: 14px; background: var(--card); }
+.tg h2 { font-size: 1.15rem; margin: 0 0 .3rem; }
+.tg p { margin: 0 0 .7rem; }
+.btn2 { display: inline-block; padding: .75rem 1.4rem; border-radius: 12px; border: 2px solid var(--cyan); color: var(--cyan);
+  font-weight: 700; text-decoration: none; }
+.btn2:hover { background: rgba(122,232,255,.1); }
+.tgline { margin-top: 1.4rem; }
+h1 { font-size: clamp(1.6rem, 1.1rem + 2.2vw, 2.4rem); line-height: 1.1; }
+.meta { color: var(--muted); font-size: .9rem; margin: .2rem 0 .4rem; }
+.meta b { color: var(--cyan); font-weight: 600; }
+.feed { list-style: none; margin: 1.5rem 0 0; display: grid; gap: 1.2rem; }
+.feed li { max-width: none; margin: 0; display: grid; grid-template-columns: 220px 1fr; gap: 1rem; align-items: start;
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: .8rem; }
+.feed img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; display: block; }
+.feed h2 { font-size: 1.08rem; margin: 0 0 .3rem; line-height: 1.3; }
+.feed h2 a { color: var(--text); text-decoration: none; }
+.feed h2 a:hover { color: var(--cyan); }
+.feed p { margin: .2rem 0; font-size: .95rem; }
+@media (max-width: 560px) { .feed li { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <header><a href="/"><img src="/assets/icon.png" alt="Funky Launcher"></a><a href="/">← funkylauncher.com</a>
+  <span style="margin-left:auto"><a href="/en/news/" lang="en">EN</a></span></header>
+  <p class="sub">Новости игр и модов&nbsp;- Funky Launcher</p>
+  <h1><span>Новости</span></h1>
+  <div class="tg"><h2>Новости выходят в Telegram</h2>
+  <p>Свежие новости о модах и играх&nbsp;- каждый день в канале <a href="https://t.me/FunkyPlayTV" rel="noopener">@FunkyPlayTV</a>.</p>
+  <a class="btn2" href="https://t.me/FunkyPlayTV" rel="noopener">Открыть канал в Telegram</a></div>
+  <ul class="feed">
+    <li><a href="/novosti/2026-12-09-game-awards-2026/" tabindex="-1" aria-hidden="true"><img src="/assets/news/2026-12-09-game-awards-2026.jpg" alt="" width="1600" height="900" loading="lazy"></a>
+      <div><p class="meta">9 декабря 2026 · <b>The Game Awards</b></p>
+      <h2><a href="/novosti/2026-12-09-game-awards-2026/">The Game Awards 2026: смотреть в ночь на 11 декабря, с 03:30 по Москве</a></h2>
+      <p>Церемония пройдёт 10 декабря в Лос-Анджелесе.</p></div></li>
+    <li><a href="/novosti/2026-12-08-nvidia-621-47/" tabindex="-1" aria-hidden="true"><img src="/assets/news/2026-12-08-nvidia-621-47.jpg" alt="" width="1600" height="900" loading="lazy"></a>
+      <div><p class="meta">8 декабря 2026 · <b>NVIDIA</b></p>
+      <h2><a href="/novosti/2026-12-08-nvidia-621-47/">Драйвер NVIDIA 621.47: Path of Exile 2, цвета в Nioh 3 и ноутбуки, которые не просыпались</a></h2>
+      <p>Вышел 1 декабря.</p></div></li>
+    <li><a href="/novosti/2026-12-08-cyberpunk-patch-2-51/" tabindex="-1" aria-hidden="true"><img src="/assets/news/2026-12-08-cyberpunk-patch-2-51.jpg" alt="" width="1600" height="900" loading="lazy"></a>
+      <div><p class="meta">8 декабря 2026 · <b>Cyberpunk 2077</b></p>
+      <h2><a href="/novosti/2026-12-08-cyberpunk-patch-2-51/">Cyberpunk 2077: вышел патч 2.51. Играешь с модами&nbsp;- не спеши обновляться</a></h2>
+      <p>CD Projekt RED выпустили 2.51 на всех платформах.</p></div></li>
+    <li><a href="/novosti/2026-12-05-cyberpunk-modathon-2026/" tabindex="-1" aria-hidden="true"><img src="/assets/news/2026-12-05-cyberpunk-modathon-2026.jpg" alt="" width="1600" height="900" loading="lazy"></a>
+      <div><p class="meta">5 декабря 2026 · <b>Cyberpunk 2077</b></p>
+      <h2><a href="/novosti/2026-12-05-cyberpunk-modathon-2026/">Cyberpunk 2077: конкурс модов Cyberpunk Modathon 2026 идёт до 31 декабря, призы&nbsp;- £10 000</a></h2>
+      <p>Nexus Mods проводит конкурс на новые моды для Cyberpunk 2077&nbsp;- в честь второго сезона аниме Cyberpunk: Edgerunners.</p></div></li>
+    <li><a href="/novosti/2026-12-05-fallout-4-jingle-jam/" tabindex="-1" aria-hidden="true"><img src="/assets/news/2026-12-05-fallout-4-jingle-jam.jpg" alt="" width="1600" height="900" loading="lazy"></a>
+      <div><p class="meta">5 декабря 2026 · <b>Fallout 4</b></p>
+      <h2><a href="/novosti/2026-12-05-fallout-4-jingle-jam/">Fallout 4: 6, 7 и 10 декабря новые моды покажут в прямых эфирах в пользу Make-A-Wish</a></h2>
+      <p>Сайт Nexus Mods вместе с Jingle Jam и фондом Make-A-Wish покажет новые моды сообщества в прямых эфирах на Twitch и YouTube 6, 7 и 10 декабря.</p></div></li>
+    <li><a href="/novosti/2026-12-04-witcher-3-living-wilds/" tabindex="-1" aria-hidden="true"><img src="/assets/news/2026-12-04-witcher-3-living-wilds.jpg" alt="" width="1600" height="900" loading="lazy"></a>
+      <div><p class="meta">4 декабря 2026 · <b>The Witcher 3</b></p>
+      <h2><a href="/novosti/2026-12-04-witcher-3-living-wilds/">The Witcher 3 Remastered: мод The Living Wilds делает открытый мир опаснее</a></h2>
+      <p>Автор SleepySho выпустил мод The Living Wilds для The Witcher 3 Remastered.</p></div></li>
+    <li><a href="/novosti/2026-12-04-cyberpunk-capri-2077/" tabindex="-1" aria-hidden="true"><img src="/assets/news/2026-12-04-cyberpunk-capri-2077.jpg" alt="" width="1600" height="900" loading="lazy"></a>
+      <div><p class="meta">4 декабря 2026 · <b>Cyberpunk 2077</b></p>
+      <h2><a href="/novosti/2026-12-04-cyberpunk-capri-2077/">Cyberpunk 2077: вышел мод Capri 2077&nbsp;- в голове V поселилась героиня «Эджраннеров 2»</a></h2>
+      <p>Мод Capri 2077 от автора Ethan7648 добавляет в Cyberpunk 2077 Капри&nbsp;- созданную Arasaka личность-конструкт из аниме Cyberpunk: Edgerunners 2.</p></div></li>
+    <li><a href="/novosti/2026-12-04-fallout-76-free-week/" tabindex="-1" aria-hidden="true"><img src="/assets/news/2026-12-04-fallout-76-free-week.jpg" alt="" width="1600" height="900" loading="lazy"></a>
+      <div><p class="meta">4 декабря 2026 · <b>Fallout 76</b></p>
+      <h2><a href="/novosti/2026-12-04-fallout-76-free-week/">Fallout 76 бесплатна с 2 по 9 декабря на ПК, PlayStation и Xbox</a></h2>
+      <p>Бесплатная неделя в Fallout 76: с 2 по 9 декабря на ПК, PlayStation и Xbox.</p></div></li>
+    <li><a href="/novosti/2026-12-04-launcher-0127-neon-0110/" tabindex="-1" aria-hidden="true"><img src="/assets/news/2026-12-04-launcher-0127-neon-0110.jpg" alt="" width="1600" height="900" loading="lazy"></a>
+      <div><p class="meta">4 декабря 2026 · <b>Funky Launcher</b></p>
+      <h2><a href="/novosti/2026-12-04-launcher-0127-neon-0110/">Вышел Funky Launcher 0.1.27: остановленную установку теперь можно продолжить</a></h2>
+      <p>Продолжить остановленную установку, Neon Nights 0.1.10 с новыми глазами и Project Capricorn.</p></div></li>
+    <li><a href="/novosti/2026-12-03-8bitdo-gc-gamepad/" tabindex="-1" aria-hidden="true"><img src="/assets/news/2026-12-03-8bitdo-gc-gamepad.jpg" alt="" width="1600" height="900" loading="lazy"></a>
+      <div><p class="meta">3 декабря 2026 · <b>8BitDo</b></p>
+      <h2><a href="/novosti/2026-12-03-8bitdo-gc-gamepad/">8BitDo представила геймпад в духе GameCube для Switch и ПК</a></h2>
+      <p>GC Bluetooth Gamepad за 49,99 $: TMR-стики, триггеры Холла, отправки с 10 декабря.</p></div></li>
+    <li><a href="/novosti/2026-12-03-launcher-0126/" tabindex="-1" aria-hidden="true"><img src="/assets/news/2026-12-03-launcher-0126.jpg" alt="" width="1600" height="900" loading="lazy"></a>
+      <div><p class="meta">3 декабря 2026 · <b>Funky Launcher</b></p>
+      <h2><a href="/novosti/2026-12-03-launcher-0126/">Вышел Funky Launcher 0.1.26: новый вид и бэкап сохранений прямо во время игры</a></h2>
+      <p>Новый вид, бэкап сохранений прямо во время игры, «Игровой режим+» и обновлённые сборки.</p></div></li>
+    <li><a href="/novosti/2026-12-02-skyblivion-release-window/" tabindex="-1" aria-hidden="true"><img src="/assets/news/2026-12-02-skyblivion-release-window.jpg" alt="" width="1600" height="900" loading="lazy"></a>
+      <div><p class="meta">2 декабря 2026 · <b>Skyblivion (Skyrim)</b></p>
+      <h2><a href="/novosti/2026-12-02-skyblivion-release-window/">Skyblivion получил срок выхода&nbsp;- первый квартал 2027 года</a></h2>
+      <p>Фанатский ремейк Oblivion на движке Skyrim выйдет в первом квартале 2027 года, точную дату назовут в декабре.</p></div></li>
+    <li><a href="/novosti/2026-12-02-witcher-3-patch-502/" tabindex="-1" aria-hidden="true"><img src="/assets/news/2026-12-02-witcher-3-patch-502.jpg" alt="" width="1600" height="900" loading="lazy"></a>
+      <div><p class="meta">2 декабря 2026 · <b>The Witcher 3</b></p>
+      <h2><a href="/novosti/2026-12-02-witcher-3-patch-502/">Для Witcher 3 Remastered вышел патч 5.02: исправили пропажу вещей из-за модов</a></h2>
+      <p>Патч 5.02: исправлена пропажа вещей при установке и удалении модов, поправлен баланс навыков.</p></div></li>
+    <li><a href="/novosti/2026-12-02-discord-auto-clips/" tabindex="-1" aria-hidden="true"><img src="/assets/news/2026-12-02-discord-auto-clips.jpg" alt="" width="1600" height="900" loading="lazy"></a>
+      <div><p class="meta">2 декабря 2026 · <b>Discord</b></p>
+      <h2><a href="/novosti/2026-12-02-discord-auto-clips/">Discord научился сам сохранять яркие моменты в играх</a></h2>
+      <p>Auto Clips сама сохраняет клип, когда в голосовом чате смеются или кричат. Сначала&nbsp;- для Nitro.</p></div></li>
+    <li><a href="/novosti/2026-12-01-fallout-4-pbrf/" tabindex="-1" aria-hidden="true"><img src="/assets/news/2026-12-01-fallout-4-pbrf.jpg" alt="" width="1600" height="900" loading="lazy"></a>
+      <div><p class="meta">1 декабря 2026 · <b>Fallout 4</b></p>
+      <h2><a href="/novosti/2026-12-01-fallout-4-pbrf/">Новый мод PBRF меняет свет и материалы в Fallout 4</a></h2>
+      <p>Мод PBRF от raccoonroll: новые отражения, мокрые поверхности, отдельная отрисовка кожи, волос и стекла.</p></div></li>
+    <li><a href="/novosti/2026-12-01-cyberpunk-2-team/" tabindex="-1" aria-hidden="true"><img src="/assets/news/2026-12-01-cyberpunk-2-team.jpg" alt="" width="1600" height="900" loading="lazy"></a>
+      <div><p class="meta">1 декабря 2026 · <b>Cyberpunk 2077</b></p>
+      <h2><a href="/novosti/2026-12-01-cyberpunk-2-team/">Команда Cyberpunk 2 выросла почти до 200 человек</a></h2>
+      <p>К концу 2026 года над Cyberpunk 2 должно работать около 200 человек, к концу 2027-го&nbsp;- около 320.</p></div></li>
+    <li><a href="/novosti/2026-12-01-starfield-40-percent-mods/" tabindex="-1" aria-hidden="true"><img src="/assets/news/2026-12-01-starfield-40-percent-mods.jpg" alt="" width="1600" height="900" loading="lazy"></a>
+      <div><p class="meta">1 декабря 2026 · <b>Starfield</b></p>
+      <h2><a href="/novosti/2026-12-01-starfield-40-percent-mods/">40% игроков Starfield пользуются модами</a></h2>
+      <p>Тодд Говард: около 40% игроков Starfield используют моды, а моддеры стали профессионалами.</p></div></li>
+    <li><a href="/novosti/2026-12-01-fallout-76-world-pets/" tabindex="-1" aria-hidden="true"><img src="/assets/news/2026-12-01-fallout-76-world-pets.jpg" alt="" width="1600" height="900" loading="lazy"></a>
+      <div><p class="meta">1 декабря 2026 · <b>Fallout 76</b></p>
+      <h2><a href="/novosti/2026-12-01-fallout-76-world-pets/">В Fallout 76 появляются питомцы-напарники</a></h2>
+      <p>Обновление World Pets 1 декабря: собаки, кошки, Radhog и коготь смерти станут напарниками в пути.</p></div></li>
+  </ul>
+  <div class="cta"><a class="btn" href="/download/">Скачать Funky Launcher</a>
+  <p class="free">Лаунчер и все сборки бесплатны.</p></div>
+  <p class="small">Funky Launcher&nbsp;- независимый неофициальный проект. Он не связан с издателями и разработчиками игр и не одобрен ими. Названия игр и товарные знаки принадлежат их владельцам.</p>
+</main>
+<script src="/assets/support-chat.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0bbf324ca83440c693bdeb9b1338dcdc"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

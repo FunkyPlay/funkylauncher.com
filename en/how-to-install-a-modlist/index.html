@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to install a modlist: Cyberpunk, Starfield, Fallout 4 | Funky Launcher</title>
+<meta name="description" content="Step by step: how to install a modlist for Cyberpunk 2077, Starfield or Fallout 4 with a free launcher - what you need, Nexus login and what to do after a crash.">
+<link rel="canonical" href="https://funkylauncher.com/en/how-to-install-a-modlist/">
+<link rel="alternate" hreflang="ru" href="https://funkylauncher.com/kak-postavit-sborku-modov/">
+<link rel="alternate" hreflang="en" href="https://funkylauncher.com/en/how-to-install-a-modlist/">
+<link rel="alternate" hreflang="x-default" href="https://funkylauncher.com/en/how-to-install-a-modlist/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to install a modlist: Cyberpunk, Starfield, Fallout 4">
+<meta property="og:description" content="Step by step: how to install a modlist for Cyberpunk 2077, Starfield or Fallout 4 with a free launcher - what you need, Nexus login and what to do after a crash.">
+<meta property="og:url" content="https://funkylauncher.com/en/how-to-install-a-modlist/">
+<meta property="og:image" content="https://funkylauncher.com/assets/og-en.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "How to install a modlist: Cyberpunk, Starfield, Fallout 4", "description": "Step by step: how to install a modlist for Cyberpunk 2077, Starfield or Fallout 4 with a free launcher - what you need, Nexus login and what to do after a crash.", "inLanguage": "en", "url": "https://funkylauncher.com/en/how-to-install-a-modlist/", "mainEntityOfPage": "https://funkylauncher.com/en/how-to-install-a-modlist/", "image": "https://funkylauncher.com/assets/og-en.jpg", "author": {"@type": "Organization", "name": "FunkyPlay", "url": "https://funkylauncher.com/"}, "publisher": {"@type": "Organization", "name": "FunkyPlay", "url": "https://funkylauncher.com/", "logo": {"@type": "ImageObject", "url": "https://funkylauncher.com/assets/icon.png"}}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much do the launcher and the modlists cost?", "acceptedAnswer": {"@type": "Answer", "text": "The launcher and the modlists are free. You need your own copy of the game."}}, {"@type": "Question", "name": "Do I need Nexus Premium?", "acceptedAnswer": {"@type": "Answer", "text": "No. A free account is enough, you just press \"Slow download\" once on each mod's page."}}, {"@type": "Question", "name": "Can I get back a clean game?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The \"Restore clean game\" button removes the loader files from the game folder; the modlist stays in its own folder."}}]}
+</script>
+<style>
+:root { --bg: #07070d; --card: #11111c; --line: #24243a; --text: #fff; --muted: #b3b3c6; --pink: #ff3fd2; --cyan: #7ae8ff; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { min-height: 100vh; color: var(--text); font: 1.02rem/1.6 "Segoe UI", system-ui, sans-serif; padding: 1.5rem 16px 3rem;
+  background:
+    radial-gradient(60vw 50vh at 100% 0%, rgba(255,63,210,.18), transparent 70%),
+    radial-gradient(50vw 50vh at 0% 100%, rgba(122,232,255,.13), transparent 70%),
+    var(--bg); background-attachment: fixed; }
+main { max-width: 52rem; margin: 0 auto; }
+header { display: flex; align-items: center; gap: .7rem; margin-bottom: 2rem; }
+header img { width: 34px; height: 34px; }
+a { color: var(--cyan); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.badge { display: inline-block; padding: .25rem .7rem; border: 1px solid var(--cyan); border-radius: 999px; color: var(--cyan);
+  font-weight: 700; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 1rem; }
+h1 { font: 700 clamp(2.2rem, 1.4rem + 4vw, 3.6rem)/1 "Bahnschrift", "Arial Narrow", sans-serif; font-stretch: 75%;
+  text-transform: uppercase; transform: skewX(-9deg); margin-bottom: .5rem; }
+h1 span { background: linear-gradient(90deg, var(--pink), var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+.sub { color: var(--muted); font-size: 1.1rem; margin-bottom: 1.2rem; }
+h2 { font-size: 1.25rem; margin: 1.8rem 0 .6rem; }
+.pic { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); margin: 1.2rem 0 .5rem; }
+p, li { color: var(--muted); max-width: 72ch; margin: .5rem 0; }
+p b, li b { color: var(--text); }
+ul { margin-left: 1.3rem; }
+.cta { margin: 1.4rem 0; }
+.btn { display: inline-block; margin: .3rem 0 .6rem; padding: 1rem 1.8rem; border-radius: 12px; background: var(--pink); color: #14000f;
+  font-weight: 800; text-decoration: none; box-shadow: 0 10px 40px -10px rgba(255,63,210,.8); }
+.btn:focus-visible, a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+.free { font-size: .92rem; margin-top: 0; }
+.others { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; margin-top: .4rem; }
+.small { font-size: .8rem; opacity: .8; margin-top: 2.5rem; }
+.tg { margin: 1.6rem 0; padding: 1.1rem 1.2rem; border: 1px solid var(--line); border-left: 4px solid var(--cyan);
+  border-radius: 14px; background: var(--card); }
+.tg h2 { font-size: 1.15rem; margin: 0 0 .3rem; }
+.tg p { margin: 0 0 .7rem; }
+.btn2 { display: inline-block; padding: .75rem 1.4rem; border-radius: 12px; border: 2px solid var(--cyan); color: var(--cyan);
+  font-weight: 700; text-decoration: none; }
+.btn2:hover { background: rgba(122,232,255,.1); }
+.tgline { margin-top: 1.4rem; }
+h1 { font-size: clamp(1.7rem, 1.2rem + 2.4vw, 2.6rem); line-height: 1.1; }
+h3 { font-size: 1.05rem; margin: 1.3rem 0 .3rem; }
+figure { margin: 1.2rem 0; }
+figcaption { color: var(--muted); font-size: .88rem; margin-top: -.2rem; }
+</style>
+</head>
+<body>
+<main>
+  <header><a href="/en/"><img src="/assets/icon.png" alt="Funky Launcher"></a><a href="/en/">← funkylauncher.com</a>
+  <span style="margin-left:auto"><a href="/kak-postavit-sborku-modov/" lang="ru">RU</a></span></header>
+  <p class="sub">Funky Launcher&nbsp;- help</p>
+  <h1><span>How to install a modlist: Cyberpunk, Starfield, Fallout 4</span></h1>
+  <p>To install a modlist for Cyberpunk 2077, Starfield or Fallout 4, download the free Funky Launcher, pick your game and follow the steps: the launcher checks your PC, downloads the mods and builds the modlist in a separate folder. The launcher and the modlists are free.</p>
+  <p>The same walkthrough on video: <a href="https://youtu.be/LVOlW9HUaow" rel="noopener">https://youtu.be/LVOlW9HUaow</a></p>
+  <h2>Three modlists</h2>
+  <ul>
+    <li>Neon Nights for Cyberpunk 2077&nbsp;- hundreds of mods: <a href="https://funkylauncher.com/en/neon-nights/" rel="noopener">https://funkylauncher.com/en/neon-nights/</a></li>
+    <li>Nova Nights for Starfield&nbsp;- hundreds of mods: <a href="https://funkylauncher.com/en/nova-nights/" rel="noopener">https://funkylauncher.com/en/nova-nights/</a></li>
+    <li>Atomic Nights for Fallout 4&nbsp;- 170+ mods: <a href="https://funkylauncher.com/en/atomic-nights/" rel="noopener">https://funkylauncher.com/en/atomic-nights/</a></li>
+  </ul>
+  <h2>What you need</h2>
+  <ul>
+    <li>The game itself in the right version. Cyberpunk 2077&nbsp;- 2.5 with Phantom Liberty and the free REDmod add-on. Starfield&nbsp;- 1.16.244 with Shattered Space. Fallout 4&nbsp;- 1.11.240 and all 6 expansions.</li>
+    <li>A Nexus Mods account&nbsp;- a free one is enough.</li>
+    <li>Free disk space for the modlist, not counting the game: about 40 GB for Neon Nights, about 50 GB for Nova Nights, about 85–90 GB for Atomic Nights. Optional add-ons take extra space.</li>
+    <li>Windows 10 or 11, 64-bit.</li>
+  </ul>
+  <h2>Step 1. Download and start the launcher</h2>
+  <p>Download the launcher from <a href="https://funkylauncher.com/en/download" rel="noopener">https://funkylauncher.com/en/download</a> and start it with a normal double-click, not "Run as administrator". The launcher doesn't have a digital signature yet, so Windows may show a warning: if you downloaded the file from our website, press "More info", then "Run anyway". On the first launch a "Privacy" window appears&nbsp;- press "OK".</p>
+  <h2>Step 2. Pick your game</h2>
+  <p>Open "Library" on the left, choose your game and press INSTALL.</p>
+  <h2>Step 3. PC check and folder</h2>
+  <p>The launcher finds the game and checks its version, expansions, files and free disk space. If the game isn't found, press "Show the game folder". If you see the "Game files differ" warning, it's better not to press "Install anyway": the modlist may not start. The modlist is made for a specific game version, so turn off the game's auto-update.</p>
+  <p>Choose a separate empty folder for the modlist, not the game folder&nbsp;- the "Change…" button. Better use Latin letters and no spaces: with non-Latin letters or spaces in the path, Mod Organizer 2 and some mods may hang. The launcher warns you about it and offers another folder: "Yes, this folder" or "Keep mine".</p>
+  <figure><img class="pic" src="/assets/articles/kak-postavit-sborku-modov-1-en.jpg" alt="The launcher offers a Latin-letter folder with no spaces" width="1600" height="900" loading="lazy"><figcaption>The launcher offers a Latin-letter folder with no spaces</figcaption></figure>
+  <h2>Step 4. Choose the modlist version</h2>
+  <p>Each of the three modlists has three versions:</p>
+  <ul>
+    <li>"Standard"&nbsp;- no heavy graphics and fewer background mods, for a more modest PC;</li>
+    <li>"High"&nbsp;- all mods except the heaviest graphics;</li>
+    <li>"Ultra"&nbsp;- every mod of the modlist, heavy graphics included.</li>
+  </ul>
+  <p>The launcher looks at your PC and suggests one. You can also choose yourself.</p>
+  <figure><img class="pic" src="/assets/articles/kak-postavit-sborku-modov-2-en.jpg" alt="Three versions and a hint for your PC" width="1600" height="900" loading="lazy"><figcaption>Three versions and a hint for your PC</figcaption></figure>
+  <h2>Step 5. Log in to Nexus Mods</h2>
+  <p>Mods are downloaded through your Nexus Mods account. Press INSTALL&nbsp;- if you aren't logged in yet, the "Nexus login&nbsp;- 3 steps" window appears:</p>
+  <ul>
+    <li>open Wabbajack with the button in that window and press Settings at the bottom left;</li>
+    <li>on the Nexus Mods line press Log in;</li>
+    <li>in your browser, log in to Nexus and confirm access with the Authorise button.</li>
+  </ul>
+  <p>The launcher notices the login by itself. Then you can close Wabbajack and press INSTALL again.</p>
+  <figure><img class="pic" src="/assets/articles/kak-postavit-sborku-modov-3-en.jpg" alt="Nexus login in three steps" width="1600" height="900" loading="lazy"><figcaption>Nexus login in three steps</figcaption></figure>
+  <h2>Step 6. Download the mods</h2>
+  <p>With Nexus Premium everything downloads by itself. With a free account the "Manual mod download" window opens: the Nexus page on the right, the queue on the left. On each mod's page press "Slow download" once&nbsp;- the file saves by itself and the next one opens. Without Premium it takes several hours, depending on the number of mods and Nexus download speed. You can stop with "Continue later" and come back to the same place.</p>
+  <figure><img class="pic" src="/assets/articles/kak-postavit-sborku-modov-4-en.jpg" alt="Free account: &quot;Slow download&quot; on each mod" width="1600" height="900" loading="lazy"><figcaption>Free account: &quot;Slow download&quot; on each mod</figcaption></figure>
+  <h2>Step 7. Play</h2>
+  <p>When the launcher says everything is ready, press PLAY. Start the game only with this button, not with the game's own shortcut: otherwise the mods won't load.</p>
+  <p>The mods live in their own folder. The launcher puts only a few service loader files into the game folder: the mods need them to start. The "Restore clean game" button removes them, and the modlist stays in its own folder.</p>
+  <h2>If the game crashes</h2>
+  <ul>
+    <li>Check that the game version and expansions match what the launcher shows.</li>
+    <li>Start the game with the PLAY button.</li>
+    <li>In "Install and verify" press "VERIFY FILES".</li>
+    <li>If a window with the REPAIR button appears after a crash or a failed start, begin with it: the launcher checks the modlist files, for example if your antivirus removed the loaders.</li>
+    <li>If the problem started after a modlist update, go back with "Back to version" in the "Library".</li>
+    <li>Still no luck&nbsp;- press "Make an error report" on Home. The archive appears on your desktop and the support chat opens with a ready message: attach the archive, add what happened and send. We go through player reports every day.</li>
+  </ul>
+  <figure><img class="pic" src="/assets/articles/kak-postavit-sborku-modov-5-en.jpg" alt="After a crash the launcher tells you what to do" width="1600" height="900" loading="lazy"><figcaption>After a crash the launcher tells you what to do</figcaption></figure>
+  <h2>The &quot;Mods of the modlist&quot; window</h2>
+  <p>Open "Mods of the modlist": almost every mod has a description, its author and a link to its page, and you can search by name or by what the mod does. You can switch a single mod off or on without Mod Organizer, then press "Save". Mods with a lock are needed by the others and can't be switched off. "As in the modlist" brings everything back. Careful: turning off a mod with a plugin mid-playthrough can break your saves.</p>
+  <figure><img class="pic" src="/assets/articles/kak-postavit-sborku-modov-6-en.jpg" alt="Each mod&#x27;s description and page" width="1600" height="900" loading="lazy"><figcaption>Each mod&#x27;s description and page</figcaption></figure>
+  <h2>More on each game</h2>
+  <ul>
+    <li>Cyberpunk 2077: <a href="https://funkylauncher.com/en/how-to-install-cyberpunk-2077-mods/" rel="noopener">https://funkylauncher.com/en/how-to-install-cyberpunk-2077-mods/</a></li>
+    <li>Starfield: <a href="https://funkylauncher.com/en/how-to-install-starfield-mods/" rel="noopener">https://funkylauncher.com/en/how-to-install-starfield-mods/</a></li>
+    <li>Fallout 4: <a href="https://funkylauncher.com/en/how-to-install-fallout-4-mods/" rel="noopener">https://funkylauncher.com/en/how-to-install-fallout-4-mods/</a></li>
+  </ul>
+  <p>Mods are downloaded from their authors' pages&nbsp;- please endorse them.</p>
+  <h3>How much do the launcher and the modlists cost?</h3>
+  <p>The launcher and the modlists are free. You need your own copy of the game.</p>
+  <h3>Do I need Nexus Premium?</h3>
+  <p>No. A free account is enough, you just press "Slow download" once on each mod's page.</p>
+  <h3>Can I get back a clean game?</h3>
+  <p>Yes. The "Restore clean game" button removes the loader files from the game folder; the modlist stays in its own folder.</p>
+  <p>Download Funky Launcher: <a href="https://funkylauncher.com/en/download" rel="noopener">https://funkylauncher.com/en/download</a></p>
+  <p>Unofficial fan modlists, not approved or supported by CD PROJEKT S.A., Bethesda Game Studios, Bethesda Softworks or ZeniMax Media. Cyberpunk 2077 is a trademark of CD PROJEKT S.A.; Starfield and Fallout are trademarks of Bethesda Softworks LLC. Mods belong to their authors.</p>
+  <p class="tgline">News about mods and games is on Telegram: <a href="https://t.me/FunkyLauncher" rel="noopener">@FunkyLauncher</a></p>
+  <div class="cta"><a class="btn" href="/en/download/">Download Funky Launcher</a>
+  <p class="free">The launcher is free; pick the modlist in its library.</p></div>
+  <h2>Modlists</h2>
+  <p class="others"><a href="/en/neon-nights/">Neon Nights</a> <a href="/en/nova-nights/">Nova Nights</a> <a href="/en/atomic-nights/">Atomic Nights</a></p>
+  <p class="small">Funky Launcher is an independent, unofficial project. It is not affiliated with or endorsed by any game publisher or developer, or by Nexus Mods or Wabbajack. All game names and trademarks belong to their respective owners.</p>
+</main>
+<script src="/assets/support-chat.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0bbf324ca83440c693bdeb9b1338dcdc"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

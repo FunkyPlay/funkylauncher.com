@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atomic Nights&nbsp;- сборка модов для Fallout 4 | Funky Launcher</title>
+<meta name="description" content="Сборка «ванилла+» для Fallout 4 1.11.240 + все 6 дополнений: 180+ модов - красивее, стабильнее и удобнее, без перекоса в другую игру. Новый интерфейс, поселения, квесты и локации. Версия сборки - русская или английская.">
+<link rel="canonical" href="https://funkylauncher.com/atomic-nights/">
+<link rel="alternate" hreflang="ru" href="https://funkylauncher.com/atomic-nights/">
+<link rel="alternate" hreflang="en" href="https://funkylauncher.com/en/atomic-nights/">
+<link rel="alternate" hreflang="x-default" href="https://funkylauncher.com/en/atomic-nights/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Atomic Nights - сборка модов для Fallout 4 | Funky Launcher">
+<meta property="og:description" content="Сборка «ванилла+» для Fallout 4 1.11.240 + все 6 дополнений: 180+ модов - красивее, стабильнее и удобнее, без перекоса в другую игру. Новый интерфейс, поселения, квесты и локации. Версия сборки - русская или английская.">
+<meta property="og:url" content="https://funkylauncher.com/atomic-nights/">
+<meta property="og:image" content="https://funkylauncher.com/assets/ml-atomic.jpg">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Atomic Nights (Fallout 4)", "url": "https://funkylauncher.com/atomic-nights/", "inLanguage": "ru", "description": "Сборка «ванилла+» для Fallout 4 1.11.240 + все 6 дополнений: 180+ модов - красивее, стабильнее и удобнее, без перекоса в другую игру. Новый интерфейс, поселения, квесты и локации. Версия сборки - русская или английская.", "image": "https://funkylauncher.com/assets/ml-atomic.jpg", "applicationCategory": "GameApplication", "operatingSystem": "Windows 10, Windows 11", "downloadUrl": "https://funkylauncher.com/download/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isPartOf": {"@type": "SoftwareApplication", "name": "Funky Launcher", "url": "https://funkylauncher.com/"}}
+</script>
+<!-- search:ld --><script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ru", "mainEntity": [{"@type": "Question", "name": "Что нужно, чтобы поставить Atomic Nights?", "acceptedAnswer": {"@type": "Answer", "text": "Fallout 4 версии 1.11.240 и все 6 дополнений, аккаунт Nexus Mods (подойдёт бесплатный), Windows 10 или 11 (64-бит) и место на диске. Лаунчер проверит это до установки."}}, {"@type": "Question", "name": "Нужен ли Nexus Premium?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. С Premium моды скачиваются сами, без него лаунчер ведёт по шагам: на странице каждого мода нужно один раз нажать «Slow download»."}}, {"@type": "Question", "name": "Что будет с моей игрой?", "acceptedAnswer": {"@type": "Answer", "text": "Сборка ставится в отдельную папку. В папку игры лаунчер кладёт только 2 небольших файла загрузчика F4SE; кнопка «Вернуть чистую игру» их убирает."}}, {"@type": "Question", "name": "Что делать, если игра вылетает?", "acceptedAnswer": {"@type": "Answer", "text": "В лаунчере есть «Проверить файлы», «Починить», возврат к предыдущей версии сборки и «Собрать отчёт об ошибке»."}}, {"@type": "Question", "name": "Можно ли выключить мод, который мне не нужен?", "acceptedAnswer": {"@type": "Answer", "text": "Да, в окне «Моды сборки». Учтите: выключение мода посреди прохождения может испортить сохранения. По умолчанию лаунчер делает копию сохранений перед каждым запуском игры из него."}}]}
+</script><!-- /search -->
+<style>
+:root { --bg: #07070d; --card: #11111c; --line: #24243a; --text: #fff; --muted: #b3b3c6; --pink: #ff3fd2; --cyan: #7ae8ff; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { min-height: 100vh; color: var(--text); font: 1.02rem/1.6 "Segoe UI", system-ui, sans-serif; padding: 1.5rem 16px 3rem;
+  background:
+    radial-gradient(60vw 50vh at 100% 0%, rgba(255,63,210,.18), transparent 70%),
+    radial-gradient(50vw 50vh at 0% 100%, rgba(122,232,255,.13), transparent 70%),
+    var(--bg); background-attachment: fixed; }
+main { max-width: 52rem; margin: 0 auto; }
+header { display: flex; align-items: center; gap: .7rem; margin-bottom: 2rem; }
+header img { width: 34px; height: 34px; }
+a { color: var(--cyan); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.badge { display: inline-block; padding: .25rem .7rem; border: 1px solid var(--cyan); border-radius: 999px; color: var(--cyan);
+  font-weight: 700; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 1rem; }
+h1 { font: 700 clamp(2.2rem, 1.4rem + 4vw, 3.6rem)/1 "Bahnschrift", "Arial Narrow", sans-serif; font-stretch: 75%;
+  text-transform: uppercase; transform: skewX(-9deg); margin-bottom: .5rem; }
+h1 span { background: linear-gradient(90deg, var(--pink), var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+.sub { color: var(--muted); font-size: 1.1rem; margin-bottom: 1.2rem; }
+h2 { font-size: 1.25rem; margin: 1.8rem 0 .6rem; }
+.pic { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); margin: 1.2rem 0 .5rem; }
+p, li { color: var(--muted); max-width: 72ch; margin: .5rem 0; }
+p b, li b { color: var(--text); }
+ul { margin-left: 1.3rem; }
+.cta { margin: 1.4rem 0; }
+.btn { display: inline-block; margin: .3rem 0 .6rem; padding: 1rem 1.8rem; border-radius: 12px; background: var(--pink); color: #14000f;
+  font-weight: 800; text-decoration: none; box-shadow: 0 10px 40px -10px rgba(255,63,210,.8); }
+.btn:focus-visible, a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+.free { font-size: .92rem; margin-top: 0; }
+.others { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; margin-top: .4rem; }
+.gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.vid { margin-top: .9rem; font-weight: 600; }
+.gal img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+.gal:focus-visible, .gal a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; border-radius: 12px; }
+@media (max-width: 640px) { .gal { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 86%; overflow-x: auto;
+  scroll-snap-type: x mandatory; padding-bottom: 8px; } .gal a { scroll-snap-align: start; } }
+.small { font-size: .8rem; opacity: .8; margin-top: 2.5rem; }
+h3 { font-size: 1.05rem; color: var(--text); margin: 1.2rem 0 .3rem; }
+</style>
+</head>
+<body>
+<main>
+  <header><a href="/"><img src="/assets/icon.png" alt="Funky Launcher"></a><a href="/">← funkylauncher.com</a>
+  <span style="margin-left:auto"><a href="/en/atomic-nights/" lang="en">EN</a></span></header>
+  <div class="badge">Доступно в Funky Launcher</div>
+  <h1><span>Atomic Nights</span></h1>
+  <p class="sub">сборка модов для Fallout 4</p>
+  <img class="pic" src="/assets/ml-atomic.jpg" alt="Atomic Nights - Fallout 4" width="1600" height="900">
+  <p><b>Atomic Nights</b>&nbsp;- сборка модов для Fallout 4 в стиле «ванилла+»: та же игра, но стабильнее, красивее и удобнее, без перекоса в другую. Я собрал её сам; моды подобраны так, чтобы работать вместе.</p>
+  <div class="cta"><a class="btn" href="/download/">Скачать Funky Launcher</a>
+  <p class="free">Лаунчер бесплатный. Сборку выбираешь в библиотеке лаунчера.</p></div>
+  <h2>Как выглядит сборка</h2>
+  <div class="gal" tabindex="0" role="group" aria-label="Как выглядит сборка"><a href="/assets/gallery/atomic-1.jpg"><img src="/assets/gallery/atomic-1.jpg" alt="Содружество" width="1600" height="900" loading="lazy"></a><a href="/assets/gallery/atomic-2.jpg"><img src="/assets/gallery/atomic-2.jpg" alt="Содружество днём" width="1600" height="900" loading="lazy"></a><a href="/assets/gallery/atomic-3.jpg"><img src="/assets/gallery/atomic-3.jpg" alt="Взрыв вдалеке" width="1600" height="900" loading="lazy"></a></div>
+  <p class="vid"><a href="https://youtube.com/shorts/C5JDkKOFfsg" rel="noopener">▶ Смотреть ролик на YouTube</a></p>
+  <h2>Коротко</h2>
+  <ul>
+    <li>Игра: Fallout 4 версии 1.11.240 + все 6 дополнений.</li>
+    <li>Модов: 180+.</li>
+    <li>Версия сборки: «Русская» или «Английская», выбирается в лаунчере. В русской версии названия из модов переведены нами (больше 11 000); остальное остаётся английским там, где нет перевода.</li>
+    <li>DLSS 4 / FSR 3.1&nbsp;- галочка, включена сразу; генерация кадров по умолчанию выключена (результат зависит от видеокарты).</li>
+    <li>Русская нейроозвучка всей игры и дополнений&nbsp;- стороннее дополнение автора: включается галочкой, файл берётся со страницы автора на Nexus.</li>
+    <li>Нужно: установленная игра нужной версии со всеми дополнениями и аккаунт Nexus Mods (подойдёт бесплатный).</li>
+  </ul>
+  <h2>Что меняется в игре</h2>
+  <p>🛠 <b>Основа и исправления.</b> F4SE, исправления вылетов и ошибок, меню настроек модов (MCM).</p>
+  <p>🖥 <b>Интерфейс.</b> FallUI: инвентарь, верстак, карта, HUD; полные реплики в диалогах.</p>
+  <p>🌆 <b>Графика.</b> Новые текстуры, погода, звёзды, свет, чёткая картинка.</p>
+  <p>🧑 <b>Персонажи.</b> HD-лица, причёски, глаза, зубы, редактор внешности LooksMenu, тело и ноги от первого лица.</p>
+  <p>⚙️ <b>Геймплей.</b> Быстрая перезарядка, оружие на теле, фонарик Пип-Боя, напарники.</p>
+  <p>🗺 <b>Квесты и локации.</b> Новые истории, острова и пещеры Содружества, встречи в пути.</p>
+  <p>🏘 <b>Поселения.</b> Workshop Framework, Homemaker, больше возможностей постройки и жителей.</p>
+  <p>🧥 <b>Броня и одежда.</b> Улучшенная броня, рюкзаки, скрытая броня.</p>
+  <p>🔫 <b>Оружие.</b> Новое оружие в духе игры.</p>
+  <p>🔊 <b>Звук.</b> Реалистичное эхо, шаги, звук силовой брони и оружия.</p>
+<!-- search:start -->
+  <h2>Что такое Atomic Nights</h2>
+  <p>Atomic Nights&nbsp;- сборка модов для Fallout 4 версии 1.11.240 со всеми шестью дополнениями, 170+ модов (точное число зависит от версии). Стиль&nbsp;- «ванилла+»: это тот же Fallout 4, только стабильнее, красивее и удобнее. Внутри исправления движка и поселений, удобный инвентарь и верстак, новые текстуры, свет и погода, детальные лица, оружие и броня в духе игры, новые истории и места в Содружестве, расширенное строительство поселений и более реалистичный звук.</p>
+  <h2>Для кого эта сборка</h2>
+  <p>Для тех, кто хочет перепройти Fallout 4 с исправлениями старых неудобств и частых причин вылетов, но не хочет менять правила игры. Вручную ставить F4SE, подбирать исправления и выстраивать порядок загрузки не придётся: Funky Launcher проверит версию игры и дополнения, скачает моды со страниц авторов на Nexus Mods и соберёт сборку в отдельной папке. Отдельные моды можно выключать в лаунчере, а важные для работы сборки остаются под замком.</p>
+  <h2>Стандартная, Высокая или Ультра</h2>
+  <p>Стандартная&nbsp;- основа сборки; ориентир: Core i7-4790 или Ryzen 5 1500X, GTX 1060 6 ГБ или RX 580 8 ГБ. Высокая добавляет моды, которые постоянно работают в фоне: больше людей, встреч и новое поведение врагов в бою. Видеокарта нужна та же, но эти моды нагружают процессор, поэтому нужно 6 ядер и больше (i5-8400 или Ryzen 5 2600). Ультра добавляет ещё HD-графику&nbsp;- текстуры, лица, дальние виды: процессор тоже от 6 ядер, видеокарта&nbsp;- от RTX 2060 или RX 6600 с 8 ГБ видеопамяти. Во всех версиях нужно 16 ГБ оперативной памяти и SSD: около 85 ГБ под сборку (Ультра&nbsp;- около 90 ГБ) плюс сама игра. Это ориентир, а не замер. Лаунчер подсказывает версию по вашему компьютеру; менять её лучше на новой игре.</p>
+  <h2>Частые вопросы</h2>
+  <h3>Что нужно, чтобы поставить Atomic Nights?</h3>
+  <p>Fallout 4 версии 1.11.240 и все 6 дополнений, аккаунт Nexus Mods (подойдёт бесплатный), Windows 10 или 11 (64-бит) и место на диске. Лаунчер проверит это до установки.</p>
+  <h3>Нужен ли Nexus Premium?</h3>
+  <p>Нет. С Premium моды скачиваются сами, без него лаунчер ведёт по шагам: на странице каждого мода нужно один раз нажать «Slow download».</p>
+  <h3>Что будет с моей игрой?</h3>
+  <p>Сборка ставится в отдельную папку. В папку игры лаунчер кладёт только 2 небольших файла загрузчика F4SE; кнопка «Вернуть чистую игру» их убирает.</p>
+  <h3>Что делать, если игра вылетает?</h3>
+  <p>В лаунчере есть «Проверить файлы», «Починить», возврат к предыдущей версии сборки и «Собрать отчёт об ошибке».</p>
+  <h3>Можно ли выключить мод, который мне не нужен?</h3>
+  <p>Да, в окне «Моды сборки». Учтите: выключение мода посреди прохождения может испортить сохранения. По умолчанию лаунчер делает копию сохранений перед каждым запуском игры из него.</p>
+<!-- /search -->
+  <h2>Что пришло с лаунчером 0.1.23</h2>
+  <p>7 новых исправлений через F4SE:</p>
+  <ul>
+    <li>исправления для более плавной работы игры;</li>
+    <li>исправления освещения и чёрной земли вдалеке;</li>
+    <li>трава колышется от ветра и шагов;</li>
+    <li>звук глушится стенами и дверьми;</li>
+    <li>исправления поселений и мастерской.</li>
+  </ul>
+  <p>А ещё: окно игры больше не открывается маленьким, язык игры ставится правильно.</p>
+  <h2>Что нового в 0.1.2</h2>
+  <ul>
+    <li>Исправления перевода.</li>
+  </ul>
+  <h2>Что нового в 0.1.1</h2>
+  <ul>
+    <li>Русская версия: больше 11 000 названий из модов теперь на русском: предметы, оружие и броня, модификации, имена персонажей, помещения, объекты мастерской и подписи на кнопках. Если в игре уже есть официальное название, берём его.</li>
+    <li>Перевод автоматический, с помощью ИИ, возможны ошибки; бесплатный. Описания, диалоги, цели заданий и несколько модов, авторы которых запрещают изменения, остаются на английском. Файлы авторов не меняются: перевод собирается отдельным патчем на твоём компьютере.</li>
+    <li>Нашёл смешной перевод или ошибку&nbsp;- пришли снимок через «Сообщить о недочёте» в лаунчере: стараемся исправить в обновлениях.</li>
+    <li>Чтобы обновиться, нажми «Обновить» на странице сборки: заново ничего не скачивается.</li>
+  </ul>
+  <h2>Как ставится</h2>
+  <p>Лаунчер сам проверяет игру (версия 1.11.240 и все дополнения), скачивает моды с Nexus и собирает сборку в отдельную папку. С аккаунтом Nexus Premium всё скачивается само; без Premium лаунчер ведёт по шагам: у каждого мода один раз нажимаешь «Slow download»&nbsp;- дольше, но сборка та же. Загрузчик F4SE лаунчер кладёт в папку игры сам (2 файла), кнопка «Вернуть чистую игру» его убирает. Запускай игру кнопкой «Играть» в лаунчере.</p>
+  <h2>Что нужно</h2>
+  <ul>
+    <li>Игра Fallout 4 версии 1.11.240 + все 6 дополнений.</li>
+    <li>Аккаунт Nexus Mods (бесплатный подойдёт).</li>
+    <li>Место на SSD: игра + около 85 ГБ под сборку и архивы модов, для Ультры&nbsp;- около 90 ГБ (русская озвучка&nbsp;- ещё ~10 ГБ).</li>
+    <li>Windows 10 или 11 (64-бит). Ориентир по железу, а не замер: Стандартная и Высокая&nbsp;- GTX 1060 6 ГБ или RX 580 8 ГБ; Высокая и Ультра&nbsp;- процессор от 6 ядер (i5-8400 или Ryzen 5 2600); Ультра&nbsp;- RTX 2060 или RX 6600 от 8 ГБ видеопамяти; везде 16 ГБ ОЗУ. Проверено только на ноутбуке с i7-13700HX, RTX 4080 Laptop и 32 ГБ ОЗУ; английская версия собирается из тех же модов, в игре проверена русская.</li>
+  </ul>
+  <h2>Русская озвучка</h2>
+  <p>Нейроозвучка «Russian voice for Fallout 4» 2.4 (<a href="https://www.nexusmods.com/fallout4/mods/85110" rel="noopener">https://www.nexusmods.com/fallout4/mods/85110</a>)&nbsp;- стороннее дополнение автора: включается галочкой, файл берётся со страницы автора на Nexus. С версией 1.11.240 не проверена.</p>
+  <p class="small">Все моды скачиваются со страниц авторов на Nexus Mods&nbsp;- поддержите их Endorse. Atomic Nights&nbsp;- неофициальная фанатская сборка модов. Она не одобрена и не поддерживается Bethesda Game Studios, Bethesda Softworks и ZeniMax Media. Fallout и Bethesda&nbsp;- товарные знаки их владельцев. Моды принадлежат их авторам.</p>
+  <h2>Другие сборки</h2>
+  <p class="others"><a href="/neon-nights/">Neon Nights</a> <a href="/nova-nights/">Nova Nights</a> <a href="/gta-v/">GTA V Enhanced</a></p>
+</main>
+<script src="/assets/support-chat.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0bbf324ca83440c693bdeb9b1338dcdc"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

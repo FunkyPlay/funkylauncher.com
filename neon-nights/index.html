@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Nights&nbsp;- сборка модов для Cyberpunk 2077 | Funky Launcher</title>
+<meta name="description" content="Большая сборка для Cyberpunk 2077 2.5 + Phantom Liberty: 400+ модов, новая графика и погода, живой Найт-Сити, квартиры, сотни вещей, романы и машины. Версия сборки - русская или английская.">
+<link rel="canonical" href="https://funkylauncher.com/neon-nights/">
+<link rel="alternate" hreflang="ru" href="https://funkylauncher.com/neon-nights/">
+<link rel="alternate" hreflang="en" href="https://funkylauncher.com/en/neon-nights/">
+<link rel="alternate" hreflang="x-default" href="https://funkylauncher.com/en/neon-nights/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Neon Nights - сборка модов для Cyberpunk 2077 | Funky Launcher">
+<meta property="og:description" content="Большая сборка для Cyberpunk 2077 2.5 + Phantom Liberty: 400+ модов, новая графика и погода, живой Найт-Сити, квартиры, сотни вещей, романы и машины. Версия сборки - русская или английская.">
+<meta property="og:url" content="https://funkylauncher.com/neon-nights/">
+<meta property="og:image" content="https://funkylauncher.com/assets/ml-neon.jpg">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Neon Nights (Cyberpunk 2077)", "url": "https://funkylauncher.com/neon-nights/", "inLanguage": "ru", "description": "Большая сборка для Cyberpunk 2077 2.5 + Phantom Liberty: 400+ модов, новая графика и погода, живой Найт-Сити, квартиры, сотни вещей, романы и машины. Версия сборки - русская или английская.", "image": "https://funkylauncher.com/assets/ml-neon.jpg", "applicationCategory": "GameApplication", "operatingSystem": "Windows 10, Windows 11", "downloadUrl": "https://funkylauncher.com/download/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isPartOf": {"@type": "SoftwareApplication", "name": "Funky Launcher", "url": "https://funkylauncher.com/"}}
+</script>
+<!-- search:ld --><script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ru", "mainEntity": [{"@type": "Question", "name": "Что нужно, чтобы поставить Neon Nights?", "acceptedAnswer": {"@type": "Answer", "text": "Cyberpunk 2077 версии 2.5 с Phantom Liberty и бесплатным дополнением REDmod, аккаунт Nexus Mods (подойдёт бесплатный), Windows 10 или 11 (64-бит) и свободное место на диске. Лаунчер проверит это до установки."}}, {"@type": "Question", "name": "Нужен ли Nexus Premium?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. С Premium моды скачиваются сами, без него лаунчер ведёт по шагам: на странице каждого мода нужно один раз нажать «Slow download»."}}, {"@type": "Question", "name": "Что будет с моей игрой?", "acceptedAnswer": {"@type": "Answer", "text": "Сборка ставится в отдельную папку. В папку игры лаунчер кладёт только 6 небольших служебных файлов-загрузчиков, без которых моды не запускаются; кнопка «Вернуть чистую игру» их убирает."}}, {"@type": "Question", "name": "Что делать, если игра вылетает?", "acceptedAnswer": {"@type": "Answer", "text": "В лаунчере есть «Проверить файлы», «Починить», возврат к предыдущей версии сборки и «Собрать отчёт об ошибке». После вылета окно покажет, какой мод мог быть причиной."}}, {"@type": "Question", "name": "Можно ли выключить мод, который мне не нужен?", "acceptedAnswer": {"@type": "Answer", "text": "Да, в окне «Моды сборки». Учтите: выключение мода посреди прохождения может испортить сохранения. По умолчанию лаунчер делает копию сохранений перед каждым запуском игры из него."}}]}
+</script><!-- /search -->
+<style>
+:root { --bg: #07070d; --card: #11111c; --line: #24243a; --text: #fff; --muted: #b3b3c6; --pink: #ff3fd2; --cyan: #7ae8ff; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { min-height: 100vh; color: var(--text); font: 1.02rem/1.6 "Segoe UI", system-ui, sans-serif; padding: 1.5rem 16px 3rem;
+  background:
+    radial-gradient(60vw 50vh at 100% 0%, rgba(255,63,210,.18), transparent 70%),
+    radial-gradient(50vw 50vh at 0% 100%, rgba(122,232,255,.13), transparent 70%),
+    var(--bg); background-attachment: fixed; }
+main { max-width: 52rem; margin: 0 auto; }
+header { display: flex; align-items: center; gap: .7rem; margin-bottom: 2rem; }
+header img { width: 34px; height: 34px; }
+a { color: var(--cyan); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.badge { display: inline-block; padding: .25rem .7rem; border: 1px solid var(--cyan); border-radius: 999px; color: var(--cyan);
+  font-weight: 700; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 1rem; }
+h1 { font: 700 clamp(2.2rem, 1.4rem + 4vw, 3.6rem)/1 "Bahnschrift", "Arial Narrow", sans-serif; font-stretch: 75%;
+  text-transform: uppercase; transform: skewX(-9deg); margin-bottom: .5rem; }
+h1 span { background: linear-gradient(90deg, var(--pink), var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+.sub { color: var(--muted); font-size: 1.1rem; margin-bottom: 1.2rem; }
+h2 { font-size: 1.25rem; margin: 1.8rem 0 .6rem; }
+.pic { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); margin: 1.2rem 0 .5rem; }
+p, li { color: var(--muted); max-width: 72ch; margin: .5rem 0; }
+p b, li b { color: var(--text); }
+ul { margin-left: 1.3rem; }
+.cta { margin: 1.4rem 0; }
+.btn { display: inline-block; margin: .3rem 0 .6rem; padding: 1rem 1.8rem; border-radius: 12px; background: var(--pink); color: #14000f;
+  font-weight: 800; text-decoration: none; box-shadow: 0 10px 40px -10px rgba(255,63,210,.8); }
+.btn:focus-visible, a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+.free { font-size: .92rem; margin-top: 0; }
+.others { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; margin-top: .4rem; }
+.gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.vid { margin-top: .9rem; font-weight: 600; }
+.gal img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+.gal:focus-visible, .gal a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; border-radius: 12px; }
+@media (max-width: 640px) { .gal { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 86%; overflow-x: auto;
+  scroll-snap-type: x mandatory; padding-bottom: 8px; } .gal a { scroll-snap-align: start; } }
+.small { font-size: .8rem; opacity: .8; margin-top: 2.5rem; }
+h3 { font-size: 1.05rem; color: var(--text); margin: 1.2rem 0 .3rem; }
+</style>
+</head>
+<body>
+<main>
+  <header><a href="/"><img src="/assets/icon.png" alt="Funky Launcher"></a><a href="/">← funkylauncher.com</a>
+  <span style="margin-left:auto"><a href="/en/neon-nights/" lang="en">EN</a></span></header>
+  <div class="badge">Доступно в Funky Launcher</div>
+  <h1><span>Neon Nights</span></h1>
+  <p class="sub">сборка модов для Cyberpunk 2077</p>
+  <img class="pic" src="/assets/ml-neon.jpg" alt="Neon Nights - Cyberpunk 2077" width="1600" height="900">
+  <p><b>Neon Nights</b>&nbsp;- сборка модов для Cyberpunk 2077, которую я собирал и тестировал сам. Цель&nbsp;- сделать Найт-Сити красивее, живее и интереснее, но без перекоса в «другую игру». Всё настроено и подобрано так, чтобы работать вместе.</p>
+  <div class="cta"><a class="btn" href="/download/">Скачать Funky Launcher</a>
+  <p class="free">Лаунчер бесплатный. Сборку выбираешь в библиотеке лаунчера.</p></div>
+  <h2>Как выглядит сборка</h2>
+  <div class="gal" tabindex="0" role="group" aria-label="Как выглядит сборка"><a href="/assets/gallery/neon-1.jpg"><img src="/assets/gallery/neon-1.jpg" alt="Найт-Сити ночью" width="1600" height="900" loading="lazy"></a><a href="/assets/gallery/neon-2.jpg"><img src="/assets/gallery/neon-2.jpg" alt="Найт-Сити под дождём" width="1600" height="900" loading="lazy"></a><a href="/assets/gallery/neon-3.jpg"><img src="/assets/gallery/neon-3.jpg" alt="Найт-Сити, мокрые улицы" width="1600" height="900" loading="lazy"></a></div>
+  <p class="vid"><a href="https://youtu.be/fV1Kl6o7K7o" rel="noopener">▶ Смотреть ролик на YouTube</a></p>
+  <h2>Коротко</h2>
+  <ul>
+    <li>Игра: Cyberpunk 2077 версии 2.5 + Phantom Liberty.</li>
+    <li>Модов: 400+ в основе (с русскими переводами ещё больше).</li>
+    <li>Версия сборки: «Русская» или «Английская», выбирается в лаунчере.</li>
+    <li>Нужно: установленная игра нужной версии и аккаунт Nexus Mods (подойдёт бесплатный).</li>
+  </ul>
+  <h2>Что меняется в игре</h2>
+  <p>🌆 <b>Графика, свет и погода.</b> HD-текстуры, новое освещение Найт-Сити и Догтауна, погода, дождь и вода, LUT-фильтры на выбор, дальние тени.</p>
+  <p>🏙 <b>Живой город и геймплей.</b> События на улицах, умнее полиция, банды на улицах (мод войн банд и его основа CyberScript временно выключены, включаются в Mod Organizer), такси, рулетка и блэкджек, новые квесты и контракты, наёмники-союзники, тренеры навыков, рэгдолл-физика, ближний бой. Метки добычи на контейнерах (видно, что внутри), автоподбор добычи, фонарик, сброс характеристик в любой момент, запуск без заставок, скины и имя оружия при крафте.</p>
+  <p>👗 <b>Магазины и одежда.</b> Виртуальные магазины в компьютере V: сотни вещей, обувь, аксессуары, украшения.</p>
+  <p>💇 <b>Причёски.</b> Больше 50 новых, многие с физикой волос.</p>
+  <p>🧑 <b>Тело и лицо.</b> Детальные лица и кожа, глаза, макияж, тату, тело от первого лица, Appearance Menu Mod.</p>
+  <p>❤️ <b>Романы и NPC.</b> Джуди, Панам, Ривер и Керри: свидания и новые разговоры.</p>
+  <p>🍸 <b>Персонажи.</b> С фиксерами, барменами, торговцами и риперами можно говорить. V говорит чаще, у неё новые реплики (в русской версии&nbsp;- с русской озвучкой этих реплик).</p>
+  <p>🏠 <b>Квартиры.</b> Улучшенные стандартные и новые дома: вилла, особняк, пентхаус с гаражом.</p>
+  <p>🚗 <b>Машины.</b> Реальные суперкары и классика, автосалон, вид из кабины, вызов машины.</p>
+  <p>📸 Фоторежим, 📻 радио на русском, 🖥 настраиваемый HUD и удобные меню.</p>
+  <p>🔧 Все нужные фреймворки (CET, RED4ext, redscript, ArchiveXL, TweakXL, Codeware), исправления и защита от вылетов.</p>
+<!-- search:start -->
+  <h2>Что такое Neon Nights</h2>
+  <p>Neon Nights&nbsp;- это готовая сборка модов для Cyberpunk 2077 с дополнением Phantom Liberty: сотни модов (их число зависит от версии), которые уже подобраны и настроены друг под друга. Она меняет то, что видно каждую минуту: свет и погоду, улицы Найт-Сити, квартиры, одежду, машины и бой. Появляются новые занятия и мелочи, из которых складывается ощущение живого города: вызванная машина подъезжает прямо к вам и едет следом, есть автопилот, оружие в обеих руках и новый вид от третьего лица. Сюжет игры остаётся на месте.</p>
+  <h2>Для кого эта сборка</h2>
+  <p>Для тех, кто хочет вернуться в Найт-Сити и увидеть его другим, но не готов тратить вечера на поиск модов, проверку зависимостей и разбор конфликтов. Не нужно знать, что такое RED4ext или ArchiveXL: Funky Launcher проверит игру и компьютер, скачает моды со страниц авторов на Nexus Mods и соберёт всё в отдельной папке. Если хочется тонкой настройки, отдельные моды можно выключать прямо в лаунчере; важные для работы сборки остаются под замком.</p>
+  <h2>Стандартная, Высокая или Ультра</h2>
+  <p>Стандартная&nbsp;- основа сборки, для компьютера поскромнее. Высокая&nbsp;- это Стандартная плюс графические моды и моды, работающие в фоне. Ультра добавляет ещё тяжёлую графику и рассчитана на мощную видеокарту. Лаунчер смотрит на ваш компьютер и подсказывает подходящую версию. Рекомендуемые требования самой игры (настройки «Высокие», 1080p; это не проверка сборки): процессор Core i7-12700 или Ryzen 7 7800X3D, видеокарта RTX 2060 Super или RX 5700 XT с 8 ГБ видеопамяти, 16 ГБ оперативной памяти. Если у вас 16 ГБ оперативной памяти и 8 ГБ видеопамяти, лучше берите Стандартную. Место на SSD: около 70 ГБ под игру и около 40 ГБ под сборку. Для 2K и 4K нужна видеокарта мощнее.</p>
+  <h2>Частые вопросы</h2>
+  <h3>Что нужно, чтобы поставить Neon Nights?</h3>
+  <p>Cyberpunk 2077 версии 2.5 с Phantom Liberty и бесплатным дополнением REDmod, аккаунт Nexus Mods (подойдёт бесплатный), Windows 10 или 11 (64-бит) и свободное место на диске. Лаунчер проверит это до установки.</p>
+  <h3>Нужен ли Nexus Premium?</h3>
+  <p>Нет. С Premium моды скачиваются сами, без него лаунчер ведёт по шагам: на странице каждого мода нужно один раз нажать «Slow download».</p>
+  <h3>Что будет с моей игрой?</h3>
+  <p>Сборка ставится в отдельную папку. В папку игры лаунчер кладёт только 6 небольших служебных файлов-загрузчиков, без которых моды не запускаются; кнопка «Вернуть чистую игру» их убирает.</p>
+  <h3>Что делать, если игра вылетает?</h3>
+  <p>В лаунчере есть «Проверить файлы», «Починить», возврат к предыдущей версии сборки и «Собрать отчёт об ошибке». После вылета окно покажет, какой мод мог быть причиной.</p>
+  <h3>Можно ли выключить мод, который мне не нужен?</h3>
+  <p>Да, в окне «Моды сборки». Учтите: выключение мода посреди прохождения может испортить сохранения. По умолчанию лаунчер делает копию сохранений перед каждым запуском игры из него.</p>
+<!-- /search -->
+  <h2>Что нового в 0.1.10</h2>
+  <ul>
+    <li>Новые глаза: Unique Eyes 3.0, Kala's и Cosplay.</li>
+    <li>Вернулся Project Capricorn (меню на F10).</li>
+    <li>Часть модов заменили на аналоги; добавлены новые позы, убежище и правки добиваний.</li>
+  </ul>
+  <h2>Что было в 0.1.8</h2>
+  <ul>
+    <li>Вызванная машина теперь подъезжает прямо к вам и едет следом (Curbside).</li>
+    <li>Если игра вылетит, окно покажет, какой мод мог быть причиной (Advanced Crash Reporter). Пришлите «Отчёт об ошибке»&nbsp;- так мы найдём причину быстрее.</li>
+    <li>Исправлено: у тех, кто обновлялся со старых версий, работали сразу два вида от третьего лица. Остался один&nbsp;- Cyber Sight, клавиша F1.</li>
+  </ul>
+  <h2>Что было в 0.1.7</h2>
+  <ul>
+    <li>Новый вид от третьего лица&nbsp;- Cyber Sight (включается на F1): бой, катана, Сандевистан и машины от третьего лица работают стабильнее.</li>
+    <li>Красивые эффекты Сандевистана и рывка (ESDE).</li>
+    <li>Три версии сборки на выбор в лаунчере: Стандартная, Высокая и Ультра.</li>
+    <li>Мод Responsive NPCs выключен по умолчанию: в нашей сборке с ним были вылеты. Включить можно в лаунчере на свой риск.</li>
+  </ul>
+  <h2>Что было в 0.1.6</h2>
+  <ul>
+    <li>Обновлены моды: Much Better Contracts (заказы от фиксеров, 2.4.6), Villa V (вилла в North Oak, 1.3), Enhanced Craft (крафт со своими скинами и именем оружия, 4.2.0), REDscope (помогает найти причину вылета, 3.0).</li>
+    <li>Мод войн банд и его основа CyberScript выключены по умолчанию. Чтобы включить банды, поставь в Mod Organizer галочки у трёх модов: The Gangs of Night City, Cyberscript и CyberScript Core Animation Archive.</li>
+  </ul>
+  <h2>Что было в 0.1.5</h2>
+  <ul>
+    <li>Исправлены вылеты в бою и при загрузке сохранения.</li>
+    <li>Мод войн банд (The Gangs of Night City) временно выключен: из-за него игра вылетала в бою. Включить можно в Mod Organizer, галочкой у мода. Мы ищем исправление и вернём его.</li>
+  </ul>
+  <h2>Что было в 0.1.4</h2>
+  <ul>
+    <li>Автопилот (Auto Drive Enhanced): можно пересесть на пассажирское место и стрелять, высунуть локоть в окно, сесть на заднее сиденье.</li>
+    <li>Оружие в каждой руке (Expanded Dual Wielding): пистолеты, револьверы, клинок с пистолетом.</li>
+    <li>Оружие видно в кобуре и на теле (Visual Holsters); работает с кобурами и рюкзаками Zenitex, которые уже есть в сборке.</li>
+    <li>В русской версии больше 3 500 названий вещей из модов теперь на русском: одежда, броня, оружие, фоторежим. Перевод автоматический, с помощью ИИ, возможны ошибки; файлы авторов не меняются, описания вещей остаются на английском. Нашёл смешной перевод или ошибку&nbsp;- пришли снимок через «Сообщить о недочёте» в лаунчере: стараемся исправить в обновлениях.</li>
+  </ul>
+  <h2>Что было в 0.1.3</h2>
+  <ul>
+    <li>Добавлен CyberScript: с ним заработали банды на улицах (мод The Gangs of Night City). Наши правки убирают вылеты и поток ошибок.</li>
+    <li>Метки добычи на контейнерах, автоподбор добычи, фонарик.</li>
+    <li>Сброс характеристик в любой момент, запуск без заставок, скины и имя оружия при крафте.</li>
+    <li>V говорит чаще, у неё новые реплики. В русской версии&nbsp;- ещё 5 переводов и русская озвучка новых реплик.</li>
+  </ul>
+  <h2>Как ставится</h2>
+  <p>Лаунчер сам проверяет игру, скачивает моды с Nexus и собирает сборку в отдельную папку. С аккаунтом Nexus Premium всё скачивается само; без Premium лаунчер ведёт по шагам: у каждого мода нужно один раз нажать «Slow download», это дольше, но сборка получается та же. В папку игры лаунчер кладёт только 6 небольших служебных файлов-загрузчиков (CET, RED4ext, redscript)&nbsp;- без них моды не запустятся. Кнопка «Вернуть чистую игру» их убирает. Запускай игру кнопкой «Играть» в лаунчере.</p>
+  <h2>Что нужно</h2>
+  <ul>
+    <li>Игра Cyberpunk 2077 версии 2.5 с Phantom Liberty и бесплатное дополнение REDmod (без него сборка может не запуститься; лаунчер проверит).</li>
+    <li>Аккаунт Nexus Mods (бесплатный подойдёт).</li>
+    <li>Место на диске: около 40 ГБ под сборку вместе со скачанными файлами, плюс сама игра.</li>
+    <li>Windows 10 или 11 (64-бит). Сборка собрана и проверена на ПК с i7-13700HX, RTX 4080 Laptop и 32 ГБ ОЗУ; минимальные требования пока не проверены.</li>
+  </ul>
+  <h2>Что не входит</h2>
+  <p>Русская озвучка Phantom Liberty DreamVoice&nbsp;- авторы не разрешают включать её в сборки; ставится отдельно со страницы авторов <a href="https://www.playground.ru/cyberpunk_2077/file/cyberpunk_2077_gibridnyj_dublyazh_dlya_dlc_phantom_liberty_v1_0_5_3_dreamvoice-1691775" rel="noopener">https://www.playground.ru/cyberpunk_2077/file/cyberpunk_2077_gibridnyj_dublyazh_dlya_dlc_phantom_liberty_v1_0_5_3_dreamvoice-1691775</a>.</p>
+  <p class="small">Все моды скачиваются со страниц авторов на Nexus Mods&nbsp;- поддержите их Endorse. Neon Nights&nbsp;- неофициальная фанатская сборка, не одобрена и не поддерживается CD PROJEKT S.A. Cyberpunk 2077&nbsp;- товарный знак CD PROJEKT S.A.; моды принадлежат их авторам.</p>
+  <h2>Другие сборки</h2>
+  <p class="others"><a href="/nova-nights/">Nova Nights</a> <a href="/atomic-nights/">Atomic Nights</a> <a href="/gta-v/">GTA V Enhanced</a></p>
+</main>
+<script src="/assets/support-chat.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0bbf324ca83440c693bdeb9b1338dcdc"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
