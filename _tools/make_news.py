@@ -30,14 +30,12 @@ UI = {
            "list_desc": "Короткие новости игр и модов: Cyberpunk 2077, Starfield, Fallout 4 и другие. Каждый день.",
            "src": "Источник", "more": "Все новости", "btn": "Скачать Funky Launcher", "btn_href": "/download/",
            "free": "Лаунчер и все сборки бесплатны.", "title": "Заголовок", "short": "Коротко",
-           "fine": "Funky Launcher — независимый неофициальный проект. Он не связан с издателями и разработчиками игр "
-                   "и не одобрен ими. Названия игр и товарные знаки принадлежат их владельцам."},
+           "fine": "Моды принадлежат их авторам. Независимый неофициальный проект."},
     "en": {"home": "/en/", "dir": "/en/news/", "list": "News", "sub": "Game and mod news — Funky Launcher",
            "list_desc": "Short game and mod news: Cyberpunk 2077, Starfield, Fallout 4 and more. Every day.",
            "src": "Source", "more": "All news", "btn": "Download Funky Launcher", "btn_href": "/en/download/",
            "free": "The launcher and all modlists are free.", "title": "Title", "short": "Short",
-           "fine": "Funky Launcher is an independent, unofficial project. It is not affiliated with or endorsed by any "
-                   "game publisher or developer. All game names and trademarks belong to their respective owners."},
+           "fine": "Mods belong to their authors. An independent, unofficial project."},
 }
 
 

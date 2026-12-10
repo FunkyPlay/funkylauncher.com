@@ -59,7 +59,7 @@ T = {
         "terms_href": "/legal.html#clips",
         "bye": "Спасибо, что пробуешь, пишешь и ждёшь обновления. Увидимся в игре!",
         "dl": "Скачать Funky Launcher", "dl_href": "/download/",
-        "fine": "Funky Launcher — независимая неофициальная программа, сборки — фанатские. Они не одобрены и не поддерживаются CD PROJEKT RED, Bethesda Game Studios, Bethesda Softworks, ZeniMax Media, Rockstar Games, Take-Two Interactive, Nexus Mods и Wabbajack. Названия игр и товарные знаки принадлежат их владельцам. Моды принадлежат их авторам.",
+        "fine": "Моды принадлежат их авторам. Независимый неофициальный проект.",
     },
     "en": {
         "title": "About FunkyPlay — who makes Funky Launcher and the modlists",
@@ -86,7 +86,7 @@ T = {
         "terms_href": "/legal.html#clips-en",
         "bye": "Thanks for trying, writing and waiting for updates. See you in the game!",
         "dl": "Download Funky Launcher", "dl_href": "/en/download/",
-        "fine": "Funky Launcher is an independent, unofficial app; the modlists are fan-made. They are not approved or endorsed by CD PROJEKT RED, Bethesda Game Studios, Bethesda Softworks, ZeniMax Media, Rockstar Games, Take-Two Interactive, Nexus Mods or Wabbajack. All game names and trademarks belong to their owners. Mods belong to their authors.",
+        "fine": "Mods belong to their authors. An independent, unofficial project.",
     },
 }
 

@@ -34,14 +34,11 @@ UI = {
     "ru": {"home": "/", "prefix": "/", "back": "← funkylauncher.com", "btn": "Скачать Funky Launcher",
            "btn_href": "/download/", "free": "Лаунчер бесплатный, сборку выбираешь в его библиотеке.",
            "lists": "Сборки", "title_key": "Заголовок", "desc_key": "Описание", "sub": "Funky Launcher — помощь",
-           "fine": "Funky Launcher — независимый неофициальный проект. Он не связан с издателями и разработчиками игр, "
-                   "с Nexus Mods и Wabbajack и не одобрен ими. Названия игр и товарные знаки принадлежат их владельцам."},
+           "fine": "Моды принадлежат их авторам. Независимый неофициальный проект."},
     "en": {"home": "/en/", "prefix": "/en/", "back": "← funkylauncher.com", "btn": "Download Funky Launcher",
            "btn_href": "/en/download/", "free": "The launcher is free; pick the modlist in its library.",
            "lists": "Modlists", "title_key": "Title", "desc_key": "Description", "sub": "Funky Launcher — help",
-           "fine": "Funky Launcher is an independent, unofficial project. It is not affiliated with or endorsed by any "
-                   "game publisher or developer, or by Nexus Mods or Wabbajack. All game names and trademarks belong "
-                   "to their respective owners."},
+           "fine": "Mods belong to their authors. An independent, unofficial project."},
 }
 
 
@@ -133,6 +130,7 @@ TM = {  # slug word -> (RU, EN) trademark line
 
 
 def tm(lang, art) -> str:
+    return ""  # 10.12 Funky: no trademark lines, one short disclaimer at the end only
     if re.search(r"товарн\w* знак|trademark", art[lang]["text"], re.I):
         return ""  # the text already has its own trademark line
     lines = [v[0 if lang == "ru" else 1] for k, v in TM.items() if k in art["slug"]["ru"]]

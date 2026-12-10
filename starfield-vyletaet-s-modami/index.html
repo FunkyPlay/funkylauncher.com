@@ -54,6 +54,12 @@ ul { margin-left: 1.3rem; }
 .btn:focus-visible, a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
 .free { font-size: .92rem; margin-top: 0; }
 .others { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; margin-top: .4rem; }
+.gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.vid { margin-top: .9rem; font-weight: 600; }
+.gal img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+.gal:focus-visible, .gal a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; border-radius: 12px; }
+@media (max-width: 640px) { .gal { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 86%; overflow-x: auto;
+  scroll-snap-type: x mandatory; padding-bottom: 8px; } .gal a { scroll-snap-align: start; } }
 .small { font-size: .8rem; opacity: .8; margin-top: 2.5rem; }
 .tg { margin: 1.6rem 0; padding: 1.1rem 1.2rem; border: 1px solid var(--line); border-left: 4px solid var(--cyan);
   border-radius: 14px; background: var(--card); }
@@ -99,13 +105,12 @@ figcaption { color: var(--muted); font-size: .88rem; margin-top: -.2rem; }
   <p>Нет, это подготовка шейдеров, она идёт после первого запуска, обновления драйвера или игры. Подождите несколько минут и не закрывайте игру.</p>
   <h3>Как отправить отчёт об ошибке?</h3>
   <p>На Главной нажмите «Собрать отчёт об ошибке», архив сохранится на рабочем столе. Пришлите его в чат поддержки в лаунчере и опишите, что происходит после «ИГРАТЬ».</p>
-  <p>Nova Nights&nbsp;- неофициальная фанатская сборка модов, не одобрена и не поддерживается Bethesda Game Studios, Bethesda Softworks и ZeniMax Media. Starfield&nbsp;- товарный знак Bethesda Softworks LLC. Моды принадлежат их авторам.</p>
   <p class="tgline">Новости о модах и играх&nbsp;- в Telegram: <a href="https://t.me/FunkyPlayTV" rel="noopener">@FunkyPlayTV</a></p>
   <div class="cta"><a class="btn" href="/download/">Скачать Funky Launcher</a>
   <p class="free">Лаунчер бесплатный, сборку выбираешь в его библиотеке.</p></div>
   <h2>Сборки</h2>
   <p class="others"><a href="/neon-nights/">Neon Nights</a> <a href="/nova-nights/">Nova Nights</a> <a href="/atomic-nights/">Atomic Nights</a></p>
-  <p class="small">Funky Launcher&nbsp;- независимый неофициальный проект. Он не связан с издателями и разработчиками игр, с Nexus Mods и Wabbajack и не одобрен ими. Названия игр и товарные знаки принадлежат их владельцам.</p>
+  <p class="small">Моды принадлежат их авторам. Независимый неофициальный проект.</p>
 </main>
 <script src="/assets/support-chat.js" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0bbf324ca83440c693bdeb9b1338dcdc"}'></script><!-- End Cloudflare Web Analytics -->

@@ -201,7 +201,7 @@ def page(lang, slug, name, game, img, short, body) -> str:
     others = " ".join(f'<a href="{u["prefix"]}{s}/">{n}</a>' for s, n in [(x[0], x[2]) for x in LISTS] + [BETA] if s != slug)
     content = render(body)
     # the last paragraph is the disclaimer: show it small
-    content = re.sub(r"  <p>([^\n]*?(?:неофициальная|unofficial)[^\n]*)</p>\s*$", r'  <p class="small">\1</p>', content)
+    content = re.sub(r"  <p>([^\n]*?(?:[Нн]еофициальн|[Uu]nofficial)[^\n]*)</p>\s*$", r'  <p class="small">\1</p>', content)
     cta = (f'  <div class="cta"><a class="btn" href="{u["btn_href"]}">{e(u["btn"])}</a>\n'
            f'  <p class="free">{e(u["free"])}</p></div>')
     content = content.replace("  <h2>", cta + "\n" + gallery(lang, slug) + "  <h2>", 1) if "<h2>" in content else content + "\n" + cta

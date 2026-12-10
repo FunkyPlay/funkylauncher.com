@@ -54,6 +54,12 @@ ul { margin-left: 1.3rem; }
 .btn:focus-visible, a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
 .free { font-size: .92rem; margin-top: 0; }
 .others { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; margin-top: .4rem; }
+.gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.vid { margin-top: .9rem; font-weight: 600; }
+.gal img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+.gal:focus-visible, .gal a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; border-radius: 12px; }
+@media (max-width: 640px) { .gal { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 86%; overflow-x: auto;
+  scroll-snap-type: x mandatory; padding-bottom: 8px; } .gal a { scroll-snap-align: start; } }
 .small { font-size: .8rem; opacity: .8; margin-top: 2.5rem; }
 .tg { margin: 1.6rem 0; padding: 1.1rem 1.2rem; border: 1px solid var(--line); border-left: 4px solid var(--cyan);
   border-radius: 14px; background: var(--card); }
@@ -100,7 +106,7 @@ figcaption { color: var(--muted); font-size: .88rem; margin-top: -.2rem; }
   <p class="free">The launcher is free; pick the modlist in its library.</p></div>
   <h2>Modlists</h2>
   <p class="others"><a href="/en/neon-nights/">Neon Nights</a> <a href="/en/nova-nights/">Nova Nights</a> <a href="/en/atomic-nights/">Atomic Nights</a></p>
-  <p class="small">Funky Launcher is an independent, unofficial project. It is not affiliated with or endorsed by any game publisher or developer, or by Nexus Mods or Wabbajack. All game names and trademarks belong to their respective owners. Cyberpunk 2077 is a trademark of CD PROJEKT S.A.</p>
+  <p class="small">Mods belong to their authors. An independent, unofficial project.</p>
 </main>
 <script src="/assets/support-chat.js" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0bbf324ca83440c693bdeb9b1338dcdc"}'></script><!-- End Cloudflare Web Analytics -->
