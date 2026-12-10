@@ -92,6 +92,9 @@ details[open] > .more .o { display: none; } details:not([open]) > .more .c { dis
 .icons a:hover { background: rgba(255,255,255,.14); }
 .icons img { width: 26px; height: 26px; }
 .icons img.round { border-radius: 50%; }
+.icons.capped { row-gap: 30px; margin-bottom: 30px; }  /* 10.12 Design: small captions under the two YouTube icons */
+.icons a { position: relative; }
+.icons .cap { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 4px; font-size: .72rem; line-height: 1.2; color: var(--muted); white-space: nowrap; }
 .sub { border-top: 1px solid var(--line); padding-top: 14px; color: var(--muted); font-size: .95rem; }
 .sub a { font-weight: 600; }
 .pick { position: relative; }

@@ -19,8 +19,8 @@ SLUG = {"ru": "o-proekte", "en": "en/about"}
 FOLLOW = {
     "ru": [("telegram", "Telegram", "https://t.me/FunkyPlayTV"), ("youtube", "YouTube", "https://www.youtube.com/@FunkyPlayTV"),
            ("vk", "VK", "https://vk.ru/club243387744"), ("dzen", "Дзен", "https://dzen.ru/id/6afccd95afaa4c74b7261442")],
-    "en": [("telegram", "Telegram", "https://t.me/FunkyLauncher"), ("youtube", "Cyberpunk Neon Nights by Funky: the modlist", "https://www.youtube.com/@FunkyNeonNights"),
-           ("youtube", "Funky Launcher: guides", "https://www.youtube.com/@FunkyLauncher"),
+    "en": [("telegram", "Telegram", "https://t.me/FunkyLauncher"), ("youtube", "Cyberpunk Neon Nights by Funky: the modlist", "https://www.youtube.com/@FunkyNeonNights", "Neon Nights"),
+           ("youtube", "Funky Launcher: guides", "https://www.youtube.com/@FunkyLauncher", "Launcher"),
            ("instagram", "Instagram", "https://www.instagram.com/funkyneonnights/"),
            ("tiktok", "TikTok", "https://www.tiktok.com/@fynkyplaytv"),  # 10.12: new nickname from Social
            ("facebook", "Facebook", "https://www.facebook.com/profile.php?id=61596649450026")],
@@ -114,6 +114,9 @@ details[open] > .more .o { display: none; } details:not([open]) > .more .c { dis
 .icons a:hover { background: rgba(255,255,255,.14); }
 .icons img { width: 26px; height: 26px; }
 .icons img.round { border-radius: 50%; }
+.icons.capped { row-gap: 30px; margin-bottom: 30px; }  /* 10.12 Design: small captions under the two YouTube icons */
+.icons a { position: relative; }
+.icons .cap { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 4px; font-size: .72rem; line-height: 1.2; color: var(--muted); white-space: nowrap; }
 .sub { border-top: 1px solid var(--line); padding-top: 14px; color: var(--muted); font-size: .95rem; }
 .sub a { font-weight: 600; }
 .pick { position: relative; }
@@ -141,10 +144,12 @@ def page(lang: str) -> str:
     other = f"/{SLUG['en' if lang == 'ru' else 'ru']}/"
     rows = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in t["rows"])
     daily = "".join(f"<li>{e(x)}</li>" for x in t["daily"])
-    icons = "".join(f'<a href="{e(u)}" rel="noopener" title="{e(n)}" aria-label="{e(n)}">{icon(i)}</a>' for i, n, u in FOLLOW[lang])
+    icons = "".join(f'<a href="{e(f[2])}" rel="noopener" title="{e(f[1])}" aria-label="{e(f[1])}">{icon(f[0])}'
+                    + (f'<span class="cap" aria-hidden="true">{e(f[3])}</span>' if len(f) > 3 else "") + "</a>" for f in FOLLOW[lang])
+    capped = " capped" if any(len(f) > 3 for f in FOLLOW[lang]) else ""
     quests = [f"""<article class="card q"><div class="kick">{t['quest']} 1</div><h3>{e(t['q1'][0])}</h3>
       <p class="grow">{e(t['q1'][1])}</p>
-      <div class="icons">{icons}</div>
+      <div class="icons{capped}">{icons}</div>
       <p class="sub"><a href="{home}">{t['site']}</a> · <a href="https://github.com/FunkyPlay/FunkyLauncher" rel="noopener">GitHub</a> ⭐ {t['star']}</p></article>"""]
     if "q2" in t:
         links = "".join(f'<li><a href="{e(u)}" rel="noopener">{e(n)}</a></li>' for n, u in RATES)
