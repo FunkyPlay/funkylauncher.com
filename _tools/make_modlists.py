@@ -198,8 +198,24 @@ def ld(lang, url, name, game, img, short) -> str:
     }, ensure_ascii=False)
 
 
+# Search wording for one page (Funky 10.12 «Да, ставьте», via Ideas Advisor). Only EN Neon Nights:
+# RU and the other modlists stay as they are until a separate word.
+SEO = {
+    ("en", "neon-nights"): {
+        "title": "Neon Nights: Cyberpunk 2077 mod list for PC, 400+ mods | Funky Launcher",
+        "desc": ("Cyberpunk 2077 mod list for PC (with Phantom Liberty): 400+ mods with realistic graphics and weather, "
+                 "a third-person view, a livelier Night City, outfits, romances and cars. The free Funky Launcher installs it for you."),
+        "sub": "a Cyberpunk 2077 mod list for PC",
+        "h2": ("How it installs", "How to install the Neon Nights mods"),
+        "follow": ("More modded gameplay:", [("YouTube", "/youtube-en"), ("TikTok", "/tiktok-en"), ("Instagram", "/ig-en")]),
+    },
+}
+
+
 def page(lang, slug, name, game, img, short, body) -> str:
     u, e = UI[lang], html.escape
+    o = SEO.get((lang, slug), {})
+    short = o.get("desc", short)
     url = f"{SITE}{u['prefix']}{slug}/"
     others = " ".join(f'<a href="{u["prefix"]}{s}/">{n}</a>' for s, n in [(x[0], x[2]) for x in LISTS] + [BETA] if s != slug)
     content = render(body)
@@ -208,7 +224,16 @@ def page(lang, slug, name, game, img, short, body) -> str:
     cta = (f'  <div class="cta"><a class="btn" href="{u["btn_href"]}">{e(u["btn"])}</a>\n'
            f'  <p class="free">{e(u["free"])}</p></div>')
     content = content.replace("  <h2>", cta + "\n" + gallery(lang, slug) + "  <h2>", 1) if "<h2>" in content else content + "\n" + cta
-    title = u["title"].format(n=name, g=game)
+    title = o.get("title") or u["title"].format(n=name, g=game)
+    if "h2" in o:
+        a, b = o["h2"]
+        assert content.count(f"<h2>{a}</h2>") == 1, a
+        content = content.replace(f"<h2>{a}</h2>", f"<h2>{e(b)}</h2>")
+    if "follow" in o:
+        lead, links = o["follow"]
+        line = f'  <p class="follow">{e(lead)} ' + " · ".join(f'<a href="{h}" rel="noopener">{e(t)}</a>' for t, h in links) + "</p>\n"
+        content, n = re.subn(r'(  <p class="vid">.*?</p>\n)', lambda m: m.group(1) + line, content, count=1)
+        assert n == 1
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -243,7 +268,7 @@ def page(lang, slug, name, game, img, short, body) -> str:
   <span style="margin-left:auto"><a href="{'/en/' if lang == 'ru' else '/'}{slug}/" lang="{'en' if lang == 'ru' else 'ru'}">{'EN' if lang == 'ru' else 'RU'}</a></span></header>
   <div class="badge">{e(u['badge'])}</div>
   <h1><span>{e(name)}</span></h1>
-  <p class="sub">{e(u['sub'].format(g=game))}</p>
+  <p class="sub">{e(o.get("sub") or u['sub'].format(g=game))}</p>
   <img class="pic" src="/assets/{img}" srcset="/assets/{img[:-4]}-800.jpg 800w, /assets/{img} 1600w" sizes="(max-width: 860px) 100vw, 52rem" alt="{e(name)} — {e(game)}" width="1600" height="900" fetchpriority="high">
 {content}
   <h2>{e(u['other'])}</h2>
