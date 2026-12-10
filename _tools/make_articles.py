@@ -75,7 +75,8 @@ def picture(slug, lang, n):
     cap = ""
     capf = os.path.join(ROOT, rel[:-4] + ".txt")  # optional caption from Design, one line
     if os.path.exists(capf):
-        cap = open(capf, encoding="utf-8").read().strip()
+        import ty  # stage 1 draft: «ты»
+        cap = ty.apply_source(open(capf, encoding="utf-8").read().strip())[0]
     alt = html.escape(cap, quote=True)
     fig = f'  <figure><img class="pic" src="/{rel}" alt="{alt}" width="1600" height="900" loading="lazy">'
     return fig + (f"<figcaption>{html.escape(cap)}</figcaption>" if cap else "") + "</figure>"
@@ -219,7 +220,8 @@ figcaption {{ color: var(--muted); font-size: .88rem; margin-top: -.2rem; }}
 
 if __name__ == "__main__":
     src = sys.argv[1] if len(sys.argv) > 1 else SRC
-    for art in parse(open(src, encoding="utf-8").read()):
+    import ty  # stage 1 draft: instructions and crash pages on «ты» (Копирайтер 11.12)
+    for art in parse(ty.apply_source(open(src, encoding="utf-8").read())[0]):
         write(f"{art['slug']['ru']}/index.html", page("ru", art))
         if art["slug"]["en"] and "en" in art:
             write(f"en/{art['slug']['en']}/index.html", page("en", art))
