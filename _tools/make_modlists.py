@@ -310,6 +310,9 @@ def nodash(text: str) -> str:
 
 def write(rel: str, text: str):
     text = nodash(text)
+    if rel.endswith(".html"):
+        import chrome  # shared header and footer (site plan stage 1, 11.12)
+        text = chrome.apply(text)
     out = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8", newline="\n") as f:

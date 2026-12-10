@@ -74,11 +74,59 @@ h3 { font-size: 1.05rem; margin: 1.3rem 0 .3rem; }
 figure { margin: 1.2rem 0; }
 figcaption { color: var(--muted); font-size: .88rem; margin-top: -.2rem; }
 </style>
+<style>
+.sh, .sf { --sh-bg: #0b0b12; --sh-line: #23232c; --sh-text: #f5f5f7; --sh-muted: #a1a1aa; --sh-pink: #ff3fd2; --sh-cyan: #7ae8ff;
+  font: 15px/1.4 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color: var(--sh-text); }
+.sh { position: sticky; top: 0; z-index: 50; background: rgba(8,8,13,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--sh-line);
+  margin: 0 0 1.4rem; }
+.sh-in, .sf-in { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.sh-in { display: flex; align-items: center; gap: 6px; min-height: 60px; }
+.sh a, .sf a { color: var(--sh-text); text-decoration: none; }
+.sh-logo { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; margin-right: 10px; white-space: nowrap; }
+.sh-logo img { width: 30px; height: 30px; border-radius: 8px; }
+.sh-nav { display: flex; align-items: center; gap: 2px; flex: 1; }
+.sh-nav > a, .sh-dd > summary { padding: 8px 11px; border-radius: 10px; color: #d4d4dc; cursor: pointer; white-space: nowrap; list-style: none; }
+.sh-nav > a:hover, .sh-dd > summary:hover, .sh-nav > a[aria-current] { background: rgba(255,255,255,.08); color: var(--sh-text); }
+.sh-dd { position: relative; }
+.sh-dd > summary::-webkit-details-marker { display: none; }
+.sh-dd > summary::after { content: " ▾"; font-size: .8em; color: var(--sh-muted); }
+.sh-dd ul { position: absolute; left: 0; top: calc(100% + 6px); min-width: 230px; list-style: none; margin: 0; padding: 6px;
+  background: #14141b; border: 1px solid var(--sh-line); border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.5); }
+.sh-dd li a { display: block; padding: 8px 12px; border-radius: 9px; }
+.sh-dd li a:hover { background: rgba(255,255,255,.08); }
+.sh-dd li small { display: block; color: var(--sh-muted); font-size: 12px; }
+.sh-lang { display: inline-flex; flex-shrink: 0; white-space: nowrap; background: rgba(255,255,255,.07); border-radius: 999px; padding: 3px; margin-left: auto; }
+.sh-lang a, .sh-lang span { display: inline-block; margin: 0; letter-spacing: 0; padding: 4px 11px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--sh-muted); }
+.sh-lang span { background: rgba(255,255,255,.16); color: var(--sh-text); }
+.sh-dl { margin-left: 8px; padding: 9px 18px; border-radius: 999px; background: var(--sh-pink); color: #12020e !important; font-weight: 700;
+  white-space: nowrap; }
+.sh-burger { display: none; }
+.sh a:focus-visible, .sh summary:focus-visible, .sf a:focus-visible { outline: 2px solid var(--sh-cyan); outline-offset: 2px; }
+@media (max-width: 900px) {
+  .sh-nav { display: none; }
+  .sh-burger { display: block; margin-left: 6px; }
+  .sh-burger > summary { list-style: none; cursor: pointer; padding: 8px 12px; border-radius: 10px; background: rgba(255,255,255,.08); }
+  .sh-burger > summary::-webkit-details-marker { display: none; }
+  .sh-burger[open] .sh-mob { display: block; }
+  .sh-mob { display: none; position: absolute; left: 0; right: 0; top: 100%; background: #0d0d14; border-bottom: 1px solid var(--sh-line);
+    padding: 8px 20px 16px; max-height: 80vh; overflow: auto; }
+  .sh-mob a { display: block; padding: 10px 4px; border-bottom: 1px solid var(--sh-line); }
+  .sh-mob .g { padding-left: 16px; color: #d4d4dc; }
+  .sh-dl { padding: 8px 14px; }
+  .sh-logo span { display: none; }
+}
+.sf { border-top: 1px solid var(--sh-line); margin-top: 3rem; padding: 28px 0 34px; background: rgba(8,8,13,.6); }
+.sf-cols { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+.sf-cols a { color: #d4d4dc; }
+.sf-cols a:hover { color: var(--sh-text); text-decoration: underline; }
+.sf-sub { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--sh-muted); font-size: 13px; }
+.sf-sub a { color: var(--sh-muted); }
+</style>
 </head>
 <body>
+<header class="sh"><div class="sh-in"><a class="sh-logo" href="/"><img src="/assets/icon-68.png" alt="" width="30" height="30"><span>Funky Launcher</span></a><nav class="sh-nav" aria-label="Главное меню"><details class="sh-dd"><summary>Сборки</summary><ul><li><a href="/neon-nights/">Neon Nights<small>Cyberpunk 2077</small></a></li><li><a href="/atomic-nights/">Atomic Nights<small>Fallout 4</small></a></li><li><a href="/nova-nights/">Nova Nights<small>Starfield</small></a></li><li><a href="/gta-v/">GTA V<small>GTA V</small></a></li></ul></details><a href="/kak-postavit-sborku-modov/" aria-current="page">Как установить</a><a href="/mod-authors/">Моды и авторы</a><a href="/voprosy/">Помощь</a><a href="/novosti/">Новости</a><a href="/o-proekte/">О проекте</a></nav><nav class="sh-lang" aria-label="Language"><span>RU</span><a href="/en/how-to-install-a-modlist/" lang="en">EN</a></nav><a class="sh-dl" href="/download/" data-h="download">Скачать</a><details class="sh-burger"><summary aria-label="Меню">☰</summary><div class="sh-mob"><a href="/#lists">Сборки</a><a class="g" href="/neon-nights/">Neon Nights</a><a class="g" href="/atomic-nights/">Atomic Nights</a><a class="g" href="/nova-nights/">Nova Nights</a><a class="g" href="/gta-v/">GTA V</a><a href="/kak-postavit-sborku-modov/">Как установить</a><a href="/mod-authors/">Моды и авторы</a><a href="/voprosy/">Помощь</a><a href="/novosti/">Новости</a><a href="/o-proekte/">О проекте</a></div></details></div></header>
 <main>
-  <header><a href="/"><img src="/assets/icon-68.png" alt="Funky Launcher" width="34" height="34"></a><a href="/">← funkylauncher.com</a>
-  <span style="margin-left:auto"><a href="/en/how-to-install-a-modlist/" lang="en">EN</a></span></header>
+  
   <p class="sub">Funky Launcher&nbsp;- помощь</p>
   <h1><span>Как поставить сборку модов: Cyberpunk, Starfield, Fallout 4</span></h1>
   <p>Чтобы поставить сборку модов на Cyberpunk 2077, Starfield или Fallout 4, скачайте бесплатный Funky Launcher, выберите игру и пройдите по шагам: лаунчер проверит компьютер, скачает моды и соберёт сборку в отдельной папке. Лаунчер и сборки бесплатные.</p>
@@ -162,6 +210,7 @@ figcaption { color: var(--muted); font-size: .88rem; margin-top: -.2rem; }
   <p class="others"><a href="/neon-nights/">Neon Nights</a> <a href="/nova-nights/">Nova Nights</a> <a href="/atomic-nights/">Atomic Nights</a></p>
   <p class="small">Моды принадлежат их авторам. Независимый неофициальный проект.</p>
 </main>
+<footer class="sf"><div class="sf-in"><nav class="sf-cols" aria-label="Главное меню"><a href="/#lists">Сборки</a><a href="/kak-postavit-sborku-modov/">Как установить</a><a href="/mod-authors/">Моды и авторы</a><a href="/voprosy/">Помощь</a><a href="/novosti/">Новости</a><a href="/o-proekte/">О проекте</a><a href="/download/">Скачать</a></nav><div class="sf-sub"><a href="https://t.me/FunkyLauncherBot">Поддержка</a><a href="/legal.html">Документы</a><a href="/tg/">Telegram</a><a href="/youtube/">YouTube</a><a href="mailto:support@funkylauncher.com">support@funkylauncher.com</a><a href="mailto:ads@funkylauncher.com">Сотрудничество</a><a href="https://github.com/FunkyPlay/FunkyLauncher">GitHub</a><span>© 2026 FunkyPlay</span></div></div></footer>
 <script src="/assets/support-chat.js" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0bbf324ca83440c693bdeb9b1338dcdc"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
