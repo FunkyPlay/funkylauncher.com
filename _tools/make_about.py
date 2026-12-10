@@ -19,7 +19,7 @@ SLUG = {"ru": "o-proekte", "en": "en/about"}
 FOLLOW = {
     "ru": [("telegram", "Telegram", "https://t.me/FunkyPlayTV"), ("youtube", "YouTube", "https://www.youtube.com/@FunkyPlayTV"),
            ("vk", "VK", "https://vk.ru/club243387744"), ("dzen", "Дзен", "https://dzen.ru/id/6afccd95afaa4c74b7261442")],
-    "en": [("telegram", "Telegram", "https://t.me/FunkyLauncher"), ("youtube", "YouTube", "https://www.youtube.com/@FunkyPlayTV_EN"),
+    "en": [("telegram", "Telegram", "https://t.me/FunkyLauncher"), ("youtube", "YouTube", "https://www.youtube.com/@FunkyNeonNights"),
            ("instagram", "Instagram", "https://www.instagram.com/funkyplaytv/"),
            ("tiktok", "TikTok", "https://www.tiktok.com/@fynkyplaytv"),  # 10.12: new nickname from Social
            ("facebook", "Facebook", "https://www.facebook.com/profile.php?id=61596649450026")],
