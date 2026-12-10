@@ -156,8 +156,9 @@ def tg_line(lang) -> str:
 # "How the modlist looks": three frames per page (Design 02.12; frames: Моддинг\Сайт\Кадры для страниц (02.12))
 GALLERY = {
     "nova-nights": ("nova", [("Неон", "Neon"), ("Неон ночью", "Neon at night"), ("Корабль в космосе", "A ship in space")]),
-    "neon-nights": ("neon", [("Найт-Сити ночью", "Night City at night"), ("Найт-Сити под дождём", "Night City in the rain"),
-                             ("Найт-Сити, мокрые улицы", "Night City, wet streets")]),
+    "neon-nights": ("neon", [("Cyberpunk 2077 с модами: поездка по ночному Найт-Сити", "Cyberpunk 2077 with mods: driving through Night City at night"),
+                             ("Найт-Сити под дождём и суперкар, графика из сборки модов Neon Nights", "Night City in the rain and a supercar, graphics from the Neon Nights modlist"),
+                             ("Неоновые улицы Найт-Сити и суперкар на мокром асфальте", "Neon streets of Night City and a supercar on wet asphalt")]),
     "atomic-nights": ("atomic", [("Содружество", "The Commonwealth"), ("Содружество днём", "The Commonwealth by day"),
                                  ("Взрыв вдалеке", "A distant explosion")]),
 }
@@ -176,8 +177,10 @@ def gallery(lang, slug) -> str:
     name, alts = GALLERY[slug]
     i = 0 if lang == "ru" else 1
     title = ("Как выглядит сборка", "How the modlist looks")[i]
-    items = "".join(f'<a href="/assets/gallery/{name}-{n}.jpg"><img src="/assets/gallery/{name}-{n}.jpg" alt="{html.escape(a[i])}" '
-                    f'width="1600" height="900" loading="lazy"></a>' for n, a in enumerate(alts, 1))
+    items = "".join(f'<a href="/assets/gallery/{name}-{n}.jpg"><img src="/assets/gallery/{name}-{n}.jpg" '
+                    f'srcset="/assets/gallery/{name}-{n}-800.jpg 800w, /assets/gallery/{name}-{n}.jpg 1600w" '
+                    f'sizes="(max-width: 640px) 86vw, 17rem" alt="{html.escape(a[i])}" '
+                    f'width="1600" height="900" loading="lazy" decoding="async"></a>' for n, a in enumerate(alts, 1))
     return (f'  <h2>{title}</h2>\n  <div class="gal" tabindex="0" role="group" aria-label="{title}">{items}</div>\n'
             f'  <p class="vid"><a href="{VIDEO[slug][i]}" rel="noopener">{("▶ Смотреть ролик на YouTube", "▶ Watch the video on YouTube")[i]}</a></p>\n')
 
@@ -236,12 +239,12 @@ def page(lang, slug, name, game, img, short, body) -> str:
 </head>
 <body>
 <main>
-  <header><a href="{u['home']}"><img src="/assets/icon.png" alt="Funky Launcher"></a><a href="{u['home']}">{e(u['back'])}</a>
+  <header><a href="{u['home']}"><img src="/assets/icon-68.png" alt="Funky Launcher" width="34" height="34"></a><a href="{u['home']}">{e(u['back'])}</a>
   <span style="margin-left:auto"><a href="{'/en/' if lang == 'ru' else '/'}{slug}/" lang="{'en' if lang == 'ru' else 'ru'}">{'EN' if lang == 'ru' else 'RU'}</a></span></header>
   <div class="badge">{e(u['badge'])}</div>
   <h1><span>{e(name)}</span></h1>
   <p class="sub">{e(u['sub'].format(g=game))}</p>
-  <img class="pic" src="/assets/{img}" alt="{e(name)} — {e(game)}" width="1600" height="900">
+  <img class="pic" src="/assets/{img}" srcset="/assets/{img[:-4]}-800.jpg 800w, /assets/{img} 1600w" sizes="(max-width: 860px) 100vw, 52rem" alt="{e(name)} — {e(game)}" width="1600" height="900" fetchpriority="high">
 {content}
   <h2>{e(u['other'])}</h2>
   <p class="others">{others}</p>

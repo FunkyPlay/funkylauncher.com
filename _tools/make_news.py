@@ -165,7 +165,7 @@ def header(lang, other_href=None):
     if other_href:
         sw = (f'<span style="margin-left:auto"><a href="{other_href}" lang="{"en" if lang == "ru" else "ru"}">'
               f'{"EN" if lang == "ru" else "RU"}</a></span>')
-    return (f'  <header><a href="{u["home"]}"><img src="/assets/icon.png" alt="Funky Launcher"></a>'
+    return (f'  <header><a href="{u["home"]}"><img src="/assets/icon-68.png" alt="Funky Launcher" width="34" height="34"></a>'
             f'<a href="{u["dir"]}">← {html.escape(u["list"])}</a>\n  {sw}</header>\n')
 
 

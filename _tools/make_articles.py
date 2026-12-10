@@ -199,7 +199,7 @@ figcaption {{ color: var(--muted); font-size: .88rem; margin-top: -.2rem; }}
 </head>
 <body>
 <main>
-  <header><a href="{u['home']}"><img src="/assets/icon.png" alt="Funky Launcher"></a><a href="{u['home']}">{e(u['back'])}</a>
+  <header><a href="{u['home']}"><img src="/assets/icon-68.png" alt="Funky Launcher" width="34" height="34"></a><a href="{u['home']}">{e(u['back'])}</a>
   {switch}</header>
   <p class="sub">{e(u['sub'])}</p>
   <h1><span>{e(a['title'])}</span></h1>
