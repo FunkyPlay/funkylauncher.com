@@ -53,3 +53,27 @@ def apply_source(md):
             else:
                 miss.append((slug, old))
     return md, miss
+
+
+SRC2 = os.path.expanduser(r"~\OneDrive\Рабочий стол\CLAUDE\Моддинг\Контент\Сайт — «ты» на остальных страницах (Сайт, 11.12).md")
+
+
+def pairs2():
+    out, cur = [], None
+    for line in open(SRC2, encoding="utf-8").read().splitlines():
+        m = re.match(r"\s*\d+\.\s*было:\s*(.*)$", line)
+        if m:
+            cur = [m.group(1).strip(), None]; out.append(cur); continue
+        m = re.match(r"\s*стало:\s*(.*)$", line)
+        if m and cur and cur[1] is None:
+            cur[1] = m.group(1).strip()
+    return [p for p in out if p[1]]
+
+
+def apply_html_all(page):
+    """Stage 1 draft: the rest of the Russian pages on «ты» (Main 11.12). Applied to built HTML of every page."""
+    for old, new in sorted(pairs2(), key=lambda x: -len(x[0])):
+        for t in TRANSFORMS:
+            if t(old) in page:
+                page = page.replace(t(old), t(new))
+    return page

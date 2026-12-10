@@ -119,6 +119,8 @@ def apply(page: str) -> str:
     if "<main" not in page:
         return page
     page = fine_and_endorse(page)
+    import ty  # stage 1 draft: «ты» on the remaining Russian pages
+    page = ty.apply_html_all(page)
     if 'class="sh"' in page:
         return page
     m = _re.search(r'<html lang="(ru|en)"', page)

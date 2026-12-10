@@ -77,7 +77,8 @@ def run(src=SRC):
         rel = f"{slug}/index.html" if lang == "ru" else f"en/{slug}/index.html"
         path = os.path.join(ROOT, rel)
         new = apply(open(path, encoding="utf-8").read(), text, lang)
-        open(path, "w", encoding="utf-8", newline="\n").write(nodash(new))
+        import ty  # stage 1 draft: «ты» on the remaining Russian pages (Main 11.12)
+        open(path, "w", encoding="utf-8", newline="\n").write(nodash(ty.apply_html_all(new)))
         print("search block", rel)
 
 
