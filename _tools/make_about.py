@@ -19,8 +19,8 @@ SLUG = {"ru": "o-proekte", "en": "en/about"}
 FOLLOW = {
     "ru": [("telegram", "Telegram", "https://t.me/FunkyPlayTV"), ("youtube", "YouTube", "https://www.youtube.com/@FunkyPlayTV"),
            ("vk", "VK", "https://vk.ru/club243387744"), ("dzen", "Дзен", "https://dzen.ru/id/6afccd95afaa4c74b7261442")],
-    "en": [("telegram", "Telegram", "https://t.me/FunkyLauncher"), ("youtube", "Cyberpunk Neon Nights by Funky: the modlist", "https://www.youtube.com/@FunkyNeonNights", "Neon Nights"),
-           ("youtube", "Funky Launcher: guides", "https://www.youtube.com/@FunkyLauncher", "Launcher"),
+    "en": [("telegram", "Telegram", "https://t.me/FunkyLauncher"), ("youtube", "Cyberpunk Neon Nights by Funky: the modlist", "https://www.youtube.com/@FunkyNeonNights", "Neon Nights", "neon-nights"),
+           ("youtube", "Funky Launcher: guides", "https://www.youtube.com/@FunkyLauncher", "Launcher", "funky-launcher"),
            ("instagram", "Instagram", "https://www.instagram.com/funkyneonnights/"),
            ("tiktok", "TikTok", "https://www.tiktok.com/@fynkyplaytv"),  # 10.12: new nickname from Social
            ("facebook", "Facebook", "https://www.facebook.com/profile.php?id=61596649450026")],
@@ -114,9 +114,10 @@ details[open] > .more .o { display: none; } details:not([open]) > .more .c { dis
 .icons a:hover { background: rgba(255,255,255,.14); }
 .icons img { width: 26px; height: 26px; }
 .icons img.round { border-radius: 50%; }
-.icons.capped { row-gap: 30px; margin-bottom: 30px; }  /* 10.12 Design: small captions under the two YouTube icons */
+.icons.capped { row-gap: 34px; margin-bottom: 34px; }  /* 10.12 Design: small captions under the two YouTube icons */
 .icons a { position: relative; }
-.icons .cap { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 4px; font-size: .72rem; line-height: 1.2; color: var(--muted); white-space: nowrap; }
+.icons img.badge { position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 50%; }  /* 10.12 Design: channel badge */
+.icons .cap { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 8px; font-size: .72rem; line-height: 1.2; color: var(--muted); white-space: nowrap; }
 .sub { border-top: 1px solid var(--line); padding-top: 14px; color: var(--muted); font-size: .95rem; }
 .sub a { font-weight: 600; }
 .pick { position: relative; }
@@ -145,6 +146,7 @@ def page(lang: str) -> str:
     rows = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in t["rows"])
     daily = "".join(f"<li>{e(x)}</li>" for x in t["daily"])
     icons = "".join(f'<a href="{e(f[2])}" rel="noopener" title="{e(f[1])}" aria-label="{e(f[1])}">{icon(f[0])}'
+                    + (f'<img class="badge" src="/assets/ch/{f[4]}-64.png" srcset="/assets/ch/{f[4]}-128.png 2x" alt="" width="20" height="20">' if len(f) > 4 else "")
                     + (f'<span class="cap" aria-hidden="true">{e(f[3])}</span>' if len(f) > 3 else "") + "</a>" for f in FOLLOW[lang])
     capped = " capped" if any(len(f) > 3 for f in FOLLOW[lang]) else ""
     quests = [f"""<article class="card q"><div class="kick">{t['quest']} 1</div><h3>{e(t['q1'][0])}</h3>
