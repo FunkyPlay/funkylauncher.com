@@ -165,7 +165,7 @@ def header(lang, other_href=None):
     if other_href:
         sw = (f'<span style="margin-left:auto"><a href="{other_href}" lang="{"en" if lang == "ru" else "ru"}">'
               f'{"EN" if lang == "ru" else "RU"}</a></span>')
-    return (f'  <header><a href="{u["home"]}"><img src="/assets/icon-68.png" alt="Funky Launcher" width="34" height="34"></a>'
+    return (f'  <header><a href="{u["home"]}"><img src="/assets/brand/mark-68.png" alt="Funky Launcher" width="34" height="34"></a>'
             f'<a href="{u["dir"]}">← {html.escape(u["list"])}</a>\n  {sw}</header>\n')
 
 
@@ -184,7 +184,7 @@ def item_page(lang, n):
           "inLanguage": lang, "url": url, "mainEntityOfPage": url, "image": [img], "datePublished": iso,
           "author": {"@type": "Organization", "name": "FunkyPlay", "url": SITE + "/"},
           "publisher": {"@type": "Organization", "name": "FunkyPlay", "url": SITE + "/",
-                        "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/icon.png"}}}
+                        "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/brand/mark-512.png"}}}
     extra = (f'<meta property="article:published_time" content="{iso}">\n'
              f'<script type="application/ld+json">\n{json.dumps(ld, ensure_ascii=False)}\n</script>\n')
     other = (f"/en/news/{n['name']}/" if lang == "ru" else f"/novosti/{n['name']}/") if pair else None

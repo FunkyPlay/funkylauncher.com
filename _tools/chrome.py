@@ -90,7 +90,7 @@ def header(lang: str, other_href: str | None, current: str = "") -> str:
     else:
         lang_sw = '<span style="margin-left:auto"></span>'
     return (f'<header class="sh"><div class="sh-in">'
-            f'<a class="sh-logo" href="{p}"><img src="/assets/icon-68.png" alt="" width="30" height="30"><span>Funky Launcher</span></a>'
+            f'<a class="sh-logo" href="{p}"><img src="/assets/brand/mark-68.png" alt="" width="30" height="30"><span>Funky Launcher</span></a>'
             f'<nav class="sh-nav" aria-label="{e(t["nav"])}"><details class="sh-dd"><summary>{e(t["lists"])}</summary><ul>{games}</ul></details>{items}</nav>'
             f'{lang_sw}<a class="sh-dl" href="{t["dl"][1]}" data-h="download">{e(t["dl"][0])}</a>'
             f'<details class="sh-burger"><summary aria-label="{e(t["menu"])}">☰</summary><div class="sh-mob">{mob}</div></details>'

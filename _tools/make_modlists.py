@@ -267,7 +267,7 @@ def page(lang, slug, name, game, img, short, body) -> str:
 </head>
 <body>
 <main>
-  <header><a href="{u['home']}"><img src="/assets/icon-68.png" alt="Funky Launcher" width="34" height="34"></a><a href="{u['home']}">{e(u['back'])}</a>
+  <header><a href="{u['home']}"><img src="/assets/brand/mark-68.png" alt="Funky Launcher" width="34" height="34"></a><a href="{u['home']}">{e(u['back'])}</a>
   <span style="margin-left:auto"><a href="{'/en/' if lang == 'ru' else '/'}{slug}/" lang="{'en' if lang == 'ru' else 'ru'}">{'EN' if lang == 'ru' else 'RU'}</a></span></header>
   <div class="badge">{e(u['badge'])}</div>
   <h1><span>{e(name)}</span></h1>

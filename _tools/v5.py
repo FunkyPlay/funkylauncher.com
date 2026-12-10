@@ -54,7 +54,7 @@ footer.v5 { padding-top: 34px; padding-bottom: 40px; }
 
 
 def logo(href: str) -> str:
-    return (f'<a class="logo" href="{href}" aria-label="Funky Launcher"><img src="/assets/v5/icon-tile.png" alt="" width="32" height="32">'
+    return (f'<a class="logo" href="{href}" aria-label="Funky Launcher"><img src="/assets/brand/mark-128.png" alt="" width="32" height="32">'
             f'UNKY<i>LAUNCHER</i></a>')
 
 

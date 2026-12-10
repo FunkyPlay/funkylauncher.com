@@ -164,7 +164,7 @@ def page(lang: str) -> str:
       <p class="small">{e(t['small'])}<a href="{t['terms_href']}">{e(t['terms'])}</a>.</p></div></article>""")
     ld = {"@context": "https://schema.org", "@type": "AboutPage", "name": t["title"], "description": t["desc"], "url": url,
           "inLanguage": lang, "publisher": {"@type": "Organization", "name": "FunkyPlay", "url": SITE + "/",
-                                            "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/icon.png"}}}
+                                            "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/brand/mark-512.png"}}}
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -202,7 +202,7 @@ def page(lang: str) -> str:
   <div class="grid2">
     <section class="card special">
       <div class="kick">{e(t['k1'])}</div>
-      <div class="hero"><img src="/assets/v5/icon-tile.png" alt="" width="76" height="76"><div><b>Funky</b><span>{e(t['cls'])}</span></div></div>
+      <div class="hero"><img src="/assets/brand/mark-128.png" alt="" width="76" height="76"><div><b>Funky</b><span>{e(t['cls'])}</span></div></div>
       <dl class="rows">{rows}</dl>
     </section>
     <section class="card">

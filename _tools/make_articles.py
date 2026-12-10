@@ -160,7 +160,7 @@ def page(lang, art):
            "inLanguage": lang, "url": url, "mainEntityOfPage": url, "image": f"{SITE}/assets/og-{'en' if lang == 'en' else 'ru'}.jpg",
            "author": {"@type": "Organization", "name": "FunkyPlay", "url": SITE + "/"},
            "publisher": {"@type": "Organization", "name": "FunkyPlay", "url": SITE + "/",
-                         "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/icon.png"}}}]
+                         "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/brand/mark-512.png"}}}]
     if faq:
         ld.append({"@context": "https://schema.org", "@type": "FAQPage",
                    "mainEntity": [{"@type": "Question", "name": q,
@@ -200,7 +200,7 @@ figcaption {{ color: var(--muted); font-size: .88rem; margin-top: -.2rem; }}
 </head>
 <body>
 <main>
-  <header><a href="{u['home']}"><img src="/assets/icon-68.png" alt="Funky Launcher" width="34" height="34"></a><a href="{u['home']}">{e(u['back'])}</a>
+  <header><a href="{u['home']}"><img src="/assets/brand/mark-68.png" alt="Funky Launcher" width="34" height="34"></a><a href="{u['home']}">{e(u['back'])}</a>
   {switch}</header>
   <p class="sub">{e(u['sub'])}</p>
   <h1><span>{e(a['title'])}</span></h1>
