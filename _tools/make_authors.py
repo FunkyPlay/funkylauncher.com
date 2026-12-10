@@ -184,7 +184,6 @@ def page(lang, people, total):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(t['title'])}</title>
 <meta name="description" content="{e(t['desc'])}">
-<meta name="robots" content="noindex">
 <link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="ru" href="{SITE}/{SLUG}/">
 <link rel="alternate" hreflang="en" href="{SITE}/en/{SLUG}/">
