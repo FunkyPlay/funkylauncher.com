@@ -116,7 +116,10 @@ import re as _re
 def apply(page: str) -> str:
     """Put the shared header/footer on a built page: the old header goes, the new one comes right after <body>,
     the footer before the closing scripts. Pages without <main> (redirects) are left as they are. Safe to run twice."""
-    if "<main" not in page or 'class="sh"' in page:
+    if "<main" not in page:
+        return page
+    page = fine_and_endorse(page)
+    if 'class="sh"' in page:
         return page
     m = _re.search(r'<html lang="(ru|en)"', page)
     lang = m.group(1) if m else "ru"
@@ -134,4 +137,29 @@ def apply(page: str) -> str:
     if i != -1:
         j = i + len("</main>")
         page = page[:j] + "\n" + footer(lang) + page[j:]
+    return page
+
+
+# Last line and the Endorse block (Legal via the Ideas Advisor, 11.12): one short line on every page,
+# the request to endorse authors goes up into a visible block on the modlist pages. /mod-authors/ keeps its own bottom.
+FINE = {"ru": "Моды принадлежат их авторам. Неофициальный фанатский проект.",
+        "en": "Mods belong to their authors. Unofficial fan project."}
+ENDORSE = {"ru": "Моды скачиваются со страниц авторов. Понравился мод, поставь автору Endorse на его странице.",
+           "en": "Mods are downloaded from their authors' pages. Like a mod? Endorse it on the author's page."}
+ENDORSE_CSS = """.endorse { margin: 1.6rem 0; padding: 1rem 1.2rem; border-radius: 14px; border: 1px solid #2a2a33;
+  border-left: 4px solid #ff3fd2; background: rgba(255,63,210,.07); font-weight: 600; }"""
+_FINE_RE = _re.compile(r'<p class="(small|fine)">([^<]*?(?:[Нн]еофициальн|[Uu]nofficial)[^<]*)</p>')
+_INSTALL_RE = _re.compile(r"  <h2>(Как ставится|How it installs|How to install the [^<]* mods)</h2>")
+
+
+def fine_and_endorse(page: str) -> str:
+    if "/mod-authors/" in (_re.search(r'<link rel="canonical" href="([^"]*)"', page) or [None, ""])[1]:
+        return page
+    m = _re.search(r'<html lang="(ru|en)"', page)
+    lang = m.group(1) if m else "ru"
+    page, n = _FINE_RE.subn(lambda x: f'<p class="{x.group(1)}">{html.escape(FINE[lang])}</p>', page)
+    is_modlist = 'class="badge"' in page and _INSTALL_RE.search(page)
+    if is_modlist and 'class="endorse"' not in page:
+        page = _INSTALL_RE.sub(lambda x: f'  <p class="endorse">{html.escape(ENDORSE[lang])}</p>\n{x.group(0)}', page, count=1)
+        page = page.replace("</head>", f"<style>\n{ENDORSE_CSS}\n</style>\n</head>", 1)
     return page
