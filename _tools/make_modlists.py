@@ -126,10 +126,10 @@ ul { margin-left: 1.3rem; }
 
 # Telegram news channels (Design, agreed with Funky 01.12.2026): RU @FunkyPlayTV, EN @FunkyLauncher.
 # The pink button stays the only one on a page ("Download"), so the channel button is an outline one.
-TG = {"ru": ("https://t.me/FunkyPlayTV", "@FunkyPlayTV", "Новости выходят в Telegram",
+TG = {"ru": ("/tg/", "@FunkyPlayTV", "Новости выходят в Telegram",
              "Свежие новости о модах и играх — каждый день в канале", "Открыть канал в Telegram",
              "Новости о модах и играх — в Telegram:"),
-      "en": ("https://t.me/FunkyLauncher", "@FunkyLauncher", "News comes out on Telegram",
+      "en": ("/telegram-en/", "@FunkyLauncher", "News comes out on Telegram",
              "Fresh news about mods and games every day on the channel", "Open the Telegram channel",
              "News about mods and games is on Telegram:")}
 TG_CSS = """.tg { margin: 1.6rem 0; padding: 1.1rem 1.2rem; border: 1px solid var(--line); border-left: 4px solid var(--cyan);
@@ -155,12 +155,15 @@ def tg_line(lang) -> str:
 
 # "How the modlist looks": three frames per page (Design 02.12; frames: Моддинг\Сайт\Кадры для страниц (02.12))
 GALLERY = {
-    "nova-nights": ("nova", [("Неон", "Neon"), ("Неон ночью", "Neon at night"), ("Корабль в космосе", "A ship in space")]),
+    "nova-nights": ("nova", [("Starfield с модами: неоновые улицы города Неон", "Starfield with mods: the neon streets of the city of Neon"),
+                             ("Starfield со сборкой модов Nova Nights: Неон ночью, вывеска Welcome to Neon", "Starfield with the Nova Nights modlist: Neon at night, the Welcome to Neon sign"),
+                             ("Starfield с модами: корабль в гравитационном прыжке", "Starfield with mods: a ship in a grav jump")]),
     "neon-nights": ("neon", [("Cyberpunk 2077 с модами: поездка по ночному Найт-Сити", "Cyberpunk 2077 with mods: driving through Night City at night"),
                              ("Найт-Сити под дождём и суперкар, графика из сборки модов Neon Nights", "Night City in the rain and a supercar, graphics from the Neon Nights modlist"),
                              ("Неоновые улицы Найт-Сити и суперкар на мокром асфальте", "Neon streets of Night City and a supercar on wet asphalt")]),
-    "atomic-nights": ("atomic", [("Содружество", "The Commonwealth"), ("Содружество днём", "The Commonwealth by day"),
-                                 ("Взрыв вдалеке", "A distant explosion")]),
+    "atomic-nights": ("atomic", [("Fallout 4 с модами: пустошь Содружества и ржавый грузовик у дороги", "Fallout 4 with mods: the Commonwealth wasteland and a rusty truck by the road"),
+                                 ("Fallout 4 со сборкой модов Atomic Nights: выживший у ржавой машины в Содружестве", "Fallout 4 with the Atomic Nights modlist: a survivor by a rusty car in the Commonwealth"),
+                                 ("Fallout 4 с модами: ядерный взрыв на горизонте в начале игры", "Fallout 4 with mods: a nuclear blast on the horizon at the start of the game")]),
 }
 
 # Published videos, RU / EN (Social 02.12). A plain link, not an embed: the page loads nothing from YouTube by itself.
@@ -207,7 +210,7 @@ SEO = {
                  "a third-person view, a livelier Night City, outfits, romances and cars. The free Funky Launcher installs it for you."),
         "sub": "a Cyberpunk 2077 mod list for PC",
         "h2": ("How it installs", "How to install the Neon Nights mods"),
-        "follow": ("More modded gameplay:", [("YouTube", "/youtube-en"), ("TikTok", "/tiktok-en"), ("Instagram", "/ig-en")]),
+        "follow": ("More modded gameplay:", [("YouTube", "/youtube-en/"), ("TikTok", "/tiktok-en/"), ("Instagram", "/ig-en/")]),
     },
 }
 

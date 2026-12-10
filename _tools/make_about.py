@@ -17,13 +17,13 @@ import v5  # noqa: E402
 CLIP = "https://t.me/FunkyLauncherBot?start=clip"
 SLUG = {"ru": "o-proekte", "en": "en/about"}
 FOLLOW = {
-    "ru": [("telegram", "Telegram", "https://t.me/FunkyPlayTV"), ("youtube", "YouTube", "https://www.youtube.com/@FunkyPlayTV"),
-           ("vk", "VK", "https://vk.ru/club243387744"), ("dzen", "Дзен", "https://dzen.ru/id/6afccd95afaa4c74b7261442")],
-    "en": [("telegram", "Telegram", "https://t.me/FunkyLauncher"), ("youtube", "Cyberpunk Neon Nights by Funky: the modlist", "https://www.youtube.com/@FunkyNeonNights", "Neon Nights", "neon-nights"),
-           ("youtube", "Funky Launcher: guides", "https://www.youtube.com/@FunkyLauncher", "Launcher", "funky-launcher"),
-           ("instagram", "Instagram", "https://www.instagram.com/funkyneonnights/"),
-           ("tiktok", "TikTok", "https://www.tiktok.com/@fynkyplaytv"),  # 10.12: new nickname from Social
-           ("facebook", "Facebook", "https://www.facebook.com/profile.php?id=61596649450026")],
+    "ru": [("telegram", "Telegram", "/tg/"), ("youtube", "YouTube", "/youtube/"),
+           ("vk", "VK", "/vk-group/"), ("dzen", "Дзен", "/dzen-channel/")],
+    "en": [("telegram", "Telegram", "/telegram-en/"), ("youtube", "Cyberpunk Neon Nights by Funky: the modlist", "/youtube-en/", "Neon Nights", "neon-nights"),
+           ("youtube", "Funky Launcher: guides", "/youtube-launcher/", "Launcher", "funky-launcher"),
+           ("instagram", "Instagram", "/ig-en/"),
+           ("tiktok", "TikTok", "/tiktok-en/"),  # 10.12: new nickname from Social
+           ("facebook", "Facebook", "/facebook/")],
 }
 RATES = [  # quest 2, RU only (Design 01.12): the PlayGround pages, games in the home order
     ("Starfield · Nova Nights", "https://www.playground.ru/starfield/file/starfield_nova_nights_sborka_iz_380_modov-1891781"),
