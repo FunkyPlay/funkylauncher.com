@@ -21,8 +21,10 @@ T = {
            "ads": "Partnerships", "nav": "Main menu"},
 }
 
-CSS = """.sh, .sf { --sh-bg: #0b0b12; --sh-line: #23232c; --sh-text: #f5f5f7; --sh-muted: #a1a1aa; --sh-pink: #ff3fd2; --sh-cyan: #7ae8ff;
-  font: 15px/1.4 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color: var(--sh-text); }
+# Inter (SIL OFL 1.1), self-hosted; licence: /assets/fonts/OFL.txt. Files come from Design (stage 1).
+CSS = """@font-face { font-family: Inter; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/assets/fonts/InterVariable.woff2") format("woff2"); }
+.sh, .sf { --sh-bg: #0b0b12; --sh-line: #23232c; --sh-text: #f5f5f7; --sh-muted: #a1a1aa; --sh-pink: #ff3fd2; --sh-cyan: #7ae8ff;
+  font: 15px/1.4 Inter, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; color: var(--sh-text); }
 .sh { position: sticky; top: 0; z-index: 50; background: rgba(8,8,13,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--sh-line);
   margin: 0 0 1.4rem; }
 .sh-in, .sf-in { max-width: 1180px; margin: 0 auto; padding: 0 20px; }

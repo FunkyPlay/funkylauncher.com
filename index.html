@@ -32,12 +32,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@1,800&display=swap" rel="stylesheet">
 <style>
+@font-face { font-family: Inter; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/assets/fonts/InterVariable.woff2") format("woff2"); }
 /* style v5 (Design 01.12.2026, "Стиль v5 - правила"; mockup site_v5.html) */
 :root { --bg: #060609; --card: #16161B; --card2: #22222A; --line: #232329; --text: #F5F5F7; --text2: #D4D4DC; --muted: #A1A1AA;
   --pink: #FF3FD2; --cyan: #7AE8FF; --onpink: #12020E; --grad: linear-gradient(90deg, var(--pink), var(--cyan)); }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; background: var(--bg); }
-body { background: var(--bg); color: var(--text); font: 17px/1.55 Inter, "Segoe UI", system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body { background: var(--bg); color: var(--text); font: 17px/1.55 Inter, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 main { overflow-x: clip; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--cyan); text-decoration: none; }
@@ -57,7 +58,7 @@ p { color: var(--muted); }
 header { position: sticky; top: 14px; z-index: 10; margin: 14px auto 0; max-width: 1132px; width: calc(100% - 28px); display: flex; align-items: center; gap: 26px;
   padding: 10px 12px 10px 20px; border-radius: 999px; background: rgba(20,20,28,.62); border: 1px solid rgba(255,255,255,.09);
   -webkit-backdrop-filter: blur(30px); backdrop-filter: blur(30px); font-size: 14px; font-weight: 500; }
-.logo { display: flex; align-items: center; gap: 3px; color: var(--text); font: italic 800 21px "Barlow Condensed", "Segoe UI", sans-serif; letter-spacing: .05em; margin-right: auto; white-space: nowrap; text-decoration: none !important; }
+.logo { display: flex; align-items: center; gap: 3px; color: var(--text); font: italic 800 21px "Barlow Condensed", system-ui, sans-serif; letter-spacing: .05em; margin-right: auto; white-space: nowrap; text-decoration: none !important; }
 .logo img { width: 32px; height: 32px; border-radius: 9px; }
 .logo i { background: var(--grad); color: var(--bg); padding: 0 7px; border-radius: 6px; margin-left: 6px; }
 header nav { display: flex; align-items: center; gap: 24px; }

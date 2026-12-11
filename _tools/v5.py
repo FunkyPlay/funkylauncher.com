@@ -17,18 +17,18 @@ body { min-height: 100vh; color: var(--text); background: var(--bg);
   background-image: radial-gradient(900px 520px at 85% -8%, rgba(255,63,210,.20), transparent 70%),
                     radial-gradient(800px 520px at 5% 105%, rgba(122,232,255,.13), transparent 70%);
   background-attachment: fixed;
-  font: 16px/1.55 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font: 16px/1.55 Inter, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased; }
 a { color: var(--cyan); text-decoration: none; }
 a:hover { text-decoration: underline; }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; border-radius: 8px; }
 .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
-h1, h2, h3 { font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif; letter-spacing: -.02em; line-height: 1.12; }
+h1, h2, h3 { font-family: Inter, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; letter-spacing: -.02em; line-height: 1.12; }
 h1 { font-size: clamp(2.1rem, 1.4rem + 3vw, 3.4rem); font-weight: 700; }
 h2 { font-size: clamp(1.45rem, 1.1rem + 1.4vw, 2rem); font-weight: 700; }
 .lead { color: var(--muted); font-size: 1.05rem; margin-top: .5rem; }
 .top { display: flex; align-items: center; gap: 14px; padding-top: 22px; padding-bottom: 10px; flex-wrap: wrap; }
-.logo { display: inline-flex; align-items: center; color: var(--text); font: italic 800 22px "Barlow Condensed", "Segoe UI", sans-serif;
+.logo { display: inline-flex; align-items: center; color: var(--text); font: italic 800 22px "Barlow Condensed", system-ui, sans-serif;
   letter-spacing: .05em; white-space: nowrap; text-decoration: none !important; }
 .logo img { width: 32px; height: 32px; border-radius: 9px; margin-right: 3px; }
 .logo i { background: linear-gradient(90deg, var(--pink), var(--cyan)); color: var(--bg); padding: 0 7px; border-radius: 6px; margin-left: 8px; }

@@ -90,7 +90,7 @@ def render(body: str) -> str:
 
 CSS = """:root { --bg: #07070d; --card: #11111c; --line: #24243a; --text: #fff; --muted: #b3b3c6; --pink: #ff3fd2; --cyan: #7ae8ff; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { min-height: 100vh; color: var(--text); font: 1.02rem/1.6 "Segoe UI", system-ui, sans-serif; padding: 1.5rem 16px 3rem;
+body { min-height: 100vh; color: var(--text); font: 1.02rem/1.6 Inter, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; padding: 1.5rem 16px 3rem;
   background:
     radial-gradient(60vw 50vh at 100% 0%, rgba(255,63,210,.18), transparent 70%),
     radial-gradient(50vw 50vh at 0% 100%, rgba(122,232,255,.13), transparent 70%),

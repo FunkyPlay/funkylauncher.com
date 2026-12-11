@@ -94,7 +94,7 @@ CSS = """main { padding: 18px 0 10px; }
 .grid2 { display: grid; grid-template-columns: 1fr 1.25fr; gap: 18px; margin-top: 26px; align-items: start; }
 .hero { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
 .hero img { width: 76px; height: 76px; border-radius: 18px; border: 1px solid rgba(255,63,210,.5); }
-.hero b { display: block; font: 700 1.9rem/1.1 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; letter-spacing: -.02em; }
+.hero b { display: block; font: 700 1.9rem/1.1 Inter, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; letter-spacing: -.02em; }
 .hero span { color: var(--cyan); font-weight: 600; }
 .rows div { display: flex; gap: 16px; justify-content: space-between; padding: 11px 0; border-top: 1px solid var(--line); }
 .rows dt { color: var(--muted); flex: none; }
