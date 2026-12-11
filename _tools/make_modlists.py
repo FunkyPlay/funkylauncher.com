@@ -168,7 +168,8 @@ GALLERY = {
 
 # Published videos, RU / EN (Social 02.12). A plain link, not an embed: the page loads nothing from YouTube by itself.
 VIDEO = {
-    "nova-nights": ("https://youtu.be/fowCyq6HQX4", "https://youtube.com/shorts/ubkTjITZkew"),
+    # EN Nova short ubkTjITZkew was hidden (Russian on screen, 09.12): no EN video link until a public one is named.
+    "nova-nights": ("https://youtu.be/fowCyq6HQX4", ""),
     "neon-nights": ("https://youtu.be/fV1Kl6o7K7o", "https://youtube.com/shorts/EQ3I9orUWiE"),
     "atomic-nights": ("https://youtube.com/shorts/C5JDkKOFfsg", "https://youtube.com/shorts/-5NKgOyjVMA"),
 }
@@ -184,8 +185,9 @@ def gallery(lang, slug) -> str:
                     f'srcset="/assets/gallery/{name}-{n}-800.jpg 800w, /assets/gallery/{name}-{n}.jpg 1600w" '
                     f'sizes="(max-width: 640px) 86vw, 17rem" alt="{html.escape(a[i])}" '
                     f'width="1600" height="900" loading="lazy" decoding="async"></a>' for n, a in enumerate(alts, 1))
+    vid = VIDEO[slug][i]
     return (f'  <h2>{title}</h2>\n  <div class="gal" tabindex="0" role="group" aria-label="{title}">{items}</div>\n'
-            f'  <p class="vid"><a href="{VIDEO[slug][i]}" rel="noopener">{("▶ Смотреть ролик на YouTube", "▶ Watch the video on YouTube")[i]}</a></p>\n')
+            + (f'  <p class="vid"><a href="{vid}" rel="noopener">{("▶ Смотреть ролик на YouTube", "▶ Watch the video on YouTube")[i]}</a></p>\n' if vid else ''))
 
 
 def ld(lang, url, name, game, img, short) -> str:
