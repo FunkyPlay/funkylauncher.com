@@ -30,6 +30,7 @@ def old_parts():
     src = io.open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     head = re.search(r"<head>\n(.*?)\n<style>", src, re.S).group(1)
     head = "\n".join(l for l in head.split("\n") if "fonts.googleapis" not in l and "fonts.gstatic" not in l)
+    head = head.replace("игры с модами. Скачать, установить, играть", "игры с модами. Скачал, поставил, играешь")  # Advisor 11.12: tab title as the h1
     html_tag = re.search(r"<html[^>]*>", src).group(0)
     ld = re.search(r'<script type="application/ld\+json">.*?</script>', src, re.S).group(0)
     return src, html_tag, head, ld
