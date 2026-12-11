@@ -93,7 +93,7 @@ RAW3 = [("</b>&nbsp;- ", "</b>: "), ("</b> — ", "</b>: "), ("</b> - ", "</b>: 
         ("Свежие новости о модах и играх&nbsp;- каждый день", "Свежие новости о модах и играх каждый день"),
         ("Подробнее&nbsp;- в ", "Подробнее в "), ("одробно&nbsp;- на странице", "одробно на странице"),
         ("при поломке&nbsp;- в Telegram", "при поломке: в Telegram")]
-# Applied last, after the text pairs (they still hold the old count). Главный 11.12: Atomic Nights 0.1.6 (with launcher 0.1.30) has 245 mods
+# Applied last, after the text pairs (they still hold the old count). Главный 11.12: Atomic Nights 0.1.6 (with launcher 0.1.30) has 245 mods; Fallout 4 12.12: 244 after SSR Fixes was removed, «240+» still right
 COUNTS = [("170+ модов", "240+ модов"), ("170+ mods", "240+ mods"), ("180+ модов", "240+ модов"), ("180+ mods", "240+ mods")]
 
 
