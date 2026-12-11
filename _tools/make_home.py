@@ -214,6 +214,8 @@ def faq(src):
     out = []
     for i, (qk, qru, qen, ak) in enumerate(qs):
         aru, aen = keep(src, ak, "ru"), keep(src, ak, "en")
+        if ak == "faq.11":  # Advisor 11.12: no Telegram or bot on the English page
+            aen = 'Press "Make an error report" in the launcher and send it to the Support chat in the launcher or to <a href="mailto:support@funkylauncher.com">support@funkylauncher.com</a>.'
         if aru is None or aen is None:
             sys.exit(f"на нынешней главной нет ответа {ak}")
         out.append(f'<details class="q glass"{" open" if i == 0 else ""}><summary>{t(qru, qen, qk)}</summary>'
@@ -241,7 +243,7 @@ def footer():
             h = ("Сборки", "Помощь", "Проект")
         else:
             help_ = [("How to install", "/en/how-to-install-a-modlist/"), ("FAQ", "/en/faq/"),
-                     ("How to remove mods", "/en/how-to-remove-mods/"), ("Support", "https://t.me/FunkyLauncherBot")]
+                     ("How to remove mods", "/en/how-to-remove-mods/"), ("Support", "mailto:support@funkylauncher.com")]
             proj = [("Mods and authors", "/en/mod-authors/"), ("News", "/en/news/"), ("About", "/en/about/"), ("Legal", "/legal.html")]
             h = ("Modlists", "Help", "Project")
         lists = [(n, f"{p}{s}/") for n, _, s in [("Neon Nights", 0, "neon-nights"), ("Nova Nights", 0, "nova-nights"),
@@ -292,7 +294,7 @@ def page():
       <h1>{t("Игры с модами.<br>Скачал, поставил, играешь.", "Games with mods.<br>Download, install, play.", "hero.02")}</h1>
       <p class="lead">{t("Выбери игру, поставь готовую сборку по шагам и играй. Лаунчер и сборки бесплатные.", "Pick a game, install a ready modlist step by step and play. The launcher and the modlists are free.", "hero.03")}</p>
       <div class="ctas"><a class="btn pri" href="/download/" data-h="download">{t("Скачать бесплатно", "Download free", "hero.04")}</a><a class="btn sec" href="#how">{t("Как это работает", "How it works")}</a></div>
-      <p class="small">{t("Windows 10/11 · без установки · открытый код", "Windows 10/11 · no install · open source", "hero.05")}<br>{t("Нужны сама игра и дополнения, указанные у сборки.", "You need the game itself and the DLC listed for the modlist.")}</p>
+      <p class="small">{t("Windows 10/11 · без установки · открытый код", "Windows 10/11 · no installation · open source", "hero.05")}<br>{t("Нужны сама игра и дополнения, указанные у сборки.", "You need the game itself and the DLC listed for the modlist.")}</p>
     </div>
     <div class="shot glass">{t('<img src="/assets/home/shot-home-ru.webp" data-i="shot-hero" alt="Funky Launcher: главная" width="1600" height="964">', '<img src="/assets/home/shot-home-en.webp" alt="Funky Launcher: home" width="1600" height="964">')}</div>
   </section>
@@ -325,10 +327,10 @@ def page():
   <section class="wrap">
     <h2>{t("Честно и открыто", "Honest and open", "trust.02")}</h2>
     <div class="trust">
-      <div class="tr glass"><b>{t("Открытый код", "Open source", "trust.03")}</b>{t("Весь лаунчер на GitHub, файл собирается из этого кода на серверах GitHub.", "The whole launcher is on GitHub, and the file is built from that code on GitHub's servers.", "trust.04")}</div>
-      <div class="tr glass"><b>{t("Моды со страниц авторов", "Mods from the authors' pages", "trust.05")}</b>{t("Скачиваются с Nexus у авторов, мы ничего не перезаливаем.", "Downloaded from the authors on Nexus. Nothing is re-uploaded.", "trust.06")}</div>
+      <div class="tr glass"><b>{t("Открытый код", "Open source", "trust.03")}</b>{t("Код лаунчера лежит на GitHub, файл собирается из него на серверах GitHub.", "The launcher's code is on GitHub, and the file is built from it on GitHub's servers.", "trust.04")}</div>
+      <div class="tr glass"><b>{t("Моды со страниц авторов", "Mods from the authors' pages", "trust.05")}</b>{t("Каждый мод скачивается со страницы своего автора.", "Each mod downloads from its author's own page.", "trust.06")}</div>
       <div class="tr glass"><b>{t("Чистая игра одной кнопкой", "A clean game in one click", "trust.07")}</b>{t("Кнопка «Вернуть чистую игру» убирает всё, что поставил лаунчер.", '"Restore clean game" removes everything the launcher added.', "trust.08")}</div>
-      <div class="tr glass"><b>{t("Данные не собираем", "No data collected", "trust.09")}</b>{t("Лаунчер отправляет только то, что отправишь ты сам.", "The launcher only sends what you choose to send.", "trust.10")}</div>
+      <div class="tr glass"><b>{t("Без статистики и аккаунтов", "No statistics, no accounts", "trust.09")}</b>{t("Данные приходят к нам, только когда ты сам пишешь в поддержку или отправляешь отчёт об ошибке.", "Data reaches us only when you write to support or send an error report yourself.", "trust.10")}</div>
     </div>
   </section>
 
