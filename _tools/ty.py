@@ -24,7 +24,10 @@ def pairs():
 
 TRANSFORMS = [lambda s: s, lambda s: html.escape(s, quote=False),
               lambda s: s.replace(" - ", "&nbsp;- "), lambda s: html.escape(s, quote=False).replace(" - ", "&nbsp;- "),
-              lambda s: s.replace(" — ", "&nbsp;- ").replace(" - ", "&nbsp;- ")]
+              lambda s: s.replace(" — ", "&nbsp;- ").replace(" - ", "&nbsp;- "),
+              lambda s: s.replace(" - ", " — "), lambda s: html.escape(s, quote=False).replace(" - ", " — "),
+              lambda s: html.escape(s).replace(" - ", "&nbsp;- "), lambda s: html.escape(s).replace(" - ", " — "),
+              lambda s: html.escape(s)]
 MISSES = []
 
 
@@ -70,9 +73,37 @@ def pairs2():
     return [p for p in out if p[1]]
 
 
+SRC3 = SRC2.replace("«ты» на остальных страницах", "дефис вместо тире")
+
+
+def pairs3():
+    """Stage 1 draft: ' - ' between words -> comma, colon or full stop (Main 11.12). Not legal.html, not /mod-authors/."""
+    keep = SRC2
+    try:
+        globals()["SRC2"] = SRC3
+        return pairs2()
+    finally:
+        globals()["SRC2"] = keep
+
+
+RAW3 = [("</b>&nbsp;- ", "</b>: "), ("</b> — ", "</b>: "), ("</b> - ", "</b>: "),
+        ("@FunkyLauncherBot</a>&nbsp;- ", "@FunkyLauncherBot</a>, "),
+        ("</a>)&nbsp;- стороннее", "</a>): стороннее"), ("</a>) - стороннее", "</a>): стороннее"),
+        ("Новости о модах и играх&nbsp;- в Telegram", "Новости о модах и играх в Telegram"),
+        ("Свежие новости о модах и играх&nbsp;- каждый день", "Свежие новости о модах и играх каждый день"),
+        ("Подробнее&nbsp;- в ", "Подробнее в "), ("одробно&nbsp;- на странице", "одробно на странице"),
+        ("при поломке&nbsp;- в Telegram", "при поломке: в Telegram")]
+
+
 def apply_html_all(page):
-    """Stage 1 draft: the rest of the Russian pages on «ты» (Main 11.12). Applied to built HTML of every page."""
-    for old, new in sorted(pairs2(), key=lambda x: -len(x[0])):
+    """Stage 1 draft: the rest of the Russian pages on «ты» (Main 11.12) and the hyphen fix. Applied to built HTML of every page."""
+    pp = pairs2()
+    canon = re.search(r'rel="canonical" href="([^"]*)"', page)
+    if not (canon and ("mod-authors" in canon.group(1) or "legal" in canon.group(1))):
+        pp = pp + pairs3()
+        for a, b in RAW3:  # hyphens right after a tag: «<b>Neon Nights</b> - сборка» etc.
+            page = page.replace(a, b)
+    for old, new in sorted(pp, key=lambda x: -len(x[0])):
         for t in TRANSFORMS:
             if t(old) in page:
                 page = page.replace(t(old), t(new))

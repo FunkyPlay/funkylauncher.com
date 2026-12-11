@@ -63,6 +63,8 @@ body .sh-in { max-width: 1200px; width: min(1200px, 100% - 48px); padding: 0 14p
   box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 20px 60px rgba(0,0,0,.30); }
 body .sh-logo { font-size: 18px; font-weight: 650; }
 body .sh-logo span { display: inline !important; }
+body .sh-logo em { font-style: normal; font-weight: 300; color: rgba(235,235,245,.6); }
+@media (max-width: 700px) { .hf { padding-bottom: 96px; } }
 body .sh-logo img { width: 36px; height: 36px; border-radius: 10px; }
 body .sh-dl { background: linear-gradient(90deg, #ff3fd2, #c77dff); color: #fff !important; font-weight: 600; padding: 10px 20px;
   box-shadow: 0 10px 30px rgba(255,63,210,.35); }
@@ -345,9 +347,16 @@ def page():
   </section>
 </main>
 """
+    hdr = hdr.replace('<span>Funky Launcher</span>', '<span>Funky <em>Launcher</em></span>')
     out = (f"<!DOCTYPE html>\n{html_tag}\n<head>\n{head}\n<style>\n{chrome.CSS}{CSS}</style>\n{ld}\n</head>\n"
            f'<body data-lang="ru">\n{hdr}\n{body}\n{footer()}\n\n{SCRIPT}\n</body>\n</html>\n')
-    return nodash(out)
+    import ty  # stage 1 draft: «ты» and the hyphen fix (Main 11.12)
+    return nodash(ty.apply_html_all(out))
+
+
+def ty_all(p):
+    import ty
+    return ty.apply_html_all(p)
 
 
 def main():
@@ -355,7 +364,7 @@ def main():
     io.open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8", newline="\n").write(ru)
     sys.path.insert(0, r"C:\Dev\funkyadmin")
     from funkyadmin.en_page import make_en
-    en = nodash(make_en(ru))
+    en = nodash(ty_all(make_en(ru)))
     io.open(os.path.join(ROOT, "en", "index.html"), "w", encoding="utf-8", newline="\n").write(en)
     print("главная собрана: index.html, en/index.html")
 

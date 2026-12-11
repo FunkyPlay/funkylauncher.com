@@ -327,7 +327,8 @@ def update_home(items):
     if not pat.search(page):
         print("внимание: на главной нет меток news:start/end — блок новостей не обновлён")
         return
-    new = nodash(pat.sub(lambda m: m.group(1) + home_block(items) + m.group(2), page, count=1))
+    import ty  # stage 1 draft (Main 11.12)
+    new = nodash(ty.apply_html_all(pat.sub(lambda m: m.group(1) + home_block(items) + m.group(2), page, count=1)))
     if new != page:
         with open(path, "w", encoding="utf-8", newline="\n") as f:
             f.write(new)
@@ -337,7 +338,7 @@ def update_home(items):
     except ImportError:
         print("внимание: нет funkyadmin — английская главная не пересобрана")
         return
-    en = nodash(make_en(new)).replace("/assets/og-ru.jpg", "/assets/og-en.jpg")
+    en = nodash(ty.apply_html_all(make_en(new))).replace("/assets/og-ru.jpg", "/assets/og-en.jpg")
     en_path = os.path.join(ROOT, "en", "index.html")
     if not os.path.exists(en_path) or open(en_path, encoding="utf-8").read() != en:
         with open(en_path, "w", encoding="utf-8", newline="\n") as f:

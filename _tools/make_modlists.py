@@ -18,7 +18,7 @@ SRC = os.path.expanduser(r"~\OneDrive\Рабочий стол\CLAUDE\Модди�
 SITE = "https://funkylauncher.com"
 
 LISTS = [  # slug, md heading name, game (RU, EN), big image
-    ("neon-nights", "NEON NIGHTS", "Neon Nights", ("Cyberpunk 2077", "Cyberpunk 2077"), "ml-neon.jpg"),
+    ("neon-nights", "NEON NIGHTS", "Neon Nights", ("Cyberpunk 2077", "Cyberpunk 2077"), "ml-neon-frame.jpg"),
     ("nova-nights", "NOVA NIGHTS", "Nova Nights", ("Starfield", "Starfield"), "ml-nova.jpg"),
     ("atomic-nights", "ATOMIC NIGHTS", "Atomic Nights", ("Fallout 4", "Fallout 4"), "ml-atomic.jpg"),
 ]
