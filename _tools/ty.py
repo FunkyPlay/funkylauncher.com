@@ -92,8 +92,9 @@ RAW3 = [("</b>&nbsp;- ", "</b>: "), ("</b> — ", "</b>: "), ("</b> - ", "</b>: 
         ("Новости о модах и играх&nbsp;- в Telegram", "Новости о модах и играх в Telegram"),
         ("Свежие новости о модах и играх&nbsp;- каждый день", "Свежие новости о модах и играх каждый день"),
         ("Подробнее&nbsp;- в ", "Подробнее в "), ("одробно&nbsp;- на странице", "одробно на странице"),
-        ("при поломке&nbsp;- в Telegram", "при поломке: в Telegram"),
-        ("170+ модов", "180+ модов"), ("170+ mods", "180+ mods")]  # Fallout 4 chat 11.12: Atomic Nights 0.1.5 has 189 mods
+        ("при поломке&nbsp;- в Telegram", "при поломке: в Telegram")]
+# Applied last, after the text pairs (they still hold the old count). Главный 11.12: Atomic Nights 0.1.6 (with launcher 0.1.30) has 245 mods
+COUNTS = [("170+ модов", "240+ модов"), ("170+ mods", "240+ mods"), ("180+ модов", "240+ модов"), ("180+ mods", "240+ mods")]
 
 
 def apply_html_all(page):
@@ -108,4 +109,6 @@ def apply_html_all(page):
         for t in TRANSFORMS:
             if t(old) in page:
                 page = page.replace(t(old), t(new))
+    for a, b in COUNTS:
+        page = page.replace(a, b)
     return page
