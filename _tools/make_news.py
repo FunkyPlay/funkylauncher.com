@@ -271,32 +271,49 @@ def build(folder):
     return bad
 
 
-HOME_UI = {"ru": {"h": "Новости.", "all": "Все новости →", "dir": "/novosti/"},
-           "en": {"h": "News.", "all": "All news →", "dir": "/en/news/"}}
+HOME_UI = {"ru": {"h": "Новости", "all": "Все новости ›", "dir": "/novosti/"},
+           "en": {"h": "News", "all": "All news ›", "dir": "/en/news/"}}
+
+
+def load_items(folder):
+    """The published news, newest first, without writing anything (for the home page builder)."""
+    items = []
+    for f in sorted(os.listdir(folder)):
+        name, ext = os.path.splitext(f)
+        if ext.lower() != ".md" or name.startswith("_") or not NAME.match(name):
+            continue
+        if not os.path.exists(os.path.join(folder, name + ".jpg")):
+            continue
+        n = parse(folder, name)
+        if n is not None:
+            items.append(n)
+    items.sort(key=lambda n: (n["date"], n["time"].zfill(5)), reverse=True)
+    return items
 
 
 def home_block(items):
-    """Three latest news for the home page, RU and EN in ru/en wrappers (the EN home is made from it)."""
+    """Three latest news for the home page (stage 1 look: glass cards, no picture), RU and EN in ru/en wrappers."""
     e = html.escape
+    this_year = str(datetime.date.today().year)
     parts = []
     for lang in ("ru", "en"):
         u = HOME_UI[lang]
         cards = []
         for n in [n for n in items if lang in n][:3]:
             a, href = n[lang], f"{u['dir']}{n['name']}/"
+            d = human_date(lang, n["date"])
+            if d.endswith(this_year):
+                d = d[: -len(this_year)].rstrip(", ")
             game = f" · {e(n['game'])}" if n["game"] else ""
-            cards.append(f'      <a class="card rv" href="{href}"><img src="/assets/news/{n["name"]}.jpg" alt="" '
-                         f'width="1600" height="900" loading="lazy"><div class="tx"><p class="meta">'
-                         f'{human_date(lang, n["date"])}{game}</p><h4>{e(a["title"])}</h4></div></a>')
+            cards.append(f'      <a class="nw glass" href="{href}"><small>{d}{game}</small><b>{e(a["title"])}</b></a>')
         if not cards:
             return ""
-        parts.append(f'    <div class="{lang}"><div class="news3">\n' + "\n".join(cards) + "\n    </div></div>")
+        parts.append(f'    <div class="{lang}"><div class="news">\n' + "\n".join(cards) + "\n    </div></div>")
     ru, en = HOME_UI["ru"], HOME_UI["en"]
     return ('  <section class="wrap" id="news">\n'
-            f'    <h2 class="rv"><span class="ru">{ru["h"]}</span><span class="en">{en["h"]}</span></h2>\n'
+            f'    <h2><span class="ru">{ru["h"]}</span><span class="en">{en["h"]}</span>'
+            f'<a class="ru" href="{ru["dir"]}">{ru["all"]}</a><a class="en" href="{en["dir"]}">{en["all"]}</a></h2>\n'
             + "\n".join(parts) + "\n"
-            f'    <p class="more rv"><span class="ru"><a class="link" href="{ru["dir"]}">{ru["all"]}</a></span>'
-            f'<span class="en"><a class="link" href="{en["dir"]}">{en["all"]}</a></span></p>\n'
             '  </section>\n')
 
 
