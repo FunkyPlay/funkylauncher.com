@@ -183,7 +183,7 @@ GAMES = [
     ("Starfield", "Nova Nights", "nova-nights", "/assets/home/tile-starfield.jpg", "lists.06",
      "Корабли, аванпосты, живые города.", "Ships, outposts, living cities."),
     ("Fallout 4", "Atomic Nights", "atomic-nights", "/assets/home/tile-fallout4.jpg", "lists.09",
-     "170+ модов в стиле «ванилла+».", "170+ mods in a vanilla+ style."),
+     "180+ модов в стиле «ванилла+».", "180+ mods in a vanilla+ style."),
     ("Cyberpunk 2077", "Neon Nights", "neon-nights", "/assets/home/tile-cyberpunk.jpg", "lists.04",
      "Графика и погода, живой город, квартиры и машины.", "Visuals and weather, a living city, apartments and cars."),
     ("GTA V Enhanced", None, "gta-v", "/assets/ml-gta.jpg", "lists.08",
@@ -335,7 +335,7 @@ def page():
   </section>
 
   <section class="wrap" id="tools">
-    <div class="tools glass">{t("Ещё в лаунчере, тоже бесплатно: проверка ПК, бэкап сохранений, игровой режим, режим съёмки, плеер и снимок экрана.", "Also in the launcher, free too: PC check, save backup, game mode, recording mode, player and screenshots.", "tools.01")}</div>
+    <div class="tools glass">{t("Ещё в лаунчере, тоже бесплатно: «Потянет ли сборку?», бэкап сохранений, режим съёмки, игровой режим, Funky Плеер и Funky Скрин.", "Also in the launcher, free too: \"Can my PC run it?\", save backup, recording mode, game mode, Funky Player and Funky Screen.", "tools.01")}</div>
   </section>
 
   <!-- news:start -->
