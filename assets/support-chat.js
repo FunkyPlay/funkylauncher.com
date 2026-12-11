@@ -38,10 +38,10 @@
   var st = load();               // {install, key, consent, seen}
   var msgs = [], last = 0, timer = null, file = null, open = false;
 
-  var css = '.flsc-b{position:fixed;right:16px;bottom:16px;z-index:9998;display:flex;align-items:center;gap:.5rem;padding:.8rem 1.1rem;border:0;border-radius:999px;background:rgba(40,40,50,.82);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.12);color:#f5f5f7;font:600 1rem "Segoe UI",system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 30px -10px rgba(0,0,0,.7)}' +
+  var css = '.flsc-b{position:fixed;right:16px;bottom:16px;z-index:9998;display:flex;align-items:center;gap:.5rem;padding:.8rem 1.1rem;border:0;border-radius:999px;background:rgba(40,40,50,.82);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.12);color:#f5f5f7;font:600 1rem Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 30px -10px rgba(0,0,0,.7)}' +
     '.flsc-b svg{width:20px;height:20px}.flsc-b i{position:absolute;top:4px;right:6px;width:10px;height:10px;border-radius:50%;background:#7ae8ff;display:none}.flsc-b.new i{display:block}' +
     '.flsc-b:focus-visible,.flsc button:focus-visible,.flsc a:focus-visible,.flsc textarea:focus-visible{outline:3px solid #7ae8ff;outline-offset:2px}' +
-    '.flsc{position:fixed;right:16px;bottom:16px;z-index:9999;width:min(380px,calc(100vw - 32px));height:min(600px,calc(100vh - 32px));display:none;flex-direction:column;background:#11111c;border:1px solid #24243a;border-radius:16px;color:#fff;font:.95rem/1.45 "Segoe UI",system-ui,sans-serif;box-shadow:0 20px 60px -10px rgba(0,0,0,.8);overflow:hidden}' +
+    '.flsc{position:fixed;right:16px;bottom:16px;z-index:9999;width:min(380px,calc(100vw - 32px));height:min(600px,calc(100vh - 32px));display:none;flex-direction:column;background:#11111c;border:1px solid #24243a;border-radius:16px;color:#fff;font:.95rem/1.45 Inter,system-ui,sans-serif;box-shadow:0 20px 60px -10px rgba(0,0,0,.8);overflow:hidden}' +
     '.flsc.on{display:flex}.flsc h2{flex:1;margin:0;font-size:1rem}.flsc-h{display:flex;align-items:center;gap:.5rem;padding:.8rem 1rem;border-bottom:1px solid #24243a;background:linear-gradient(95deg,rgba(255,63,210,.18),rgba(122,232,255,.12))}' +
     '.flsc-x{background:none;border:0;color:#b3b3c6;font-size:1.4rem;line-height:1;cursor:pointer;padding:.2rem .4rem}' +
     '.flsc-l{flex:1;overflow-y:auto;padding:.8rem 1rem;display:flex;flex-direction:column;gap:.6rem}' +
@@ -51,10 +51,10 @@
     '.flsc-f{display:flex;flex-direction:column;gap:.4rem;padding:.7rem 1rem;border-top:1px solid #24243a}' +
     '.flsc textarea{width:100%;min-height:64px;max-height:160px;resize:vertical;box-sizing:border-box;padding:.5rem .6rem;border:1px solid #24243a;border-radius:10px;background:#07070d;color:#fff;font:inherit}' +
     '.flsc-r{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}.flsc-r span{flex:1;font-size:.8rem;color:#b3b3c6;overflow-wrap:anywhere}' +
-    '.flsc-s,.flsc-a,.flsc-c button{border:0;border-radius:10px;padding:.5rem .9rem;font:700 .9rem "Segoe UI",system-ui,sans-serif;cursor:pointer}.flsc-s,.flsc-c button{background:#ff3fd2;color:#14000f}.flsc-a{background:#24243a;color:#fff}' +
+    '.flsc-s,.flsc-a,.flsc-c button{border:0;border-radius:10px;padding:.5rem .9rem;font:700 .9rem Inter,system-ui,sans-serif;cursor:pointer}.flsc-s,.flsc-c button{background:#ff3fd2;color:#14000f}.flsc-a{background:#24243a;color:#fff}' +
     '.flsc-s:disabled{opacity:.5;cursor:default}.flsc-e{color:#ff8a9a;font-size:.8rem;min-height:1em}' +
     '.flsc-z{padding:.5rem 1rem .7rem;font-size:.75rem;color:#b3b3c6;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}.flsc-z a,.flsc-z button{color:#7ae8ff;background:none;border:0;padding:0;font:inherit;text-decoration:underline;cursor:pointer}' +
-    '@media (max-width:480px){.flsc{right:0;bottom:0;width:100vw;height:100vh;height:100dvh;border-radius:0}.flsc-b{right:12px;bottom:12px}}';
+    '@media (max-width:700px){body{padding-bottom:76px}}@media (max-width:480px){.flsc{right:0;bottom:0;width:100vw;height:100vh;height:100dvh;border-radius:0}.flsc-b{right:12px;bottom:12px}}';
 
   var s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);
 
