@@ -93,8 +93,9 @@ RAW3 = [("</b>&nbsp;- ", "</b>: "), ("</b> — ", "</b>: "), ("</b> - ", "</b>: 
         ("Свежие новости о модах и играх&nbsp;- каждый день", "Свежие новости о модах и играх каждый день"),
         ("Подробнее&nbsp;- в ", "Подробнее в "), ("одробно&nbsp;- на странице", "одробно на странице"),
         ("при поломке&nbsp;- в Telegram", "при поломке: в Telegram")]
-# Applied last, after the text pairs (they still hold the old count). Atomic Nights 0.1.6 passport (Fallout 4 12.12): 230 mods in the base, write «230+»; 244 is the launcher record count, not for people
-COUNTS = [("170+ модов", "230+ модов"), ("170+ mods", "230+ mods"), ("180+ модов", "230+ модов"), ("180+ mods", "230+ mods")]
+# Applied last, after the text pairs (they still hold the old count). Atomic Nights 0.1.6 passport (Fallout 4 12.12): 230 mods in the base, write «230» (Copywriter 13.12, was «230+»); 244 is the launcher record count, not for people
+COUNTS = [("170+ модов", "230 модов"), ("170+ mods", "230 mods"), ("180+ модов", "230 модов"), ("180+ mods", "230 mods"),
+          ("230+ модов", "230 модов"), ("230+ mods", "230 mods")]
 
 
 def apply_html_all(page):

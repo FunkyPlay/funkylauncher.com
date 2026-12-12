@@ -207,8 +207,8 @@ def ld(lang, url, name, game, img, short) -> str:
 # RU and the other modlists stay as they are until a separate word.
 SEO = {
     ("en", "neon-nights"): {
-        "title": "Neon Nights: Cyberpunk 2077 mod list for PC, 400+ mods | Funky Launcher",
-        "desc": ("Cyberpunk 2077 mod list for PC (with Phantom Liberty): 400+ mods with realistic graphics and weather, "
+        "title": "Neon Nights: Cyberpunk 2077 mod list for PC, 500+ mods | Funky Launcher",
+        "desc": ("Cyberpunk 2077 mod list for PC (with Phantom Liberty): 500+ mods with realistic graphics and weather, "
                  "a third-person view, a livelier Night City, outfits, romances and cars. The free Funky Launcher installs it for you."),
         "sub": "a Cyberpunk 2077 mod list for PC",
         "h2": ("How it installs", "How to install the Neon Nights mods"),
