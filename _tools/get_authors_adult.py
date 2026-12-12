@@ -40,7 +40,7 @@ if __name__ == "__main__":
             sys.exit(str(d["errors"]))
         for n in d["data"]["legacyModsByDomain"]["nodes"]:
             data["adult" if n["adultContent"] else "ok"].append(f"{n['game']['domainName']}/{n['modId']}")
-        time.sleep(0.5)
+        time.sleep(10)  # Nexus: no more than one request every 10 s (11.12)
     for k in ("adult", "ok"):
         data[k] = sorted(set(data[k]))
     data["checked"] = time.strftime("%Y-%m-%d") if new else data["checked"]
