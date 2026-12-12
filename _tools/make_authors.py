@@ -29,6 +29,22 @@ ADULT = json.load(open(ADULT_FILE, encoding="utf-8"))
 ADULT_WORDS = re.compile(r"lingerie|nude|naked|nsfw|sex|porn|erotic|topless|strip|adult|обнаж|эрот", re.I)
 TAIL = re.compile(r"\s+\d{3,6}(?:\s+v?[\w.]+)?\s+20\d\d$")  # "Name 30777 2.0.1 2026" -> "Name"
 SLUG = "mod-authors"
+# Legal 12.12 (Cyberpunk 2.51 beta, MIT terms): our own builds of RED4ext and Mod Settings are named with the author,
+# the source repository and "unofficial build". Text: Copywriter 12.12, accepted by the Ideas Advisor.
+OWN = {"ru": "В бете Neon Nights для игры 2.51 RED4ext и Mod Settings это неофициальная сборка FunkyPlay из открытого кода, не выпуск автора. "
+             "RED4ext: автор WopsS, github.com/wopss/RED4ext (MIT). Mod Settings: автор Jack Humbert, github.com/jackhumbert/mod_settings (MIT).",
+       "en": "In the Neon Nights beta for game 2.51, RED4ext and Mod Settings are an unofficial FunkyPlay build from open source code, not a release by the author. "
+             "RED4ext: by WopsS, github.com/wopss/RED4ext (MIT). Mod Settings: by Jack Humbert, github.com/jackhumbert/mod_settings (MIT)."}
+REPOS = ("github.com/wopss/RED4ext", "github.com/jackhumbert/mod_settings")
+
+
+def own_line(lang):
+    out = html.escape(OWN[lang])
+    for r in REPOS:
+        assert out.count(r) == 1, r
+        out = out.replace(r, f'<a href="https://{r}" rel="noopener nofollow">{r}</a>')
+    return f'<p class="fine">{out}</p>'
+
 T = {
     "ru": {"title": "Авторы модов | Funky Launcher", "desc": "Авторы модов из сборок Funky Launcher: ник, игра, моды и ссылки на страницы модов.",
            "sub": "Авторы модов из наших сборок. Сборки стоят на их работе — спасибо им.", "all": "Все игры",
@@ -211,7 +227,7 @@ def page(lang, people, total):
   </div>
   <p class="none lead" hidden>{e(t['none'])}</p>
 </main>
-<footer class="wrap v5"><p class="fine">{e(t['fine'])}</p></footer>
+<footer class="wrap v5">{own_line(lang)}<p class="fine">{e(t['fine'])}</p></footer>
 <script>{JS}</script>
 <script src="/assets/support-chat.js" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "0bbf324ca83440c693bdeb9b1338dcdc"}}'></script><!-- End Cloudflare Web Analytics -->
