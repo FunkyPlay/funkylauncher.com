@@ -297,7 +297,7 @@ def page():
       <div class="ctas"><a class="btn pri" href="/download/" data-h="download">{t("Скачать бесплатно", "Download free", "hero.04")}</a><a class="btn sec" href="#how">{t("Как это работает", "How it works")}</a></div>
       <p class="small">{t("Windows 10/11 · без установки · открытый код", "Windows 10/11 · no installation · open source", "hero.05")}<br>{t("Нужны сама игра и дополнения, указанные у сборки.", "You need the game itself and the DLC listed for the modlist.")}</p>
     </div>
-    <div class="shot glass">{t('<img src="/assets/home/shot-home-ru.webp" data-i="shot-hero" alt="Funky Launcher: главная" width="1600" height="964">', '<img src="/assets/home/shot-home-en.webp" alt="Funky Launcher: home" width="1600" height="964">')}</div>
+    <div class="shot glass">{t('<img src="/assets/home/shot-home-ru.webp" data-i="shot-hero" alt="Funky Launcher: главная" width="1600" height="810">', '<img src="/assets/home/shot-home-en.webp" alt="Funky Launcher: home" width="1600" height="810">')}</div>
   </section>
 
   <section class="wrap" id="lists">
