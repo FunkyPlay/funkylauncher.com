@@ -107,7 +107,7 @@ h2 a { font-size: 16px; font-weight: 500; color: var(--link) !important; letter-
 .links { display: flex; gap: 24px; font-size: 16.5px; font-weight: 500; }
 .links a { color: var(--link) !important; }
 .crop { border-radius: 18px; overflow: hidden; height: 360px; border: 1px solid rgba(255,255,255,.12); }
-.crop img { display: block; width: 135%; height: auto; margin: -26% 0 0 -27%; }
+.crop img { display: block; width: 100%; height: auto; }
 .trust { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 .tr { padding: 24px; }
 .tr b { display: block; font-size: 17.5px; font-weight: 600; margin-bottom: 8px; }
@@ -321,7 +321,7 @@ def page():
       <div><h3>{t("Моды видно заранее.<br>Лишнее выключаешь сам.", "See the mods first.<br>Turn off what you don't want.")}</h3>
         <p>{t("Ещё до установки открой список: у каждого мода автор и строка, что он делает. Не нравится мод, выключи его. Свои наборы можно сохранить и переключаться между ними.", "Open the list before you install: every mod has its author and one line on what it does. Don't like a mod? Turn it off. Save your own sets and switch between them.")}</p>
         <div class="links"><a class="ru" href="/neon-nights/">Моды Neon Nights ›</a><a class="en" href="/en/neon-nights/">Neon Nights mods ›</a><a class="ru" href="/mod-authors/">Авторы модов ›</a><a class="en" href="/en/mod-authors/">Mod authors ›</a></div></div>
-      <div class="crop">{t('<img src="/assets/home/shot-mods-ru.webp" alt="Вкладка «Моды» в лаунчере" width="1600" height="1217" loading="lazy">', '<img src="/assets/home/shot-mods-en.webp" alt="The Mods tab in the launcher" width="1600" height="1217" loading="lazy">')}</div>
+      <div class="crop">{t('<img src="/assets/home/shot-mods-ru.webp" alt="Окно «Моды сборки» в лаунчере" width="1152" height="1112" loading="lazy">', '<img src="/assets/home/shot-mods-en.webp" alt="The modlist mods window in the launcher" width="1152" height="1112" loading="lazy">')}</div>
     </div>
   </section>
 
