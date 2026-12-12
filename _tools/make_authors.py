@@ -117,7 +117,7 @@ def page_id(m, about):
 def collect(folder):
     people = {}  # lower-case nick -> {"nick", "id", "mods": [(game, short, title, url)]}
     ok = set(ADULT["ok"])
-    skipped = {"hidden": 0, "adult": 0, "no author": 0}
+    skipped = {"hidden": 0, "blocked": 0, "adult": 0, "no author": 0}
     for key, game, short in GAMES:
         load = lambda kind: json.load(open(os.path.join(folder, f"{key}-{kind}.json"), encoding="utf-8"))["mods"]  # noqa: E731
         about, seen = load("about"), set()
@@ -126,6 +126,9 @@ def collect(folder):
             if not f or f.lower() in seen:
                 continue
             seen.add(f.lower())
+            if m.get("blocked"):  # taken out of the modlist (Nova 0.1.4: Facial Expression Enhancement, Funky 12.12)
+                skipped["blocked"] += 1
+                continue
             a = about.get(f, {})
             if a.get("hidden"):
                 skipped["hidden"] += 1
