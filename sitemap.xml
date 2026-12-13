@@ -2,14 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://funkylauncher.com/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://funkylauncher.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://funkylauncher.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://funkylauncher.com/en/"/>
   </url>
   <url>
     <loc>https://funkylauncher.com/atomic-nights/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://funkylauncher.com/atomic-nights/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://funkylauncher.com/en/atomic-nights/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://funkylauncher.com/en/atomic-nights/"/>
@@ -24,14 +24,14 @@
   </url>
   <url>
     <loc>https://funkylauncher.com/gta-v/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://funkylauncher.com/gta-v/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://funkylauncher.com/en/gta-v/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://funkylauncher.com/en/gta-v/"/>
   </url>
   <url>
     <loc>https://funkylauncher.com/kak-postavit-sborku-modov/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://funkylauncher.com/kak-udalit-mody/</loc>
@@ -50,22 +50,15 @@
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://funkylauncher.com/mod-authors/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://funkylauncher.com/mod-authors/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://funkylauncher.com/en/mod-authors/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://funkylauncher.com/en/mod-authors/"/>
-  </url>
-  <url>
     <loc>https://funkylauncher.com/neon-nights/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://funkylauncher.com/neon-nights/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://funkylauncher.com/en/neon-nights/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://funkylauncher.com/en/neon-nights/"/>
   </url>
   <url>
     <loc>https://funkylauncher.com/nova-nights/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://funkylauncher.com/nova-nights/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://funkylauncher.com/en/nova-nights/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://funkylauncher.com/en/nova-nights/"/>
@@ -156,11 +149,11 @@
   </url>
   <url>
     <loc>https://funkylauncher.com/voprosy/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://funkylauncher.com/en/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://funkylauncher.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://funkylauncher.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://funkylauncher.com/en/"/>
@@ -171,7 +164,7 @@
   </url>
   <url>
     <loc>https://funkylauncher.com/en/atomic-nights/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://funkylauncher.com/atomic-nights/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://funkylauncher.com/en/atomic-nights/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://funkylauncher.com/en/atomic-nights/"/>
@@ -186,18 +179,18 @@
   </url>
   <url>
     <loc>https://funkylauncher.com/en/faq/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://funkylauncher.com/en/gta-v/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://funkylauncher.com/gta-v/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://funkylauncher.com/en/gta-v/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://funkylauncher.com/en/gta-v/"/>
   </url>
   <url>
     <loc>https://funkylauncher.com/en/how-to-install-a-modlist/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://funkylauncher.com/en/how-to-install-cyberpunk-2077-mods/</loc>
@@ -216,15 +209,8 @@
     <lastmod>2026-12-11</lastmod>
   </url>
   <url>
-    <loc>https://funkylauncher.com/en/mod-authors/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://funkylauncher.com/mod-authors/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://funkylauncher.com/en/mod-authors/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://funkylauncher.com/en/mod-authors/"/>
-  </url>
-  <url>
     <loc>https://funkylauncher.com/en/neon-nights/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://funkylauncher.com/neon-nights/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://funkylauncher.com/en/neon-nights/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://funkylauncher.com/en/neon-nights/"/>
@@ -307,7 +293,7 @@
   </url>
   <url>
     <loc>https://funkylauncher.com/en/nova-nights/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://funkylauncher.com/nova-nights/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://funkylauncher.com/en/nova-nights/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://funkylauncher.com/en/nova-nights/"/>

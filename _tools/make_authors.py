@@ -29,6 +29,9 @@ ADULT = json.load(open(ADULT_FILE, encoding="utf-8"))
 ADULT_WORDS = re.compile(r"lingerie|nude|naked|nsfw|sex|porn|erotic|topless|strip|adult|обнаж|эрот", re.I)
 TAIL = re.compile(r"\s+\d{3,6}(?:\s+v?[\w.]+)?\s+20\d\d$")  # "Name 30777 2.0.1 2026" -> "Name"
 SLUG = "mod-authors"
+# Main 13.12: the 0.1.30 site goes out with the authors page still closed to search, until Funky says otherwise.
+# Set to "" to open it again (Funky 11.12 «да» via the Ideas Advisor, commit dbf138d).
+ROBOTS = '<meta name="robots" content="noindex">\n'
 # Legal 12.12 (Cyberpunk 2.51 beta, MIT terms): our own builds of RED4ext and Mod Settings are named with the author,
 # the source repository and "unofficial build". Text: Copywriter 12.12, accepted by the Ideas Advisor.
 OWN = {"ru": "В бете Neon Nights для игры 2.51 RED4ext и Mod Settings это неофициальная сборка FunkyPlay из открытого кода, не выпуск автора. "
@@ -203,7 +206,7 @@ def page(lang, people, total):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(t['title'])}</title>
 <meta name="description" content="{e(t['desc'])}">
-<link rel="canonical" href="{url}">
+{ROBOTS}<link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="ru" href="{SITE}/{SLUG}/">
 <link rel="alternate" hreflang="en" href="{SITE}/en/{SLUG}/">
 <link rel="alternate" hreflang="x-default" href="{SITE}/en/{SLUG}/">
