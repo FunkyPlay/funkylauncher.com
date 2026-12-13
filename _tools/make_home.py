@@ -226,8 +226,9 @@ def faq(src):
 
 def footer():
     soc_ru = [("/tg/", "telegram.svg", "Telegram"), ("/youtube/", "youtube.svg", "YouTube"), ("/vk-group/", "vk.svg", "VK"),
+    # Discord stays out until Funky says so (Main 13.12); was ("/discord/", "/assets/home/discord-white.svg", "Discord").
               ("/dzen-channel/", "dzen.png", "Дзен"), ("https://github.com/FunkyPlay/FunkyLauncher", "github.svg", "GitHub")]
-    soc_en = [("/discord/", "/assets/home/discord-white.svg", "Discord"), ("/youtube-en/", "youtube.svg", "YouTube"),
+    soc_en = [("/telegram-en/", "telegram.svg", "Telegram"), ("/youtube-en/", "youtube.svg", "YouTube"),
               ("/ig-en/", "instagram.svg", "Instagram"), ("/tiktok-en/", "tiktok.svg", "TikTok"),
               ("https://github.com/FunkyPlay/FunkyLauncher", "github.svg", "GitHub")]
 

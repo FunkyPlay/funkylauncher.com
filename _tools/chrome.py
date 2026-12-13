@@ -17,7 +17,7 @@ T = {
     "en": {"p": "/en/", "lists": "Modlists", "install": ("How to install", "/en/how-to-install-a-modlist/"),
            "mods": ("Mods and authors", "/en/mod-authors/"), "help": ("Help", "/en/faq/"), "news": ("News", "/en/news/"),
            "about": ("About", "/en/about/"), "dl": ("Download", "/en/download/"), "menu": "Menu",
-           "support": "Support", "legal": "Legal", "community": ("Discord", "/discord/"), "yt": "/youtube-en/",
+           "support": "Support", "legal": "Legal", "community": ("Telegram", "/telegram-en/"), "yt": "/youtube-en/",
            "ads": "Partnerships", "nav": "Main menu"},
 }
 
