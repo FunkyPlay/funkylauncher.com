@@ -176,6 +176,7 @@ body a:focus-visible, body summary:focus-visible { outline: 2px solid var(--link
   .fg { grid-template-columns: 1fr 1fr; gap: 22px; }
   .fg > div:first-child { grid-column: 1 / 3; }
 }
+@media (max-width: 400px) { body .sh-in { gap: 4px; } body .sh-logo { font-size: 16px; gap: 6px; margin-right: 4px; } body .sh-logo img { width: 32px; height: 32px; } body .sh-dl { padding: 9px 13px; } }
 """
 
 # Order of the tiles: Funky's rule kept from the current home ("Cyberpunk not first; GTA V fourth, Beta").
