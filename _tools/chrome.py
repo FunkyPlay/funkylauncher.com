@@ -142,7 +142,8 @@ def footer(lang: str) -> str:
         proj = [("Моды и авторы", "/mod-authors/"), ("Новости", "/novosti/"), ("О проекте", "/o-proekte/"), ("Документы", "/legal.html")]
         heads = ("Сборки", "Помощь", "Проект")
     else:
-        soc = [("/telegram-en/", "telegram.svg", "Telegram"), ("/youtube-en/", "youtube.svg", "YouTube: Neon Nights"),
+        # No English Telegram any more (Funky 13.12 «да убирай», via Main); /telegram-en/ redirect stays, only links removed
+        soc = [("/youtube-en/", "youtube.svg", "YouTube: Neon Nights"),
               # both English YouTube channels, as in the footer since 10.12 (commit 82d5160); Main 13.12
               ("/youtube-launcher/", "youtube.svg", "YouTube: launcher guides"),
                ("/ig-en/", "instagram.svg", "Instagram"), ("/tiktok-en/", "tiktok.svg", "TikTok"),

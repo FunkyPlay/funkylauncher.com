@@ -19,7 +19,7 @@ SLUG = {"ru": "o-proekte", "en": "en/about"}
 FOLLOW = {
     "ru": [("telegram", "Telegram", "/tg/"), ("youtube", "YouTube", "/youtube/"),
            ("vk", "VK", "/vk-group/"), ("dzen", "Дзен", "/dzen-channel/")],
-    "en": [("telegram", "Telegram", "/telegram-en/"), ("youtube", "Cyberpunk Neon Nights by Funky: the modlist", "/youtube-en/", "Neon Nights", "neon-nights"),
+    "en": [("youtube", "Cyberpunk Neon Nights by Funky: the modlist", "/youtube-en/", "Neon Nights", "neon-nights"),
            ("youtube", "Funky Launcher: guides", "/youtube-launcher/", "Launcher", "funky-launcher"),
            ("instagram", "Instagram", "/ig-en/"),
            ("tiktok", "TikTok", "/tiktok-en/"),  # 10.12: new nickname from Social
@@ -158,7 +158,8 @@ def page(lang: str) -> str:
         quests.append(f"""<article class="card q"><div class="kick">{t['quest']} {len(quests) + 1}</div><h3>{e(t['q2'][0])}</h3>
       <p class="grow">{e(t['q2'][1])}</p>
       <details class="pick"><summary class="btn2">{e(t['page'])}</summary><ul>{links}</ul></details></article>""")
-    quests.append(f"""<article class="card q special"><div class="kick">{t['quest']} {len(quests) + 1}</div><h3>{e(t['q3'][0])}</h3>
+    if lang == "ru":  # quest 3 goes through the Telegram bot; no English Telegram any more (Funky 13.12, via Main)
+        quests.append(f"""<article class="card q special"><div class="kick">{t['quest']} {len(quests) + 1}</div><h3>{e(t['q3'][0])}</h3>
       <p class="grow">{e(t['q3'][1])}</p>
       <div><a class="btn" href="{CLIP}" rel="noopener">{e(t['send'])}</a>
       <p class="small">{e(t['small'])}<a href="{t['terms_href']}">{e(t['terms'])}</a>.</p></div></article>""")

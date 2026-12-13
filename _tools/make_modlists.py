@@ -143,12 +143,16 @@ TG_CSS = """.tg { margin: 1.6rem 0; padding: 1.1rem 1.2rem; border: 1px solid va
 
 
 def tg_block(lang) -> str:
+    if lang == "en":  # no English Telegram any more (Funky 13.12, via Main)
+        return ""
     href, handle, title, text, btn, _ = TG[lang]
     return (f'  <div class="tg"><h2>{title}</h2>\n  <p>{text} <a href="{href}" rel="noopener">{handle}</a>.</p>\n'
             f'  <a class="btn2" href="{href}" rel="noopener">{btn}</a></div>')
 
 
 def tg_line(lang) -> str:
+    if lang == "en":  # no English Telegram any more (Funky 13.12, via Main)
+        return ""
     href, handle, *_, line = TG[lang]
     return f'  <p class="tgline">{line} <a href="{href}" rel="noopener">{handle}</a></p>'
 
