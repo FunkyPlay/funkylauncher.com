@@ -142,7 +142,9 @@ def footer(lang: str) -> str:
         proj = [("Моды и авторы", "/mod-authors/"), ("Новости", "/novosti/"), ("О проекте", "/o-proekte/"), ("Документы", "/legal.html")]
         heads = ("Сборки", "Помощь", "Проект")
     else:
-        soc = [("/telegram-en/", "telegram.svg", "Telegram"), ("/youtube-en/", "youtube.svg", "YouTube"),
+        soc = [("/telegram-en/", "telegram.svg", "Telegram"), ("/youtube-en/", "youtube.svg", "YouTube: Neon Nights"),
+              # both English YouTube channels, as in the footer since 10.12 (commit 82d5160); Main 13.12
+              ("/youtube-launcher/", "youtube.svg", "YouTube: launcher guides"),
                ("/ig-en/", "instagram.svg", "Instagram"), ("/tiktok-en/", "tiktok.svg", "TikTok"),
                ("https://github.com/FunkyPlay/FunkyLauncher", "github.svg", "GitHub")]
         help_ = [("How to install", "/en/how-to-install-a-modlist/"), ("FAQ", "/en/faq/"),
@@ -150,7 +152,7 @@ def footer(lang: str) -> str:
         proj = [("Mods and authors", "/en/mod-authors/"), ("News", "/en/news/"), ("About", "/en/about/"), ("Legal", "/legal.html")]
         heads = ("Modlists", "Help", "Project")
     lists = [(n, f"{p}{slug}/") for n, slug in (("Neon Nights", "neon-nights"), ("Nova Nights", "nova-nights"), ("Atomic Nights", "atomic-nights"), ("GTA V", "gta-v"))]
-    icons = "".join(f'<a href="{h}" aria-label="{e(n)}"><img src="/assets/v5/{i}" alt="" width="20" height="20"></a>' for h, i, n in soc)
+    icons = "".join(f'<a href="{h}" aria-label="{e(n)}" title="{e(n)}"><img src="/assets/v5/{i}" alt="" width="20" height="20"></a>' for h, i, n in soc)
     cols = "".join(f'<div><h4>{e(hh)}</h4>' + "".join(f'<a href="{u}">{e(n)}</a>' for n, u in items) + "</div>"
                    for hh, items in zip(heads, (lists, help_, proj)))
     sub = ('<a href="mailto:support@funkylauncher.com">support@funkylauncher.com</a>'

@@ -229,12 +229,14 @@ def footer():
     soc_ru = [("/tg/", "telegram.svg", "Telegram"), ("/youtube/", "youtube.svg", "YouTube"), ("/vk-group/", "vk.svg", "VK"),
     # Discord stays out until Funky says so (Main 13.12); was ("/discord/", "/assets/home/discord-white.svg", "Discord").
               ("/dzen-channel/", "dzen.png", "Дзен"), ("https://github.com/FunkyPlay/FunkyLauncher", "github.svg", "GitHub")]
-    soc_en = [("/telegram-en/", "telegram.svg", "Telegram"), ("/youtube-en/", "youtube.svg", "YouTube"),
+    soc_en = [("/telegram-en/", "telegram.svg", "Telegram"), ("/youtube-en/", "youtube.svg", "YouTube: Neon Nights"),
+              # both English YouTube channels, as in the footer since 10.12 (commit 82d5160); Main 13.12
+              ("/youtube-launcher/", "youtube.svg", "YouTube: launcher guides"),
               ("/ig-en/", "instagram.svg", "Instagram"), ("/tiktok-en/", "tiktok.svg", "TikTok"),
               ("https://github.com/FunkyPlay/FunkyLauncher", "github.svg", "GitHub")]
 
     def icons(lst):
-        return "".join(f'<a href="{h}" aria-label="{E(n)}"><img src="{i if i.startswith("/") else "/assets/v5/" + i}" alt="" width="20" height="20"></a>'
+        return "".join(f'<a href="{h}" aria-label="{E(n)}" title="{E(n)}"><img src="{i if i.startswith("/") else "/assets/v5/" + i}" alt="" width="20" height="20"></a>'
                        for h, i, n in lst)
 
     def col(lang):
