@@ -122,16 +122,43 @@ h1 { font-size: clamp(1.6rem, 1.1rem + 2.2vw, 2.4rem); line-height: 1.1; }
   .sh-dl { padding: 8px 14px; }
   .sh-logo span { display: none; }
 }
-.sf { border-top: 1px solid var(--sh-line); margin-top: 3rem; padding: 28px 0 34px; background: rgba(8,8,13,.6); }
-.sf-cols { display: flex; flex-wrap: wrap; gap: 10px 22px; }
-.sf-cols a { color: #d4d4dc; }
-.sf-cols a:hover { color: var(--sh-text); text-decoration: underline; }
-.sf-sub { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--sh-muted); font-size: 13px; }
-.sf-sub a { color: var(--sh-muted); }
+/* the glass look of the home page (Design's mockup), the same on every page (Main 13.12) */
+.sh { background: transparent; border: 0; margin: 0 0 1.4rem; padding: 16px 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.sh-in { max-width: 1200px; width: min(1200px, 100% - 48px); padding: 0 14px 0 18px; min-height: 68px; border-radius: 22px; position: relative;
+  background: rgba(28,26,44,.62); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,.12);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 20px 60px rgba(0,0,0,.30); }
+.sh-logo { font-size: 18px; font-weight: 650; }
+.sh-logo em { font-style: normal; font-weight: 300; color: rgba(235,235,245,.6); }
+.sh-logo img { width: 36px; height: 36px; border-radius: 10px; }
+.sh-dl { background: linear-gradient(90deg, #ff3fd2, #c77dff); color: #fff !important; font-weight: 600; padding: 10px 20px;
+  box-shadow: 0 10px 30px rgba(255,63,210,.35); }
+.sh-dd ul, .sh-mob { background: rgba(28,26,44,.96); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+@media (max-width: 1100px) { .sh-logo span { display: inline; } .sh-mob { border-radius: 0 0 18px 18px; } }
+@media (max-width: 700px) {
+  .sh-in { width: min(100%, 100vw - 32px); min-height: 60px; padding: 0 10px 0 12px; }
+  .sh { padding: 10px 0; }
+  .sh-lang { display: none; }
+  .sh-dl { margin-left: auto; padding: 9px 16px; }
+}
+.sf { margin-top: 64px; padding: 40px 0 34px; border-top: 1px solid rgba(255,255,255,.08); }
+.sf-in { max-width: 1200px; width: min(1200px, 100% - 48px); padding: 0; }
+.sf-fg { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 30px; }
+.sf-fg h4 { margin: 0 0 14px; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: rgba(235,235,245,.5); font-weight: 600; }
+.sf-fg a { display: block; font-size: 15.5px; color: rgba(245,245,250,.8); margin-bottom: 10px; }
+.sf-fg a:hover { color: #fff; }
+.sf-fg .sf-logo { display: flex; margin: 0; align-items: center; gap: 12px; font-size: 20px; font-weight: 650; color: #fff; }
+.sf-logo img { width: 38px; height: 38px; border-radius: 10px; }
+.sf-soc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.sf-fg .sf-soc a { width: 44px; height: 44px; margin: 0; border-radius: 22px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
+  display: grid; place-items: center; }
+.sf-soc img { width: 20px; height: 20px; }
+.sf-sub { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: rgba(235,235,245,.5); }
+.sf-sub a { color: rgba(235,235,245,.5); }
+@media (max-width: 700px) { .sf-in { width: min(100%, 100vw - 32px); } .sf-fg { grid-template-columns: 1fr 1fr; gap: 22px; } .sf-fg > div:first-child { grid-column: 1 / 3; } }
 </style>
 </head>
 <body>
-<header class="sh"><div class="sh-in"><a class="sh-logo" href="/"><img src="/assets/brand/mark-68.png" alt="" width="30" height="30"><span>Funky Launcher</span></a><nav class="sh-nav" aria-label="Главное меню"><details class="sh-dd"><summary>Сборки</summary><ul><li><a href="/neon-nights/">Neon Nights<small>Cyberpunk 2077</small></a></li><li><a href="/atomic-nights/">Atomic Nights<small>Fallout 4</small></a></li><li><a href="/nova-nights/">Nova Nights<small>Starfield</small></a></li><li><a href="/gta-v/">GTA V<small>GTA V</small></a></li></ul></details><a href="/kak-postavit-sborku-modov/">Как установить</a><a href="/mod-authors/">Моды и авторы</a><a href="/voprosy/">Помощь</a><a href="/novosti/">Новости</a><a href="/o-proekte/">О проекте</a></nav><nav class="sh-lang" aria-label="Language"><span>RU</span><a href="/en/news/2026-12-02-skyblivion-release-window/" lang="en">EN</a></nav><a class="sh-dl" href="/download/" data-h="download">Скачать</a><details class="sh-burger"><summary aria-label="Меню">☰</summary><div class="sh-mob"><a href="/#lists">Сборки</a><a class="g" href="/neon-nights/">Neon Nights</a><a class="g" href="/atomic-nights/">Atomic Nights</a><a class="g" href="/nova-nights/">Nova Nights</a><a class="g" href="/gta-v/">GTA V</a><a href="/kak-postavit-sborku-modov/">Как установить</a><a href="/mod-authors/">Моды и авторы</a><a href="/voprosy/">Помощь</a><a href="/novosti/">Новости</a><a href="/o-proekte/">О проекте</a></div></details></div></header>
+<header class="sh"><div class="sh-in"><a class="sh-logo" href="/"><img src="/assets/brand/mark-68.png" alt="" width="30" height="30"><span>Funky <em>Launcher</em></span></a><nav class="sh-nav" aria-label="Главное меню"><details class="sh-dd"><summary>Сборки</summary><ul><li><a href="/neon-nights/">Neon Nights<small>Cyberpunk 2077</small></a></li><li><a href="/atomic-nights/">Atomic Nights<small>Fallout 4</small></a></li><li><a href="/nova-nights/">Nova Nights<small>Starfield</small></a></li><li><a href="/gta-v/">GTA V<small>GTA V</small></a></li></ul></details><a href="/kak-postavit-sborku-modov/">Как установить</a><a href="/mod-authors/">Моды и авторы</a><a href="/voprosy/">Помощь</a><a href="/novosti/">Новости</a><a href="/o-proekte/">О проекте</a></nav><nav class="sh-lang" aria-label="Language"><span>RU</span><a href="/en/news/2026-12-02-skyblivion-release-window/" lang="en">EN</a></nav><a class="sh-dl" href="/download/" data-h="download">Скачать</a><details class="sh-burger"><summary aria-label="Меню">☰</summary><div class="sh-mob"><a href="/#lists">Сборки</a><a class="g" href="/neon-nights/">Neon Nights</a><a class="g" href="/atomic-nights/">Atomic Nights</a><a class="g" href="/nova-nights/">Nova Nights</a><a class="g" href="/gta-v/">GTA V</a><a href="/kak-postavit-sborku-modov/">Как установить</a><a href="/mod-authors/">Моды и авторы</a><a href="/voprosy/">Помощь</a><a href="/novosti/">Новости</a><a href="/o-proekte/">О проекте</a></div></details></div></header>
 <main>
   
   <p class="meta"><time datetime="2026-12-02T20:30:00+03:00">2 декабря 2026</time> · <b>Skyblivion (Skyrim)</b></p>
@@ -150,7 +177,7 @@ h1 { font-size: clamp(1.6rem, 1.1rem + 2.2vw, 2.4rem); line-height: 1.1; }
   <p class="free">Лаунчер и все сборки бесплатны.</p></div>
   <p class="small">Моды принадлежат их авторам. Неофициальный фанатский проект.</p>
 </main>
-<footer class="sf"><div class="sf-in"><nav class="sf-cols" aria-label="Главное меню"><a href="/#lists">Сборки</a><a href="/kak-postavit-sborku-modov/">Как установить</a><a href="/mod-authors/">Моды и авторы</a><a href="/voprosy/">Помощь</a><a href="/novosti/">Новости</a><a href="/o-proekte/">О проекте</a><a href="/download/">Скачать</a></nav><div class="sf-sub"><a href="https://t.me/FunkyLauncherBot">Поддержка</a><a href="/legal.html">Документы</a><a href="/tg/">Telegram</a><a href="/youtube/">YouTube</a><a href="mailto:support@funkylauncher.com">support@funkylauncher.com</a><a href="mailto:ads@funkylauncher.com">Сотрудничество</a><a href="https://github.com/FunkyPlay/FunkyLauncher">GitHub</a><span>© 2026 FunkyPlay</span></div></div></footer>
+<footer class="sf"><div class="sf-in"><div class="sf-fg"><div><a class="sf-logo" href="/"><img src="/assets/brand/mark-128.png" alt="" width="38" height="38">Funky Launcher</a><div class="sf-soc"><a href="/tg/" aria-label="Telegram"><img src="/assets/v5/telegram.svg" alt="" width="20" height="20"></a><a href="/youtube/" aria-label="YouTube"><img src="/assets/v5/youtube.svg" alt="" width="20" height="20"></a><a href="/vk-group/" aria-label="VK"><img src="/assets/v5/vk.svg" alt="" width="20" height="20"></a><a href="/dzen-channel/" aria-label="Дзен"><img src="/assets/v5/dzen.png" alt="" width="20" height="20"></a><a href="https://github.com/FunkyPlay/FunkyLauncher" aria-label="GitHub"><img src="/assets/v5/github.svg" alt="" width="20" height="20"></a></div></div><div><h4>Сборки</h4><a href="/neon-nights/">Neon Nights</a><a href="/nova-nights/">Nova Nights</a><a href="/atomic-nights/">Atomic Nights</a><a href="/gta-v/">GTA V</a></div><div><h4>Помощь</h4><a href="/kak-postavit-sborku-modov/">Как установить</a><a href="/voprosy/">Частые вопросы</a><a href="/kak-udalit-mody/">Как убрать моды</a><a href="https://t.me/FunkyLauncherBot">Поддержка</a></div><div><h4>Проект</h4><a href="/mod-authors/">Моды и авторы</a><a href="/novosti/">Новости</a><a href="/o-proekte/">О проекте</a><a href="/legal.html">Документы</a></div></div><div class="sf-sub"><a href="mailto:support@funkylauncher.com">support@funkylauncher.com</a><a href="mailto:ads@funkylauncher.com">Сотрудничество</a><span>© 2026 FunkyPlay · Funky Launcher · GPL-3.0</span></div></div></footer>
 <script src="/assets/support-chat.js" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0bbf324ca83440c693bdeb9b1338dcdc"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

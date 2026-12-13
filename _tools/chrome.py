@@ -63,12 +63,39 @@ CSS = """@font-face { font-family: Inter; font-style: normal; font-weight: 100 9
   .sh-dl { padding: 8px 14px; }
   .sh-logo span { display: none; }
 }
-.sf { border-top: 1px solid var(--sh-line); margin-top: 3rem; padding: 28px 0 34px; background: rgba(8,8,13,.6); }
-.sf-cols { display: flex; flex-wrap: wrap; gap: 10px 22px; }
-.sf-cols a { color: #d4d4dc; }
-.sf-cols a:hover { color: var(--sh-text); text-decoration: underline; }
-.sf-sub { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--sh-muted); font-size: 13px; }
-.sf-sub a { color: var(--sh-muted); }
+/* the glass look of the home page (Design's mockup), the same on every page (Main 13.12) */
+.sh { background: transparent; border: 0; margin: 0 0 1.4rem; padding: 16px 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.sh-in { max-width: 1200px; width: min(1200px, 100% - 48px); padding: 0 14px 0 18px; min-height: 68px; border-radius: 22px; position: relative;
+  background: rgba(28,26,44,.62); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,.12);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 20px 60px rgba(0,0,0,.30); }
+.sh-logo { font-size: 18px; font-weight: 650; }
+.sh-logo em { font-style: normal; font-weight: 300; color: rgba(235,235,245,.6); }
+.sh-logo img { width: 36px; height: 36px; border-radius: 10px; }
+.sh-dl { background: linear-gradient(90deg, #ff3fd2, #c77dff); color: #fff !important; font-weight: 600; padding: 10px 20px;
+  box-shadow: 0 10px 30px rgba(255,63,210,.35); }
+.sh-dd ul, .sh-mob { background: rgba(28,26,44,.96); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+@media (max-width: 1100px) { .sh-logo span { display: inline; } .sh-mob { border-radius: 0 0 18px 18px; } }
+@media (max-width: 700px) {
+  .sh-in { width: min(100%, 100vw - 32px); min-height: 60px; padding: 0 10px 0 12px; }
+  .sh { padding: 10px 0; }
+  .sh-lang { display: none; }
+  .sh-dl { margin-left: auto; padding: 9px 16px; }
+}
+.sf { margin-top: 64px; padding: 40px 0 34px; border-top: 1px solid rgba(255,255,255,.08); }
+.sf-in { max-width: 1200px; width: min(1200px, 100% - 48px); padding: 0; }
+.sf-fg { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 30px; }
+.sf-fg h4 { margin: 0 0 14px; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: rgba(235,235,245,.5); font-weight: 600; }
+.sf-fg a { display: block; font-size: 15.5px; color: rgba(245,245,250,.8); margin-bottom: 10px; }
+.sf-fg a:hover { color: #fff; }
+.sf-fg .sf-logo { display: flex; margin: 0; align-items: center; gap: 12px; font-size: 20px; font-weight: 650; color: #fff; }
+.sf-logo img { width: 38px; height: 38px; border-radius: 10px; }
+.sf-soc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.sf-fg .sf-soc a { width: 44px; height: 44px; margin: 0; border-radius: 22px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
+  display: grid; place-items: center; }
+.sf-soc img { width: 20px; height: 20px; }
+.sf-sub { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: rgba(235,235,245,.5); }
+.sf-sub a { color: rgba(235,235,245,.5); }
+@media (max-width: 700px) { .sf-in { width: min(100%, 100vw - 32px); } .sf-fg { grid-template-columns: 1fr 1fr; gap: 22px; } .sf-fg > div:first-child { grid-column: 1 / 3; } }
 """
 
 
@@ -92,7 +119,7 @@ def header(lang: str, other_href: str | None, current: str = "") -> str:
     else:
         lang_sw = '<span style="margin-left:auto"></span>'
     return (f'<header class="sh"><div class="sh-in">'
-            f'<a class="sh-logo" href="{p}"><img src="/assets/brand/mark-68.png" alt="" width="30" height="30"><span>Funky Launcher</span></a>'
+            f'<a class="sh-logo" href="{p}"><img src="/assets/brand/mark-68.png" alt="" width="30" height="30"><span>Funky <em>Launcher</em></span></a>'
             f'<nav class="sh-nav" aria-label="{e(t["nav"])}"><details class="sh-dd"><summary>{e(t["lists"])}</summary><ul>{games}</ul></details>{items}</nav>'
             f'{lang_sw}<a class="sh-dl" href="{t["dl"][1]}" data-h="download">{e(t["dl"][0])}</a>'
             f'<details class="sh-burger"><summary aria-label="{e(t["menu"])}">☰</summary><div class="sh-mob">{mob}</div></details>'
@@ -100,16 +127,35 @@ def header(lang: str, other_href: str | None, current: str = "") -> str:
 
 
 def footer(lang: str) -> str:
+    """The footer of the home page (Design's mockup): logo with the social icons, three columns, the small line.
+    Discord stays out until Funky says so (Main 13.12)."""
     e = html.escape
     t = T[lang]
     p = t["p"]
-    main = [(t["lists"], f"{p}#lists")] + _links(t, lang) + [t["dl"]]
-    sub = [(t["support"], "https://t.me/FunkyLauncherBot"), (t["legal"], "/legal.html"), t["community"], ("YouTube", t["yt"]),
-           ("support@funkylauncher.com", "mailto:support@funkylauncher.com"), (t["ads"], "mailto:ads@funkylauncher.com"),
-           ("GitHub", "https://github.com/FunkyPlay/FunkyLauncher")]
-    return (f'<footer class="sf"><div class="sf-in"><nav class="sf-cols" aria-label="{e(t["nav"])}">'
-            + "".join(f'<a href="{h}">{e(n)}</a>' for n, h in main) + '</nav><div class="sf-sub">'
-            + "".join(f'<a href="{h}">{e(n)}</a>' for n, h in sub) + f'<span>© 2026 FunkyPlay</span></div></div></footer>')
+    if lang == "ru":
+        soc = [("/tg/", "telegram.svg", "Telegram"), ("/youtube/", "youtube.svg", "YouTube"), ("/vk-group/", "vk.svg", "VK"),
+               ("/dzen-channel/", "dzen.png", "Дзен"), ("https://github.com/FunkyPlay/FunkyLauncher", "github.svg", "GitHub")]
+        help_ = [("Как установить", "/kak-postavit-sborku-modov/"), ("Частые вопросы", "/voprosy/"),
+                 ("Как убрать моды", "/kak-udalit-mody/"), ("Поддержка", "https://t.me/FunkyLauncherBot")]
+        proj = [("Моды и авторы", "/mod-authors/"), ("Новости", "/novosti/"), ("О проекте", "/o-proekte/"), ("Документы", "/legal.html")]
+        heads = ("Сборки", "Помощь", "Проект")
+    else:
+        soc = [("/telegram-en/", "telegram.svg", "Telegram"), ("/youtube-en/", "youtube.svg", "YouTube"),
+               ("/ig-en/", "instagram.svg", "Instagram"), ("/tiktok-en/", "tiktok.svg", "TikTok"),
+               ("https://github.com/FunkyPlay/FunkyLauncher", "github.svg", "GitHub")]
+        help_ = [("How to install", "/en/how-to-install-a-modlist/"), ("FAQ", "/en/faq/"),
+                 ("How to remove mods", "/en/how-to-remove-mods/"), ("Support", "mailto:support@funkylauncher.com")]
+        proj = [("Mods and authors", "/en/mod-authors/"), ("News", "/en/news/"), ("About", "/en/about/"), ("Legal", "/legal.html")]
+        heads = ("Modlists", "Help", "Project")
+    lists = [(n, f"{p}{slug}/") for n, slug in (("Neon Nights", "neon-nights"), ("Nova Nights", "nova-nights"), ("Atomic Nights", "atomic-nights"), ("GTA V", "gta-v"))]
+    icons = "".join(f'<a href="{h}" aria-label="{e(n)}"><img src="/assets/v5/{i}" alt="" width="20" height="20"></a>' for h, i, n in soc)
+    cols = "".join(f'<div><h4>{e(hh)}</h4>' + "".join(f'<a href="{u}">{e(n)}</a>' for n, u in items) + "</div>"
+                   for hh, items in zip(heads, (lists, help_, proj)))
+    sub = ('<a href="mailto:support@funkylauncher.com">support@funkylauncher.com</a>'
+           f'<a href="mailto:ads@funkylauncher.com">{e(t["ads"])}</a><span>© 2026 FunkyPlay · Funky Launcher · GPL-3.0</span>')
+    return (f'<footer class="sf"><div class="sf-in"><div class="sf-fg"><div><a class="sf-logo" href="{p}">'
+            f'<img src="/assets/brand/mark-128.png" alt="" width="38" height="38">Funky Launcher</a><div class="sf-soc">{icons}</div></div>'
+            f'{cols}</div><div class="sf-sub">{sub}</div></div></footer>')
 
 
 import re as _re
