@@ -4,6 +4,7 @@ Run:  python _tools/make_news.py [folder]            build pages only
 Folder: Моддинг\\Сайт\\Новости\\входящие  (format: see _ОБРАЗЕЦ.md in that folder)
 
 One news item = one file  ГГГГ-ММ-ДД-slug.md  + picture  ГГГГ-ММ-ДД-slug.jpg  (1600x900) next to it.
+Optional English picture  ГГГГ-ММ-ДД-slug.en.jpg  (no Russian text) for /en/news/.
 The file name (without .md) is the page address:  /novosti/<name>/  and  /en/news/<name>/.
 Files starting with "_" and files with [ЧЕРНОВИК] in the first line are skipped.
 Every run rebuilds every news page from the folder, so a corrected .md simply replaces its page.
@@ -169,10 +170,15 @@ def header(lang, other_href=None):
             f'<a href="{u["dir"]}">← {html.escape(u["list"])}</a>\n  {sw}</header>\n')
 
 
+def pic(lang, n):
+    """/assets/news/<name>.jpg, or <name>.en.jpg on English pages when the news has its own English picture."""
+    return f"/assets/news/{n['name']}{'.en' if lang == 'en' and n.get('en_pic') else ''}.jpg"
+
+
 def item_page(lang, n):
     u, e, a = UI[lang], html.escape, n[lang]
     url = f"{SITE}{u['dir']}{n['name']}/"
-    img = f"{SITE}/assets/news/{n['name']}.jpg"
+    img = SITE + pic(lang, n)
     pair = "en" in n
     alt = ""
     if pair:
@@ -197,7 +203,7 @@ def item_page(lang, n):
     return (head(lang, a["title"], a["short"], url, img, "article", alt, extra) + header(lang, other) +
             f'  <p class="meta"><time datetime="{iso}">{human_date(lang, n["date"])}</time>{game}</p>\n'
             f'  <h1><span>{e(a["title"])}</span></h1>\n'
-            f'  <img class="pic" src="/assets/news/{n["name"]}.jpg" alt="{e(a["title"])}" width="1600" height="900">\n'
+            f'  <img class="pic" src="{pic(lang, n)}" alt="{e(a["title"])}" width="1600" height="900">\n'
             f'{render(a["text"])}\n{src}' + tg_block(lang) + "\n" +
             f'  <p class="others"><a href="{u["dir"]}">{e(u["more"])} →</a></p>\n' + foot(lang))
 
@@ -212,7 +218,7 @@ def list_page(lang, items):
     for n in items:
         a, href = n[lang], f"{u['dir']}{n['name']}/"
         game = f" · <b>{e(n['game'])}</b>" if n["game"] else ""
-        rows.append(f'    <li><a href="{href}" tabindex="-1" aria-hidden="true"><img src="/assets/news/{n["name"]}.jpg" '
+        rows.append(f'    <li><a href="{href}" tabindex="-1" aria-hidden="true"><img src="{pic(lang, n)}" '
                     f'alt="" width="1600" height="900" loading="lazy"></a>\n'
                     f'      <div><p class="meta">{human_date(lang, n["date"])}{game}</p>\n'
                     f'      <h2><a href="{href}">{e(a["title"])}</a></h2>\n      <p>{e(a["short"])}</p></div></li>')
@@ -256,6 +262,10 @@ def build(folder):
         dst = os.path.join(ROOT, "assets", "news", name + ".jpg")
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         shutil.copyfile(jpg, dst)
+        en_jpg = os.path.join(folder, name + ".en.jpg")
+        n["en_pic"] = os.path.exists(en_jpg)
+        if n["en_pic"]:
+            shutil.copyfile(en_jpg, os.path.join(ROOT, "assets", "news", name + ".en.jpg"))
         items.append(n)
     items.sort(key=lambda n: (n["date"], n["time"].zfill(5)), reverse=True)
     for n in items:
