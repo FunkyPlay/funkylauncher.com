@@ -4,6 +4,7 @@ Run:  python _tools/make_news.py [folder]            build pages only
 Folder: Моддинг\\Сайт\\Новости\\входящие  (format: see _ОБРАЗЕЦ.md in that folder)
 
 One news item = one file  ГГГГ-ММ-ДД-slug.md  + picture  ГГГГ-ММ-ДД-slug.jpg  (1600x900) next to it.
+Optional English picture  ГГГГ-ММ-ДД-slug.en.jpg  (no Russian text) for /en/news/ and the EN launcher feed.
 The file name (without .md) is the page address:  /novosti/<name>/  and  /en/news/<name>/.
 Files starting with "_" and files with [ЧЕРНОВИК] in the first line are skipped.
 Every run rebuilds every news page from the folder, so a corrected .md simply replaces its page.
@@ -58,6 +59,9 @@ def parse(folder, name):
     if not re.fullmatch(r"\d{1,2}:\d{2}", n["time"]):
         return fail(name, "строка «Время» должна быть вида 14:30")
     n["date"] = NAME.match(name).group(1)
+    n["until"] = field("Актуально до") or None   # optional: after this date the news leaves the launcher feed
+    if n["until"] and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", n["until"]):
+        return fail(name, "строка «Актуально до» должна быть вида 2026-12-31")
     for lang, tag in (("ru", "RU"), ("en", "EN")):
         sec = re.search(rf"^## {tag}\s*$(.*?)(?=^## (?:RU|EN)\s*$|\Z)", md, re.M | re.S)
         if not sec:
@@ -169,10 +173,15 @@ def header(lang, other_href=None):
             f'<a href="{u["dir"]}">← {html.escape(u["list"])}</a>\n  {sw}</header>\n')
 
 
+def pic(lang, n):
+    """/assets/news/<name>.jpg, or <name>.en.jpg on English pages when the news has its own English picture."""
+    return f"/assets/news/{n['name']}{'.en' if lang == 'en' and n.get('en_pic') else ''}.jpg"
+
+
 def item_page(lang, n):
     u, e, a = UI[lang], html.escape, n[lang]
     url = f"{SITE}{u['dir']}{n['name']}/"
-    img = f"{SITE}/assets/news/{n['name']}.jpg"
+    img = SITE + pic(lang, n)
     pair = "en" in n
     alt = ""
     if pair:
@@ -197,7 +206,7 @@ def item_page(lang, n):
     return (head(lang, a["title"], a["short"], url, img, "article", alt, extra) + header(lang, other) +
             f'  <p class="meta"><time datetime="{iso}">{human_date(lang, n["date"])}</time>{game}</p>\n'
             f'  <h1><span>{e(a["title"])}</span></h1>\n'
-            f'  <img class="pic" src="/assets/news/{n["name"]}.jpg" alt="{e(a["title"])}" width="1600" height="900">\n'
+            f'  <img class="pic" src="{pic(lang, n)}" alt="{e(a["title"])}" width="1600" height="900">\n'
             f'{render(a["text"])}\n{src}' + tg_block(lang) + "\n" +
             f'  <p class="others"><a href="{u["dir"]}">{e(u["more"])} →</a></p>\n' + foot(lang))
 
@@ -212,7 +221,7 @@ def list_page(lang, items):
     for n in items:
         a, href = n[lang], f"{u['dir']}{n['name']}/"
         game = f" · <b>{e(n['game'])}</b>" if n["game"] else ""
-        rows.append(f'    <li><a href="{href}" tabindex="-1" aria-hidden="true"><img src="/assets/news/{n["name"]}.jpg" '
+        rows.append(f'    <li><a href="{href}" tabindex="-1" aria-hidden="true"><img src="{pic(lang, n)}" '
                     f'alt="" width="1600" height="900" loading="lazy"></a>\n'
                     f'      <div><p class="meta">{human_date(lang, n["date"])}{game}</p>\n'
                     f'      <h2><a href="{href}">{e(a["title"])}</a></h2>\n      <p>{e(a["short"])}</p></div></li>')
@@ -256,6 +265,10 @@ def build(folder):
         dst = os.path.join(ROOT, "assets", "news", name + ".jpg")
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         shutil.copyfile(jpg, dst)
+        en_jpg = os.path.join(folder, name + ".en.jpg")
+        n["en_pic"] = os.path.exists(en_jpg)
+        if n["en_pic"]:
+            shutil.copyfile(en_jpg, os.path.join(ROOT, "assets", "news", name + ".en.jpg"))
         items.append(n)
     items.sort(key=lambda n: (n["date"], n["time"].zfill(5)), reverse=True)
     # Launcher feed must be the same in RU and EN (Funky 17.12 via Main): a news item without EN stops the build
@@ -285,11 +298,11 @@ FEED_FORMAT = 1         # raise only on a change that breaks older launchers; ne
 FEED_IMG = (640, 360)   # light picture for the launcher card
 
 
-def feed_image(folder, name):
-    """assets/news/feed/<name>.jpg, 640x360, ~30-60 KB; rewritten only when the bytes change."""
+def feed_image(folder, name, suffix=""):
+    """assets/news/feed/<name><suffix>.jpg, 640x360, ~30-60 KB; rewritten only when the bytes change."""
     import io
     from PIL import Image
-    im = Image.open(os.path.join(folder, name + ".jpg")).convert("RGB")
+    im = Image.open(os.path.join(folder, name + suffix + ".jpg")).convert("RGB")
     w, h = im.size
     tw, th = FEED_IMG
     if w * th > h * tw:      # wider than 16:9: cut the sides
@@ -301,19 +314,22 @@ def feed_image(folder, name):
     im = im.resize(FEED_IMG, Image.LANCZOS)
     buf = io.BytesIO()
     im.save(buf, "JPEG", quality=78, optimize=True, progressive=True)
-    dst = os.path.join(ROOT, "assets", "news", "feed", name + ".jpg")
+    dst = os.path.join(ROOT, "assets", "news", "feed", name + suffix + ".jpg")
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     if not os.path.exists(dst) or open(dst, "rb").read() != buf.getvalue():
         with open(dst, "wb") as f:
             f.write(buf.getvalue())
-    return f"{SITE}/assets/news/feed/{name}.jpg"
+    return f"{SITE}/assets/news/feed/{name}{suffix}.jpg"
 
 
 def write_feeds(folder, items):
     """feed/news-ru.json and feed/news-en.json for the launcher: the last 10 news, same ids in the same order.
     Built from the same sources as /novosti/ and /en/news/; never edit the files by hand."""
-    top = items[:FEED_SIZE]
-    imgs = {n["name"]: feed_image(folder, n["name"]) for n in top}
+    today = datetime.date.today().isoformat()
+    top = [n for n in items if not n["until"] or n["until"] >= today][:FEED_SIZE]  # past news stay on the site only
+    # a picture for every news, not only the 10: a news can come back into the feed, and nothing gets deleted
+    imgs = {n["name"]: feed_image(folder, n["name"]) for n in items}
+    imgs_en = {n["name"]: feed_image(folder, n["name"], ".en") for n in items if n.get("en_pic")}
     for lang in ("ru", "en"):
         feed = {
             "format": FEED_FORMAT,
@@ -322,11 +338,12 @@ def write_feeds(folder, items):
             "items": [{
                 "id": n["name"],
                 "date": n["date"],
+                "until": n["until"],   # null = no end date; the launcher hides the item after this day itself
                 "game": n["game"],
                 "title": n[lang]["title"],
                 "summary": n[lang]["short"],
                 "url": f"{SITE}{UI[lang]['dir']}{n['name']}/",
-                "image": imgs[n["name"]],
+                "image": imgs_en.get(n["name"], imgs[n["name"]]) if lang == "en" else imgs[n["name"]],
             } for n in top],
         }
         text = json.dumps(feed, ensure_ascii=False, indent=1) + "\n"

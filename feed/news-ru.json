@@ -6,6 +6,7 @@
   {
    "id": "2026-12-13-launcher-0130",
    "date": "2026-12-13",
+   "until": null,
    "game": "Funky Launcher",
    "title": "Вышел Funky Launcher 0.1.30: новый вид, список модов до установки и обновлённые сборки",
    "summary": "Новый вид лаунчера, список модов и проверка ПК до установки, бета Neon Nights для Cyberpunk 2.51 и новые моды во всех трёх сборках.",
@@ -13,26 +14,19 @@
    "image": "https://funkylauncher.com/assets/news/feed/2026-12-13-launcher-0130.jpg"
   },
   {
-   "id": "2026-12-09-game-awards-2026",
-   "date": "2026-12-09",
-   "game": "The Game Awards",
-   "title": "The Game Awards 2026: смотреть в ночь на 11 декабря, с 03:30 по Москве",
-   "summary": "Церемония пройдёт 10 декабря в Лос-Анджелесе.",
-   "url": "https://funkylauncher.com/novosti/2026-12-09-game-awards-2026/",
-   "image": "https://funkylauncher.com/assets/news/feed/2026-12-09-game-awards-2026.jpg"
-  },
-  {
    "id": "2026-12-08-nvidia-621-47",
    "date": "2026-12-08",
+   "until": null,
    "game": "NVIDIA",
    "title": "Драйвер NVIDIA 621.47: Path of Exile 2, цвета в Nioh 3 и ноутбуки, которые не просыпались",
-   "summary": "Вышел 1 декабря.",
+   "summary": "Вышел 1 декабря: поддержка Path of Exile 2, Rayman Legends Retold и Assetto Corsa EVO, исправлены цвета в Nioh 3 и ноутбуки, которые не просыпались.",
    "url": "https://funkylauncher.com/novosti/2026-12-08-nvidia-621-47/",
    "image": "https://funkylauncher.com/assets/news/feed/2026-12-08-nvidia-621-47.jpg"
   },
   {
    "id": "2026-12-08-cyberpunk-patch-2-51",
    "date": "2026-12-08",
+   "until": null,
    "game": "Cyberpunk 2077",
    "title": "Cyberpunk 2077: вышел патч 2.51. Играешь с модами - не спеши обновляться",
    "summary": "CD Projekt RED выпустили 2.51 на всех платформах.",
@@ -42,6 +36,7 @@
   {
    "id": "2026-12-05-cyberpunk-modathon-2026",
    "date": "2026-12-05",
+   "until": "2026-12-31",
    "game": "Cyberpunk 2077",
    "title": "Cyberpunk 2077: конкурс модов Cyberpunk Modathon 2026 идёт до 31 декабря, призы — £10 000",
    "summary": "Nexus Mods проводит конкурс на новые моды для Cyberpunk 2077 — в честь второго сезона аниме Cyberpunk: Edgerunners.",
@@ -49,17 +44,9 @@
    "image": "https://funkylauncher.com/assets/news/feed/2026-12-05-cyberpunk-modathon-2026.jpg"
   },
   {
-   "id": "2026-12-05-fallout-4-jingle-jam",
-   "date": "2026-12-05",
-   "game": "Fallout 4",
-   "title": "Fallout 4: 6, 7 и 10 декабря новые моды покажут в прямых эфирах в пользу Make-A-Wish",
-   "summary": "Сайт Nexus Mods вместе с Jingle Jam и фондом Make-A-Wish покажет новые моды сообщества в прямых эфирах на Twitch и YouTube 6, 7 и 10 декабря.",
-   "url": "https://funkylauncher.com/novosti/2026-12-05-fallout-4-jingle-jam/",
-   "image": "https://funkylauncher.com/assets/news/feed/2026-12-05-fallout-4-jingle-jam.jpg"
-  },
-  {
    "id": "2026-12-04-witcher-3-living-wilds",
    "date": "2026-12-04",
+   "until": null,
    "game": "The Witcher 3",
    "title": "The Witcher 3 Remastered: мод The Living Wilds делает открытый мир опаснее",
    "summary": "Автор SleepySho выпустил мод The Living Wilds для The Witcher 3 Remastered.",
@@ -69,6 +56,7 @@
   {
    "id": "2026-12-04-cyberpunk-capri-2077",
    "date": "2026-12-04",
+   "until": null,
    "game": "Cyberpunk 2077",
    "title": "Cyberpunk 2077: вышел мод Capri 2077 — в голове V поселилась героиня «Эджраннеров 2»",
    "summary": "Мод Capri 2077 от автора Ethan7648 добавляет в Cyberpunk 2077 Капри — созданную Arasaka личность-конструкт из аниме Cyberpunk: Edgerunners 2.",
@@ -76,22 +64,44 @@
    "image": "https://funkylauncher.com/assets/news/feed/2026-12-04-cyberpunk-capri-2077.jpg"
   },
   {
-   "id": "2026-12-04-fallout-76-free-week",
-   "date": "2026-12-04",
-   "game": "Fallout 76",
-   "title": "Fallout 76 бесплатна с 2 по 9 декабря на ПК, PlayStation и Xbox",
-   "summary": "Бесплатная неделя в Fallout 76: с 2 по 9 декабря на ПК, PlayStation и Xbox.",
-   "url": "https://funkylauncher.com/novosti/2026-12-04-fallout-76-free-week/",
-   "image": "https://funkylauncher.com/assets/news/feed/2026-12-04-fallout-76-free-week.jpg"
-  },
-  {
    "id": "2026-12-04-launcher-0127-neon-0110",
    "date": "2026-12-04",
+   "until": null,
    "game": "Funky Launcher",
    "title": "Вышел Funky Launcher 0.1.27: остановленную установку теперь можно продолжить",
    "summary": "Продолжить остановленную установку, Neon Nights 0.1.10 с новыми глазами и Project Capricorn.",
    "url": "https://funkylauncher.com/novosti/2026-12-04-launcher-0127-neon-0110/",
    "image": "https://funkylauncher.com/assets/news/feed/2026-12-04-launcher-0127-neon-0110.jpg"
+  },
+  {
+   "id": "2026-12-03-8bitdo-gc-gamepad",
+   "date": "2026-12-03",
+   "until": null,
+   "game": "8BitDo",
+   "title": "8BitDo представила геймпад в духе GameCube для Switch и ПК",
+   "summary": "GC Bluetooth Gamepad за 49,99 $: TMR-стики, триггеры Холла, отправки с 10 декабря.",
+   "url": "https://funkylauncher.com/novosti/2026-12-03-8bitdo-gc-gamepad/",
+   "image": "https://funkylauncher.com/assets/news/feed/2026-12-03-8bitdo-gc-gamepad.jpg"
+  },
+  {
+   "id": "2026-12-03-launcher-0126",
+   "date": "2026-12-03",
+   "until": null,
+   "game": "Funky Launcher",
+   "title": "Вышел Funky Launcher 0.1.26: новый вид и бэкап сохранений прямо во время игры",
+   "summary": "Новый вид, бэкап сохранений прямо во время игры, «Игровой режим+» и обновлённые сборки.",
+   "url": "https://funkylauncher.com/novosti/2026-12-03-launcher-0126/",
+   "image": "https://funkylauncher.com/assets/news/feed/2026-12-03-launcher-0126.jpg"
+  },
+  {
+   "id": "2026-12-02-skyblivion-release-window",
+   "date": "2026-12-02",
+   "until": null,
+   "game": "Skyblivion (Skyrim)",
+   "title": "Skyblivion получил срок выхода — первый квартал 2027 года",
+   "summary": "Фанатский ремейк Oblivion на движке Skyrim выйдет в первом квартале 2027 года, точную дату назовут в декабре.",
+   "url": "https://funkylauncher.com/novosti/2026-12-02-skyblivion-release-window/",
+   "image": "https://funkylauncher.com/assets/news/feed/2026-12-02-skyblivion-release-window.jpg"
   }
  ]
 }

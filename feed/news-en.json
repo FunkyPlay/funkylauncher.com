@@ -6,6 +6,7 @@
   {
    "id": "2026-12-13-launcher-0130",
    "date": "2026-12-13",
+   "until": null,
    "game": "Funky Launcher",
    "title": "Funky Launcher 0.1.30 is out: a new look, the mod list before you install and updated modlists",
    "summary": "A new launcher look, the mod list and a PC check before you install, a Neon Nights beta for Cyberpunk 2.51 and new mods in all three modlists.",
@@ -13,26 +14,19 @@
    "image": "https://funkylauncher.com/assets/news/feed/2026-12-13-launcher-0130.jpg"
   },
   {
-   "id": "2026-12-09-game-awards-2026",
-   "date": "2026-12-09",
-   "game": "The Game Awards",
-   "title": "The Game Awards 2026 airs December 10 at 4:30 PM PT",
-   "summary": "The show is held in Los Angeles.",
-   "url": "https://funkylauncher.com/en/news/2026-12-09-game-awards-2026/",
-   "image": "https://funkylauncher.com/assets/news/feed/2026-12-09-game-awards-2026.jpg"
-  },
-  {
    "id": "2026-12-08-nvidia-621-47",
    "date": "2026-12-08",
+   "until": null,
    "game": "NVIDIA",
    "title": "NVIDIA driver 621.47: Path of Exile 2, Nioh 3 colours and laptops that would not wake up",
-   "summary": "Out since December 1.",
+   "summary": "Out since December 1: support for Path of Exile 2, Rayman Legends Retold and Assetto Corsa EVO, fixed Nioh 3 colours and laptops that would not wake up.",
    "url": "https://funkylauncher.com/en/news/2026-12-08-nvidia-621-47/",
    "image": "https://funkylauncher.com/assets/news/feed/2026-12-08-nvidia-621-47.jpg"
   },
   {
    "id": "2026-12-08-cyberpunk-patch-2-51",
    "date": "2026-12-08",
+   "until": null,
    "game": "Cyberpunk 2077",
    "title": "Cyberpunk 2077: patch 2.51 is out. Playing with mods? Don't rush to update",
    "summary": "CD Projekt RED released 2.51 on all platforms.",
@@ -42,6 +36,7 @@
   {
    "id": "2026-12-05-cyberpunk-modathon-2026",
    "date": "2026-12-05",
+   "until": "2026-12-31",
    "game": "Cyberpunk 2077",
    "title": "Cyberpunk 2077: the Cyberpunk Modathon 2026 mod contest runs until December 31, with £10,000 in prizes",
    "summary": "Nexus Mods is running a contest for new Cyberpunk 2077 mods to celebrate the second season of the anime Cyberpunk: Edgerunners.",
@@ -49,17 +44,9 @@
    "image": "https://funkylauncher.com/assets/news/feed/2026-12-05-cyberpunk-modathon-2026.jpg"
   },
   {
-   "id": "2026-12-05-fallout-4-jingle-jam",
-   "date": "2026-12-05",
-   "game": "Fallout 4",
-   "title": "Fallout 4: new mods will be shown on live streams on December 6, 7 and 10 in support of Make-A-Wish",
-   "summary": "Nexus Mods, together with Jingle Jam and Make-A-Wish, will show new community mods on Twitch and YouTube streams on December 6, 7 and 10.",
-   "url": "https://funkylauncher.com/en/news/2026-12-05-fallout-4-jingle-jam/",
-   "image": "https://funkylauncher.com/assets/news/feed/2026-12-05-fallout-4-jingle-jam.jpg"
-  },
-  {
    "id": "2026-12-04-witcher-3-living-wilds",
    "date": "2026-12-04",
+   "until": null,
    "game": "The Witcher 3",
    "title": "The Witcher 3 Remastered: The Living Wilds mod makes the open world more dangerous",
    "summary": "Modder SleepySho released The Living Wilds for The Witcher 3 Remastered.",
@@ -69,6 +56,7 @@
   {
    "id": "2026-12-04-cyberpunk-capri-2077",
    "date": "2026-12-04",
+   "until": null,
    "game": "Cyberpunk 2077",
    "title": "Cyberpunk 2077: the Capri 2077 mod puts the Edgerunners 2 character inside V's head",
    "summary": "The Capri 2077 mod by Ethan7648 adds Capri, the Arasaka-made personality construct from the anime Cyberpunk: Edgerunners 2, to Cyberpunk 2077.",
@@ -76,22 +64,44 @@
    "image": "https://funkylauncher.com/assets/news/feed/2026-12-04-cyberpunk-capri-2077.jpg"
   },
   {
-   "id": "2026-12-04-fallout-76-free-week",
-   "date": "2026-12-04",
-   "game": "Fallout 76",
-   "title": "Fallout 76 is free to play from December 2 to 9 on PC, PlayStation and Xbox",
-   "summary": "A free week in Fallout 76: December 2 to 9 on PC, PlayStation and Xbox.",
-   "url": "https://funkylauncher.com/en/news/2026-12-04-fallout-76-free-week/",
-   "image": "https://funkylauncher.com/assets/news/feed/2026-12-04-fallout-76-free-week.jpg"
-  },
-  {
    "id": "2026-12-04-launcher-0127-neon-0110",
    "date": "2026-12-04",
+   "until": null,
    "game": "Funky Launcher",
    "title": "Funky Launcher 0.1.27 is out: a stopped install can now be continued",
    "summary": "Continue a stopped install, Neon Nights 0.1.10 with new eyes and Project Capricorn.",
    "url": "https://funkylauncher.com/en/news/2026-12-04-launcher-0127-neon-0110/",
    "image": "https://funkylauncher.com/assets/news/feed/2026-12-04-launcher-0127-neon-0110.jpg"
+  },
+  {
+   "id": "2026-12-03-8bitdo-gc-gamepad",
+   "date": "2026-12-03",
+   "until": null,
+   "game": "8BitDo",
+   "title": "8BitDo unveils a GameCube-style gamepad for Switch and PC",
+   "summary": "The $49.99 GC Bluetooth Gamepad brings TMR sticks and Hall triggers, shipping from December 10.",
+   "url": "https://funkylauncher.com/en/news/2026-12-03-8bitdo-gc-gamepad/",
+   "image": "https://funkylauncher.com/assets/news/feed/2026-12-03-8bitdo-gc-gamepad.jpg"
+  },
+  {
+   "id": "2026-12-03-launcher-0126",
+   "date": "2026-12-03",
+   "until": null,
+   "game": "Funky Launcher",
+   "title": "Funky Launcher 0.1.26 is out: a new look and save backups while you play",
+   "summary": "A new look, save backups while you play, Game mode+ and updated modlists.",
+   "url": "https://funkylauncher.com/en/news/2026-12-03-launcher-0126/",
+   "image": "https://funkylauncher.com/assets/news/feed/2026-12-03-launcher-0126.jpg"
+  },
+  {
+   "id": "2026-12-02-skyblivion-release-window",
+   "date": "2026-12-02",
+   "until": null,
+   "game": "Skyblivion (Skyrim)",
+   "title": "Skyblivion has a release window: Q1 2027",
+   "summary": "The fan remake of Oblivion in Skyrim's engine is coming in Q1 2027, with the exact date due in December.",
+   "url": "https://funkylauncher.com/en/news/2026-12-02-skyblivion-release-window/",
+   "image": "https://funkylauncher.com/assets/news/feed/2026-12-02-skyblivion-release-window.jpg"
   }
  ]
 }
