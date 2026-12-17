@@ -59,6 +59,7 @@ def parse(folder, name):
     if not re.fullmatch(r"\d{1,2}:\d{2}", n["time"]):
         return fail(name, "строка «Время» должна быть вида 14:30")
     n["date"] = NAME.match(name).group(1)
+    n["release"] = field("Тип").lower() == "выпуск лаунчера"   # only the newest launcher release stays in the feed
     n["until"] = field("Актуально до") or None   # optional: after this date the news leaves the launcher feed
     if n["until"] and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", n["until"]):
         return fail(name, "строка «Актуально до» должна быть вида 2026-12-31")
@@ -326,7 +327,10 @@ def write_feeds(folder, items):
     """feed/news-ru.json and feed/news-en.json for the launcher: the last 10 news, same ids in the same order.
     Built from the same sources as /novosti/ and /en/news/; never edit the files by hand."""
     today = datetime.date.today().isoformat()
-    top = [n for n in items if not n["until"] or n["until"] >= today][:FEED_SIZE]  # past news stay on the site only
+    newest_release = next((n["name"] for n in items if n["release"]), None)
+    top = [n for n in items
+           if (not n["until"] or n["until"] >= today)                    # past news stay on the site only
+           and (not n["release"] or n["name"] == newest_release)][:FEED_SIZE]  # older launcher releases too
     # a picture for every news, not only the 10: a news can come back into the feed, and nothing gets deleted
     imgs = {n["name"]: feed_image(folder, n["name"]) for n in items}
     imgs_en = {n["name"]: feed_image(folder, n["name"], ".en") for n in items if n.get("en_pic")}

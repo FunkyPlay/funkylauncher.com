@@ -64,16 +64,6 @@
    "image": "https://funkylauncher.com/assets/news/feed/2026-12-04-cyberpunk-capri-2077.jpg"
   },
   {
-   "id": "2026-12-04-launcher-0127-neon-0110",
-   "date": "2026-12-04",
-   "until": null,
-   "game": "Funky Launcher",
-   "title": "Вышел Funky Launcher 0.1.27: остановленную установку теперь можно продолжить",
-   "summary": "Продолжить остановленную установку, Neon Nights 0.1.10 с новыми глазами и Project Capricorn.",
-   "url": "https://funkylauncher.com/novosti/2026-12-04-launcher-0127-neon-0110/",
-   "image": "https://funkylauncher.com/assets/news/feed/2026-12-04-launcher-0127-neon-0110.jpg"
-  },
-  {
    "id": "2026-12-03-8bitdo-gc-gamepad",
    "date": "2026-12-03",
    "until": null,
@@ -84,16 +74,6 @@
    "image": "https://funkylauncher.com/assets/news/feed/2026-12-03-8bitdo-gc-gamepad.jpg"
   },
   {
-   "id": "2026-12-03-launcher-0126",
-   "date": "2026-12-03",
-   "until": null,
-   "game": "Funky Launcher",
-   "title": "Вышел Funky Launcher 0.1.26: новый вид и бэкап сохранений прямо во время игры",
-   "summary": "Новый вид, бэкап сохранений прямо во время игры, «Игровой режим+» и обновлённые сборки.",
-   "url": "https://funkylauncher.com/novosti/2026-12-03-launcher-0126/",
-   "image": "https://funkylauncher.com/assets/news/feed/2026-12-03-launcher-0126.jpg"
-  },
-  {
    "id": "2026-12-02-skyblivion-release-window",
    "date": "2026-12-02",
    "until": null,
@@ -102,6 +82,26 @@
    "summary": "Фанатский ремейк Oblivion на движке Skyrim выйдет в первом квартале 2027 года, точную дату назовут в декабре.",
    "url": "https://funkylauncher.com/novosti/2026-12-02-skyblivion-release-window/",
    "image": "https://funkylauncher.com/assets/news/feed/2026-12-02-skyblivion-release-window.jpg"
+  },
+  {
+   "id": "2026-12-02-witcher-3-patch-502",
+   "date": "2026-12-02",
+   "until": null,
+   "game": "The Witcher 3",
+   "title": "Для Witcher 3 Remastered вышел патч 5.02: исправили пропажу вещей из-за модов",
+   "summary": "Патч 5.02: исправлена пропажа вещей при установке и удалении модов, поправлен баланс навыков.",
+   "url": "https://funkylauncher.com/novosti/2026-12-02-witcher-3-patch-502/",
+   "image": "https://funkylauncher.com/assets/news/feed/2026-12-02-witcher-3-patch-502.jpg"
+  },
+  {
+   "id": "2026-12-02-discord-auto-clips",
+   "date": "2026-12-02",
+   "until": null,
+   "game": "Discord",
+   "title": "Discord научился сам сохранять яркие моменты в играх",
+   "summary": "Auto Clips сама сохраняет клип, когда в голосовом чате смеются или кричат. Сначала — для Nitro.",
+   "url": "https://funkylauncher.com/novosti/2026-12-02-discord-auto-clips/",
+   "image": "https://funkylauncher.com/assets/news/feed/2026-12-02-discord-auto-clips.jpg"
   }
  ]
 }
