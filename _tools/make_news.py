@@ -295,11 +295,11 @@ def build(folder):
 
 FEED_SIZE = 10          # news in the launcher feed
 FEED_FORMAT = 1         # raise only on a change that breaks older launchers; new fields keep the number
-FEED_IMG = (640, 360)   # light picture for the launcher card
+FEED_IMG = (1280, 720)  # launcher card is ~1700 px wide on 4K (Technician 17.12)
 
 
 def feed_image(folder, name, suffix=""):
-    """assets/news/feed/<name><suffix>.jpg, 640x360, ~30-60 KB; rewritten only when the bytes change."""
+    """assets/news/feed/<name><suffix>.jpg, 1280x720, ~100-200 KB; rewritten only when the bytes change."""
     import io
     from PIL import Image
     im = Image.open(os.path.join(folder, name + suffix + ".jpg")).convert("RGB")
@@ -313,7 +313,7 @@ def feed_image(folder, name, suffix=""):
         im = im.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh))
     im = im.resize(FEED_IMG, Image.LANCZOS)
     buf = io.BytesIO()
-    im.save(buf, "JPEG", quality=78, optimize=True, progressive=True)
+    im.save(buf, "JPEG", quality=80, optimize=True, progressive=True)
     dst = os.path.join(ROOT, "assets", "news", "feed", name + suffix + ".jpg")
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     if not os.path.exists(dst) or open(dst, "rb").read() != buf.getvalue():
