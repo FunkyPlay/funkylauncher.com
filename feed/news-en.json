@@ -1,8 +1,18 @@
 {
  "format": 1,
  "lang": "en",
- "updated": "2026-12-13",
+ "updated": "2026-12-17",
  "items": [
+  {
+   "id": "2026-12-17-premium-manual-download",
+   "date": "2026-12-17",
+   "until": null,
+   "game": "Funky Launcher",
+   "title": "The launcher asks you to download mods by hand, even with Premium",
+   "summary": "Close the launcher and open it again, it will try to download on its own. Still stuck? Log in to Nexus again with your Premium account.",
+   "url": "https://funkylauncher.com/en/news/2026-12-17-premium-manual-download/",
+   "image": "https://funkylauncher.com/assets/news/feed/2026-12-17-premium-manual-download.en.jpg"
+  },
   {
    "id": "2026-12-13-launcher-0130",
    "date": "2026-12-13",
@@ -28,7 +38,7 @@
    "date": "2026-12-08",
    "until": null,
    "game": "Cyberpunk 2077",
-   "title": "Cyberpunk 2077: patch 2.51 is out. Playing with mods? Don't rush to update",
+   "title": "Cyberpunk 2077 patch 2.51 is out. Playing with mods? Back up your saves first",
    "summary": "CD Projekt RED released 2.51 on all platforms.",
    "url": "https://funkylauncher.com/en/news/2026-12-08-cyberpunk-patch-2-51/",
    "image": "https://funkylauncher.com/assets/news/feed/2026-12-08-cyberpunk-patch-2-51.jpg"
@@ -92,16 +102,6 @@
    "summary": "Patch 5.02 fixes items vanishing when mods are installed or removed and tweaks skill balance.",
    "url": "https://funkylauncher.com/en/news/2026-12-02-witcher-3-patch-502/",
    "image": "https://funkylauncher.com/assets/news/feed/2026-12-02-witcher-3-patch-502.jpg"
-  },
-  {
-   "id": "2026-12-02-discord-auto-clips",
-   "date": "2026-12-02",
-   "until": null,
-   "game": "Discord",
-   "title": "Discord can now save your gaming highlights on its own",
-   "summary": "Auto Clips saves a clip when voice chat bursts into laughter or shouts. Nitro members get it first.",
-   "url": "https://funkylauncher.com/en/news/2026-12-02-discord-auto-clips/",
-   "image": "https://funkylauncher.com/assets/news/feed/2026-12-02-discord-auto-clips.jpg"
   }
  ]
 }

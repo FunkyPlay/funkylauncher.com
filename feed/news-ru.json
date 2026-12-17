@@ -1,8 +1,18 @@
 {
  "format": 1,
  "lang": "ru",
- "updated": "2026-12-13",
+ "updated": "2026-12-17",
  "items": [
+  {
+   "id": "2026-12-17-premium-manual-download",
+   "date": "2026-12-17",
+   "until": null,
+   "game": "Funky Launcher",
+   "title": "Лаунчер просит качать моды вручную, хотя у тебя Premium",
+   "summary": "Закрой лаунчер и открой снова: он попробует качать сам. Не помогло: войди в Nexus заново под аккаунтом с Premium.",
+   "url": "https://funkylauncher.com/novosti/2026-12-17-premium-manual-download/",
+   "image": "https://funkylauncher.com/assets/news/feed/2026-12-17-premium-manual-download.jpg"
+  },
   {
    "id": "2026-12-13-launcher-0130",
    "date": "2026-12-13",
@@ -28,7 +38,7 @@
    "date": "2026-12-08",
    "until": null,
    "game": "Cyberpunk 2077",
-   "title": "Cyberpunk 2077: вышел патч 2.51. Играешь с модами - не спеши обновляться",
+   "title": "Cyberpunk 2077: вышел патч 2.51. Играешь с модами? Сначала сделай копию сохранений",
    "summary": "CD Projekt RED выпустили 2.51 на всех платформах.",
    "url": "https://funkylauncher.com/novosti/2026-12-08-cyberpunk-patch-2-51/",
    "image": "https://funkylauncher.com/assets/news/feed/2026-12-08-cyberpunk-patch-2-51.jpg"
@@ -92,16 +102,6 @@
    "summary": "Патч 5.02: исправлена пропажа вещей при установке и удалении модов, поправлен баланс навыков.",
    "url": "https://funkylauncher.com/novosti/2026-12-02-witcher-3-patch-502/",
    "image": "https://funkylauncher.com/assets/news/feed/2026-12-02-witcher-3-patch-502.jpg"
-  },
-  {
-   "id": "2026-12-02-discord-auto-clips",
-   "date": "2026-12-02",
-   "until": null,
-   "game": "Discord",
-   "title": "Discord научился сам сохранять яркие моменты в играх",
-   "summary": "Auto Clips сама сохраняет клип, когда в голосовом чате смеются или кричат. Сначала — для Nitro.",
-   "url": "https://funkylauncher.com/novosti/2026-12-02-discord-auto-clips/",
-   "image": "https://funkylauncher.com/assets/news/feed/2026-12-02-discord-auto-clips.jpg"
   }
  ]
 }
