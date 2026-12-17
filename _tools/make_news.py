@@ -258,6 +258,14 @@ def build(folder):
         shutil.copyfile(jpg, dst)
         items.append(n)
     items.sort(key=lambda n: (n["date"], n["time"].zfill(5)), reverse=True)
+    # Launcher feed must be the same in RU and EN (Funky 17.12 via Main): a news item without EN stops the build
+    lone = [n["name"] for n in items if "en" not in n]
+    if lone:
+        for name in lone:
+            print(f"ОШИБКА {name}: нет раздела ## EN. Лента лаунчера должна быть одинаковой на русском и английском, "
+                  f"допишите ## EN (Title:, Short:) или поставьте [ЧЕРНОВИК] в первую строку")
+        print(f"сборка новостей остановлена: без пары на английском {len(lone)}")
+        return bad + len(lone)
     for n in items:
         write(f"novosti/{n['name']}/index.html", item_page("ru", n))
         if "en" in n:
@@ -265,10 +273,69 @@ def build(folder):
     write("novosti/index.html", list_page("ru", items))
     write("en/news/index.html", list_page("en", [n for n in items if "en" in n]))
     update_home(items)
+    write_feeds(folder, items)
     for n in items:
         print(f"ok  {SITE}/novosti/{n['name']}/" + (f"   {SITE}/en/news/{n['name']}/" if "en" in n else ""))
     print(f"новостей: {len(items)}, с ошибками: {bad}")
     return bad
+
+
+FEED_SIZE = 10          # news in the launcher feed
+FEED_FORMAT = 1         # raise only on a change that breaks older launchers; new fields keep the number
+FEED_IMG = (640, 360)   # light picture for the launcher card
+
+
+def feed_image(folder, name):
+    """assets/news/feed/<name>.jpg, 640x360, ~30-60 KB; rewritten only when the bytes change."""
+    import io
+    from PIL import Image
+    im = Image.open(os.path.join(folder, name + ".jpg")).convert("RGB")
+    w, h = im.size
+    tw, th = FEED_IMG
+    if w * th > h * tw:      # wider than 16:9: cut the sides
+        nw = h * tw // th
+        im = im.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h))
+    elif w * th < h * tw:    # taller: cut top and bottom
+        nh = w * th // tw
+        im = im.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh))
+    im = im.resize(FEED_IMG, Image.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=78, optimize=True, progressive=True)
+    dst = os.path.join(ROOT, "assets", "news", "feed", name + ".jpg")
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    if not os.path.exists(dst) or open(dst, "rb").read() != buf.getvalue():
+        with open(dst, "wb") as f:
+            f.write(buf.getvalue())
+    return f"{SITE}/assets/news/feed/{name}.jpg"
+
+
+def write_feeds(folder, items):
+    """feed/news-ru.json and feed/news-en.json for the launcher: the last 10 news, same ids in the same order.
+    Built from the same sources as /novosti/ and /en/news/; never edit the files by hand."""
+    top = items[:FEED_SIZE]
+    imgs = {n["name"]: feed_image(folder, n["name"]) for n in top}
+    for lang in ("ru", "en"):
+        feed = {
+            "format": FEED_FORMAT,
+            "lang": lang,
+            "updated": top[0]["date"] if top else "",
+            "items": [{
+                "id": n["name"],
+                "date": n["date"],
+                "game": n["game"],
+                "title": n[lang]["title"],
+                "summary": n[lang]["short"],
+                "url": f"{SITE}{UI[lang]['dir']}{n['name']}/",
+                "image": imgs[n["name"]],
+            } for n in top],
+        }
+        text = json.dumps(feed, ensure_ascii=False, indent=1) + "\n"
+        path = os.path.join(ROOT, "feed", f"news-{lang}.json")
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        if not os.path.exists(path) or open(path, encoding="utf-8").read() != text:
+            with open(path, "w", encoding="utf-8", newline="\n") as f:
+                f.write(text)
+    print(f"лента лаунчера: feed/news-ru.json и feed/news-en.json, новостей {len(top)}")
 
 
 HOME_UI = {"ru": {"h": "Новости", "all": "Все новости ›", "dir": "/novosti/"},
@@ -348,7 +415,7 @@ def update_home(items):
 def publish():
     run = lambda *a: subprocess.run(a, cwd=ROOT, check=True)  # noqa: E731
     subprocess.run([sys.executable, os.path.join(ROOT, "_tools", "make_sitemap.py")], cwd=ROOT, check=True)
-    run("git", "add", "-A", "--", *[p for p in ("novosti", "en/news", "assets/news", "sitemap.xml",
+    run("git", "add", "-A", "--", *[p for p in ("novosti", "en/news", "assets/news", "feed", "sitemap.xml",
                                                                  "index.html", "en/index.html")
                                     if os.path.exists(os.path.join(ROOT, p))])
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode == 0:
