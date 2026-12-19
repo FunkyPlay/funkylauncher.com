@@ -179,7 +179,7 @@ body a:focus-visible, body summary:focus-visible { outline: 2px solid var(--link
 @media (max-width: 400px) { body .sh-in { gap: 4px; } body .sh-logo { font-size: 16px; gap: 6px; margin-right: 4px; } body .sh-logo img { width: 32px; height: 32px; } body .sh-dl { padding: 9px 13px; } }
 """
 
-# Order of the tiles: Funky's rule kept from the current home ("Cyberpunk not first; GTA V fourth, Beta").
+# Order of the tiles: Funky's rule kept from the current home ("Cyberpunk not first; GTA V fourth").
 GAMES = [
     ("Starfield", "Nova Nights", "nova-nights", "/assets/home/tile-starfield.jpg", "lists.06",
      "400+ модов: корабли, аванпосты, живые города.", "400+ mods: ships, outposts, living cities."),
@@ -196,9 +196,8 @@ GAMES = [
 def tiles():
     out = []
     for game, ml, slug, img, key, ru, en in GAMES:
-        sub = t(E(ml), E(ml)) if ml else t("Бета-сборка", "Beta modlist")
-        badge = f'<span class="badge">{t("Бета", "Beta")}</span>' if not ml else ""
-        out.append(f'<div class="tile" style="background-image:url(\'{img}\')">{badge}<div class="tx"><b>{E(game)}</b>'
+        sub = t(E(ml), E(ml)) if ml else t("Сборка", "Modlist")
+        out.append(f'<div class="tile" style="background-image:url(\'{img}\')"><div class="tx"><b>{E(game)}</b>'
                    f'<em>{sub}</em><p>{t(ru, en, key)}</p>'
                    f'<span class="ru"><a class="go" href="/{slug}/">О сборке ›</a></span><span class="en"><a class="go" href="/en/{slug}/">About the modlist ›</a></span></div></div>')
     return "\n      ".join(out)
