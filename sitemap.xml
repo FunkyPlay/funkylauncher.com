@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://funkylauncher.com/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://funkylauncher.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://funkylauncher.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://funkylauncher.com/en/"/>
@@ -24,7 +24,7 @@
   </url>
   <url>
     <loc>https://funkylauncher.com/gta-v/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://funkylauncher.com/gta-v/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://funkylauncher.com/en/gta-v/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://funkylauncher.com/en/gta-v/"/>
@@ -65,7 +65,7 @@
   </url>
   <url>
     <loc>https://funkylauncher.com/novosti/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://funkylauncher.com/novosti/2026-12-01-cyberpunk-2-team/</loc>
@@ -145,6 +145,7 @@
   </url>
   <url>
     <loc>https://funkylauncher.com/novosti/2026-12-17-premium-manual-download/</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://funkylauncher.com/o-proekte/</loc>
@@ -156,11 +157,11 @@
   </url>
   <url>
     <loc>https://funkylauncher.com/voprosy/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://funkylauncher.com/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://funkylauncher.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://funkylauncher.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://funkylauncher.com/en/"/>
@@ -186,11 +187,11 @@
   </url>
   <url>
     <loc>https://funkylauncher.com/en/faq/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://funkylauncher.com/en/gta-v/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://funkylauncher.com/gta-v/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://funkylauncher.com/en/gta-v/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://funkylauncher.com/en/gta-v/"/>
@@ -224,7 +225,7 @@
   </url>
   <url>
     <loc>https://funkylauncher.com/en/news/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://funkylauncher.com/en/news/2026-12-01-cyberpunk-2-team/</loc>
@@ -304,6 +305,7 @@
   </url>
   <url>
     <loc>https://funkylauncher.com/en/news/2026-12-17-premium-manual-download/</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://funkylauncher.com/en/nova-nights/</loc>

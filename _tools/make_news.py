@@ -4,7 +4,7 @@ Run:  python _tools/make_news.py [folder]            build pages only
 Folder: Моддинг\\Сайт\\Новости\\входящие  (format: see _ОБРАЗЕЦ.md in that folder)
 
 One news item = one file  ГГГГ-ММ-ДД-slug.md  + picture  ГГГГ-ММ-ДД-slug.jpg  (1600x900) next to it.
-Optional English picture  ГГГГ-ММ-ДД-slug.en.jpg  (no Russian text) for /en/news/.
+Optional English picture  ГГГГ-ММ-ДД-slug.en.jpg  (no Russian text) for /en/news/ and the EN launcher feed.
 The file name (without .md) is the page address:  /novosti/<name>/  and  /en/news/<name>/.
 Files starting with "_" and files with [ЧЕРНОВИК] in the first line are skipped.
 Every run rebuilds every news page from the folder, so a corrected .md simply replaces its page.
@@ -59,6 +59,10 @@ def parse(folder, name):
     if not re.fullmatch(r"\d{1,2}:\d{2}", n["time"]):
         return fail(name, "строка «Время» должна быть вида 14:30")
     n["date"] = NAME.match(name).group(1)
+    n["release"] = field("Тип").lower() == "выпуск лаунчера"   # only the newest launcher release stays in the feed
+    n["until"] = field("Актуально до") or None   # optional: after this date the news leaves the launcher feed
+    if n["until"] and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", n["until"]):
+        return fail(name, "строка «Актуально до» должна быть вида 2026-12-31")
     for lang, tag in (("ru", "RU"), ("en", "EN")):
         sec = re.search(rf"^## {tag}\s*$(.*?)(?=^## (?:RU|EN)\s*$|\Z)", md, re.M | re.S)
         if not sec:
@@ -268,6 +272,14 @@ def build(folder):
             shutil.copyfile(en_jpg, os.path.join(ROOT, "assets", "news", name + ".en.jpg"))
         items.append(n)
     items.sort(key=lambda n: (n["date"], n["time"].zfill(5)), reverse=True)
+    # Launcher feed must be the same in RU and EN (Funky 17.12 via Main): a news item without EN stops the build
+    lone = [n["name"] for n in items if "en" not in n]
+    if lone:
+        for name in lone:
+            print(f"ОШИБКА {name}: нет раздела ## EN. Лента лаунчера должна быть одинаковой на русском и английском, "
+                  f"допишите ## EN (Title:, Short:) или поставьте [ЧЕРНОВИК] в первую строку")
+        print(f"сборка новостей остановлена: без пары на английском {len(lone)}")
+        return bad + len(lone)
     for n in items:
         write(f"novosti/{n['name']}/index.html", item_page("ru", n))
         if "en" in n:
@@ -275,10 +287,76 @@ def build(folder):
     write("novosti/index.html", list_page("ru", items))
     write("en/news/index.html", list_page("en", [n for n in items if "en" in n]))
     update_home(items)
+    write_feeds(folder, items)
     for n in items:
         print(f"ok  {SITE}/novosti/{n['name']}/" + (f"   {SITE}/en/news/{n['name']}/" if "en" in n else ""))
     print(f"новостей: {len(items)}, с ошибками: {bad}")
     return bad
+
+
+FEED_SIZE = 10          # news in the launcher feed
+FEED_FORMAT = 1         # raise only on a change that breaks older launchers; new fields keep the number
+FEED_IMG = (1280, 720)  # launcher card is ~1700 px wide on 4K (Technician 17.12)
+
+
+def feed_image(folder, name, suffix=""):
+    """assets/news/feed/<name><suffix>.jpg, 1280x720, ~100-200 KB; rewritten only when the bytes change."""
+    import io
+    from PIL import Image
+    im = Image.open(os.path.join(folder, name + suffix + ".jpg")).convert("RGB")
+    w, h = im.size
+    tw, th = FEED_IMG
+    if w * th > h * tw:      # wider than 16:9: cut the sides
+        nw = h * tw // th
+        im = im.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h))
+    elif w * th < h * tw:    # taller: cut top and bottom
+        nh = w * th // tw
+        im = im.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh))
+    im = im.resize(FEED_IMG, Image.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=80, optimize=True, progressive=True)
+    dst = os.path.join(ROOT, "assets", "news", "feed", name + suffix + ".jpg")
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    if not os.path.exists(dst) or open(dst, "rb").read() != buf.getvalue():
+        with open(dst, "wb") as f:
+            f.write(buf.getvalue())
+    return f"{SITE}/assets/news/feed/{name}{suffix}.jpg"
+
+
+def write_feeds(folder, items):
+    """feed/news-ru.json and feed/news-en.json for the launcher: the last 10 news, same ids in the same order.
+    Built from the same sources as /novosti/ and /en/news/; never edit the files by hand."""
+    today = datetime.date.today().isoformat()
+    newest_release = next((n["name"] for n in items if n["release"]), None)
+    top = [n for n in items
+           if (not n["until"] or n["until"] >= today)                    # past news stay on the site only
+           and (not n["release"] or n["name"] == newest_release)][:FEED_SIZE]  # older launcher releases too
+    # a picture for every news, not only the 10: a news can come back into the feed, and nothing gets deleted
+    imgs = {n["name"]: feed_image(folder, n["name"]) for n in items}
+    imgs_en = {n["name"]: feed_image(folder, n["name"], ".en") for n in items if n.get("en_pic")}
+    for lang in ("ru", "en"):
+        feed = {
+            "format": FEED_FORMAT,
+            "lang": lang,
+            "updated": top[0]["date"] if top else "",
+            "items": [{
+                "id": n["name"],
+                "date": n["date"],
+                "until": n["until"],   # null = no end date; the launcher hides the item after this day itself
+                "game": n["game"],
+                "title": n[lang]["title"],
+                "summary": n[lang]["short"],
+                "url": f"{SITE}{UI[lang]['dir']}{n['name']}/",
+                "image": imgs_en.get(n["name"], imgs[n["name"]]) if lang == "en" else imgs[n["name"]],
+            } for n in top],
+        }
+        text = json.dumps(feed, ensure_ascii=False, indent=1) + "\n"
+        path = os.path.join(ROOT, "feed", f"news-{lang}.json")
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        if not os.path.exists(path) or open(path, encoding="utf-8").read() != text:
+            with open(path, "w", encoding="utf-8", newline="\n") as f:
+                f.write(text)
+    print(f"лента лаунчера: feed/news-ru.json и feed/news-en.json, новостей {len(top)}")
 
 
 HOME_UI = {"ru": {"h": "Новости", "all": "Все новости ›", "dir": "/novosti/"},
@@ -358,7 +436,7 @@ def update_home(items):
 def publish():
     run = lambda *a: subprocess.run(a, cwd=ROOT, check=True)  # noqa: E731
     subprocess.run([sys.executable, os.path.join(ROOT, "_tools", "make_sitemap.py")], cwd=ROOT, check=True)
-    run("git", "add", "-A", "--", *[p for p in ("novosti", "en/news", "assets/news", "sitemap.xml",
+    run("git", "add", "-A", "--", *[p for p in ("novosti", "en/news", "assets/news", "feed", "sitemap.xml",
                                                                  "index.html", "en/index.html")
                                     if os.path.exists(os.path.join(ROOT, p))])
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode == 0:
