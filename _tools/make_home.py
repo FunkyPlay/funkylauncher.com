@@ -141,7 +141,9 @@ h2 a { font-size: 16px; font-weight: 500; color: var(--link) !important; letter-
 .fsub a { color: var(--tx3); }
 .unof { margin-top: 14px; font-size: 13.5px; color: rgba(235,235,245,.45); }
 body a:focus-visible, body summary:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 8px; }
+@media (max-width: 1280px) { .games { grid-template-columns: repeat(3, 1fr); } }  /* 5 tiles since 22.12 (Runner Nights) */
 @media (max-width: 1000px) {
+  .games .tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .hero { grid-template-columns: 1fr; gap: 28px; padding: 30px 0 10px; }
   .games { grid-template-columns: 1fr 1fr; }
   .trust { grid-template-columns: 1fr 1fr; }
