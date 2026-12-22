@@ -131,10 +131,10 @@ TG = {"ru": ("/tg/", "@FunkyPlayTV", "Новости выходят в Telegram"
              "Свежие новости о модах и играх — каждый день в канале", "Открыть канал в Telegram",
              "Новости о модах и играх — в Telegram:"),
       # EN: Discord instead of Telegram (Funky 11.12; opens together with launcher 0.2.0, Main 22.12).
-      # Texts: Ideas Advisor 11.12, to be replaced by the Copywriter's 22.12 texts.
-      "en": ("/discord/", "Funky Launcher", "Join us on Discord",
+      # Texts: Ideas Advisor 11.12, Copywriter 22.12 (no "us").
+      "en": ("/discord/", "Funky Launcher", "Join the Discord",
              "New modlist versions, help with installs and crashes, and screenshots from other players.", "Open Discord",
-             "Questions or screenshots to share? Join us on Discord:")}
+             "Questions or screenshots to share? Join the Discord:")}
 TG_CSS = """.tg { margin: 1.6rem 0; padding: 1.1rem 1.2rem; border: 1px solid var(--line); border-left: 4px solid var(--cyan);
   border-radius: 14px; background: var(--card); }
 .tg h2 { font-size: 1.15rem; margin: 0 0 .3rem; }
