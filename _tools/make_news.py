@@ -22,6 +22,17 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from make_modlists import CSS, ROOT, SITE, TG_CSS, clean, inline, nodash, tg_block, write  # noqa: E402
 
 SRC = os.path.expanduser(r"~\OneDrive\Рабочий стол\CLAUDE\Моддинг\Сайт\Новости\входящие")
+# Release 22.12 draft: the release news waits in its own folder, so the live site's builds don't pick it up early.
+# This branch merges both folders into a temp copy (the usual news stay in «входящие»).
+RELEASE = os.path.expanduser(r"~\OneDrive\Рабочий стол\CLAUDE\Моддинг\Сайт\Новости\выпуск 22.12 — ждёт сигнала (Сайт)")
+if os.path.isdir(RELEASE):
+    import shutil, tempfile
+    _merged = os.path.join(tempfile.gettempdir(), "funky-news-release-2212")
+    shutil.rmtree(_merged, ignore_errors=True)
+    shutil.copytree(SRC, _merged)
+    for _f in os.listdir(RELEASE):
+        shutil.copy2(os.path.join(RELEASE, _f), _merged)
+    SRC = _merged
 NAME = re.compile(r"^(\d{4}-\d{2}-\d{2})-[a-z0-9-]+$")
 MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября",
           "ноября", "декабря"]

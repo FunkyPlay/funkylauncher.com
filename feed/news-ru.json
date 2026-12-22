@@ -1,8 +1,18 @@
 {
  "format": 1,
  "lang": "ru",
- "updated": "2026-12-17",
+ "updated": "2026-12-22",
  "items": [
+  {
+   "id": "2026-12-22-new-funky-launcher",
+   "date": "2026-12-22",
+   "until": null,
+   "game": "Funky Launcher",
+   "title": "Новый Funky Launcher: установка стала проще",
+   "summary": "Вместо выбора версий графики три карточки, понятные шаги установки и сборки для Cyberpunk 2077, Fallout 4, Starfield и GTA V.",
+   "url": "https://funkylauncher.com/novosti/2026-12-22-new-funky-launcher/",
+   "image": "https://funkylauncher.com/assets/news/feed/2026-12-22-new-funky-launcher.jpg"
+  },
   {
    "id": "2026-12-17-premium-manual-download",
    "date": "2026-12-17",
@@ -12,16 +22,6 @@
    "summary": "Закрой лаунчер и открой снова: он попробует качать сам. Не помогло: войди в Nexus заново под аккаунтом с Premium.",
    "url": "https://funkylauncher.com/novosti/2026-12-17-premium-manual-download/",
    "image": "https://funkylauncher.com/assets/news/feed/2026-12-17-premium-manual-download.jpg"
-  },
-  {
-   "id": "2026-12-13-launcher-0130",
-   "date": "2026-12-13",
-   "until": null,
-   "game": "Funky Launcher",
-   "title": "Вышел Funky Launcher 0.1.30: новый вид, список модов до установки и обновлённые сборки",
-   "summary": "Новый вид лаунчера, список модов и проверка ПК до установки, бета Neon Nights для Cyberpunk 2.51 и новые моды во всех трёх сборках.",
-   "url": "https://funkylauncher.com/novosti/2026-12-13-launcher-0130/",
-   "image": "https://funkylauncher.com/assets/news/feed/2026-12-13-launcher-0130.jpg"
   },
   {
    "id": "2026-12-08-nvidia-621-47",
