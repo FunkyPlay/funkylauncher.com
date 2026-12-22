@@ -12,7 +12,7 @@ SITE = "https://funkylauncher.com"
 def pages():
     out = []
     for dirpath, dirs, files in os.walk(ROOT):
-        dirs[:] = [d for d in dirs if not d.startswith((".", "_")) and d != "assets"]
+        dirs[:] = [d for d in dirs if not d.startswith((".", "_")) and d not in ("assets", "files")]
         for f in files:
             if not f.endswith(".html") or f.startswith("_"):
                 continue
