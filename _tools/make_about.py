@@ -19,7 +19,8 @@ SLUG = {"ru": "o-proekte", "en": "en/about"}
 FOLLOW = {
     "ru": [("telegram", "Telegram", "/tg/"), ("youtube", "YouTube", "/youtube/"),
            ("vk", "VK", "/vk-group/"), ("dzen", "Дзен", "/dzen-channel/")],
-    "en": [("youtube", "Cyberpunk Neon Nights by Funky: the modlist", "/youtube-en/", "Neon Nights", "neon-nights"),
+    "en": [("discord", "Discord", "/discord/"),  # Discord instead of Telegram for EN (Funky 11.12, opens with 0.2.0)
+           ("youtube", "Cyberpunk Neon Nights by Funky: the modlist", "/youtube-en/", "Neon Nights", "neon-nights"),
            ("youtube", "Funky Launcher: guides", "/youtube-launcher/", "Launcher", "funky-launcher"),
            ("instagram", "Instagram", "/ig-en/"),
            ("tiktok", "TikTok", "/tiktok-en/"),  # 10.12: new nickname from Social

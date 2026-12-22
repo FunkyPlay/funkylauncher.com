@@ -234,7 +234,8 @@ def footer():
     # Discord stays out until Funky says so (Main 13.12); was ("/discord/", "/assets/home/discord-white.svg", "Discord").
               ("/dzen-channel/", "dzen.png", "Дзен"), ("https://github.com/FunkyPlay/FunkyLauncher", "github.svg", "GitHub")]
     # No English Telegram any more (Funky 13.12, via Main)
-    soc_en = [("/youtube-en/", "youtube.svg", "YouTube: Neon Nights"),
+    soc_en = [("/discord/", "discord.svg", "Discord"),  # EN community: Discord, opens with launcher 0.2.0 (Main 22.12)
+              ("/youtube-en/", "youtube.svg", "YouTube: Neon Nights"),
               # both English YouTube channels, as in the footer since 10.12 (commit 82d5160); Main 13.12
               ("/youtube-launcher/", "youtube.svg", "YouTube: launcher guides"),
               ("/ig-en/", "instagram.svg", "Instagram"), ("/tiktok-en/", "tiktok.svg", "TikTok"),
@@ -256,7 +257,7 @@ def footer():
                      ("How to remove mods", "/en/how-to-remove-mods/"), ("Support", "mailto:support@funkylauncher.com")]
             proj = [("Mods and authors", "/en/mod-authors/"), ("News", "/en/news/"), ("About", "/en/about/"), ("Legal", "/legal.html")]
             h = ("Modlists", "Help", "Project")
-        lists = [(n, f"{p}{s}/") for n, _, s in [("Neon Nights", 0, "neon-nights"), ("Nova Nights", 0, "nova-nights"),
+        lists = [(n, f"{p}{s}/") for n, _, s in [("Neon Nights", 0, "neon-nights"), ("Runner Nights", 0, "runner-nights"), ("Nova Nights", 0, "nova-nights"),
                                                    ("Atomic Nights", 0, "atomic-nights"), ("GTA V", 0, "gta-v")]]
         cols = "".join(f'<div><h4>{E(hh)}</h4>' + "".join(f'<a href="{u}">{E(n)}</a>' for n, u in items) + "</div>"
                        for hh, items in zip(h, (lists, help_, proj)))

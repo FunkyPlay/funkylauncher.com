@@ -17,7 +17,7 @@ T = {
     "en": {"p": "/en/", "lists": "Modlists", "install": ("How to install", "/en/how-to-install-a-modlist/"),
            "mods": ("Mods and authors", "/en/mod-authors/"), "help": ("Help", "/en/faq/"), "news": ("News", "/en/news/"),
            "about": ("About", "/en/about/"), "dl": ("Download", "/en/download/"), "menu": "Menu",
-           "support": "Support", "legal": "Legal", "community": ("Telegram", "/telegram-en/"), "yt": "/youtube-en/",
+           "support": "Support", "legal": "Legal", "community": ("Discord", "/discord/"), "yt": "/youtube-en/",
            "ads": "Partnerships", "nav": "Main menu"},
 }
 
@@ -143,7 +143,8 @@ def footer(lang: str) -> str:
         heads = ("Сборки", "Помощь", "Проект")
     else:
         # No English Telegram any more (Funky 13.12 «да убирай», via Main); /telegram-en/ redirect stays, only links removed
-        soc = [("/youtube-en/", "youtube.svg", "YouTube: Neon Nights"),
+        soc = [("/discord/", "discord.svg", "Discord"),  # EN community: Discord, opens with launcher 0.2.0 (Main 22.12)
+               ("/youtube-en/", "youtube.svg", "YouTube: Neon Nights"),
               # both English YouTube channels, as in the footer since 10.12 (commit 82d5160); Main 13.12
               ("/youtube-launcher/", "youtube.svg", "YouTube: launcher guides"),
                ("/ig-en/", "instagram.svg", "Instagram"), ("/tiktok-en/", "tiktok.svg", "TikTok"),

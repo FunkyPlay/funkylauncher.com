@@ -130,9 +130,11 @@ ul { margin-left: 1.3rem; }
 TG = {"ru": ("/tg/", "@FunkyPlayTV", "Новости выходят в Telegram",
              "Свежие новости о модах и играх — каждый день в канале", "Открыть канал в Telegram",
              "Новости о модах и играх — в Telegram:"),
-      "en": ("/telegram-en/", "@FunkyLauncher", "News comes out on Telegram",
-             "Fresh news about mods and games every day on the channel", "Open the Telegram channel",
-             "News about mods and games is on Telegram:")}
+      # EN: Discord instead of Telegram (Funky 11.12; opens together with launcher 0.2.0, Main 22.12).
+      # Texts: Ideas Advisor 11.12, to be replaced by the Copywriter's 22.12 texts.
+      "en": ("/discord/", "Funky Launcher", "Join us on Discord",
+             "New modlist versions, help with installs and crashes, and screenshots from other players.", "Open Discord",
+             "Questions or screenshots to share? Join us on Discord:")}
 TG_CSS = """.tg { margin: 1.6rem 0; padding: 1.1rem 1.2rem; border: 1px solid var(--line); border-left: 4px solid var(--cyan);
   border-radius: 14px; background: var(--card); }
 .tg h2 { font-size: 1.15rem; margin: 0 0 .3rem; }
@@ -144,16 +146,13 @@ TG_CSS = """.tg { margin: 1.6rem 0; padding: 1.1rem 1.2rem; border: 1px solid va
 
 
 def tg_block(lang) -> str:
-    if lang == "en":  # no English Telegram any more (Funky 13.12, via Main)
-        return ""
     href, handle, title, text, btn, _ = TG[lang]
-    return (f'  <div class="tg"><h2>{title}</h2>\n  <p>{text} <a href="{href}" rel="noopener">{handle}</a>.</p>\n'
+    para = text if lang == "en" else f'{text} <a href="{href}" rel="noopener">{handle}</a>.'  # EN Discord text is a full sentence
+    return (f'  <div class="tg"><h2>{title}</h2>\n  <p>{para}</p>\n'
             f'  <a class="btn2" href="{href}" rel="noopener">{btn}</a></div>')
 
 
 def tg_line(lang) -> str:
-    if lang == "en":  # no English Telegram any more (Funky 13.12, via Main)
-        return ""
     href, handle, *_, line = TG[lang]
     return f'  <p class="tgline">{line} <a href="{href}" rel="noopener">{handle}</a></p>'
 
