@@ -14,13 +14,14 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.expanduser(r"~\OneDrive\Рабочий стол\CLAUDE\Моддинг\Контент\Описания сборок — короткое и полное.md")
+SRC = os.path.expanduser(r"~\OneDrive\Рабочий стол\CLAUDE\Моддинг\Контент\Описания сборок — выпуск 22.12 (Сайт, черновик).md")
 SITE = "https://funkylauncher.com"
 
 LISTS = [  # slug, md heading name, game (RU, EN), big image
     ("neon-nights", "NEON NIGHTS", "Neon Nights", ("Cyberpunk 2077", "Cyberpunk 2077"), "ml-neon-frame.jpg"),
     ("nova-nights", "NOVA NIGHTS", "Nova Nights", ("Starfield", "Starfield"), "ml-nova.jpg"),
     ("atomic-nights", "ATOMIC NIGHTS", "Atomic Nights", ("Fallout 4", "Fallout 4"), "ml-atomic.jpg"),
+    ("runner-nights", "RUNNER NIGHTS", "Runner Nights", ("Cyberpunk 2077", "Cyberpunk 2077"), "ml-runner.jpg"),  # 22.12, cover: Funky 19.12 frame 2
 ]
 
 BETA = ("gta-v", "GTA V Enhanced")  # built by make_gta.py; here only the link in "Other modlists"
@@ -211,8 +212,8 @@ def ld(lang, url, name, game, img, short) -> str:
 # RU and the other modlists stay as they are until a separate word.
 SEO = {
     ("en", "neon-nights"): {
-        "title": "Neon Nights: Cyberpunk 2077 mod list for PC, 400+ mods | Funky Launcher",
-        "desc": ("Cyberpunk 2077 mod list for PC (with Phantom Liberty): 400+ mods with realistic graphics and weather, "
+        "title": "Neon Nights: Cyberpunk 2077 mod list for PC, 500+ mods | Funky Launcher",
+        "desc": ("Cyberpunk 2077 mod list for PC (with Phantom Liberty): 500+ mods with realistic graphics and weather, "
                  "a third-person view, a livelier Night City, outfits, romances and cars. The free Funky Launcher installs it for you."),
         "sub": "a Cyberpunk 2077 mod list for PC",
         "h2": ("How it installs", "How to install the Neon Nights mods"),

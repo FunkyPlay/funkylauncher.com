@@ -5,7 +5,7 @@ Menu links until stage 2: "Help" -> the FAQ page, "Mods and authors" -> /mod-aut
 """
 import html
 
-GAMES = [("Neon Nights", "Cyberpunk 2077", "neon-nights"), ("Atomic Nights", "Fallout 4", "atomic-nights"),
+GAMES = [("Neon Nights", "Cyberpunk 2077", "neon-nights"), ("Runner Nights", "Cyberpunk 2077", "runner-nights"), ("Atomic Nights", "Fallout 4", "atomic-nights"),
          ("Nova Nights", "Starfield", "nova-nights"), ("GTA V", "GTA V", "gta-v")]
 
 T = {
@@ -152,7 +152,7 @@ def footer(lang: str) -> str:
                  ("How to remove mods", "/en/how-to-remove-mods/"), ("Support", "mailto:support@funkylauncher.com")]
         proj = [("Mods and authors", "/en/mod-authors/"), ("News", "/en/news/"), ("About", "/en/about/"), ("Legal", "/legal.html")]
         heads = ("Modlists", "Help", "Project")
-    lists = [(n, f"{p}{slug}/") for n, slug in (("Neon Nights", "neon-nights"), ("Nova Nights", "nova-nights"), ("Atomic Nights", "atomic-nights"), ("GTA V", "gta-v"))]
+    lists = [(n, f"{p}{slug}/") for n, slug in (("Neon Nights", "neon-nights"), ("Runner Nights", "runner-nights"), ("Nova Nights", "nova-nights"), ("Atomic Nights", "atomic-nights"), ("GTA V", "gta-v"))]
     icons = "".join(f'<a href="{h}" aria-label="{e(n)}" title="{e(n)}"><img src="/assets/v5/{i}" alt="" width="20" height="20"></a>' for h, i, n in soc)
     cols = "".join(f'<div><h4>{e(hh)}</h4>' + "".join(f'<a href="{u}">{e(n)}</a>' for n, u in items) + "</div>"
                    for hh, items in zip(heads, (lists, help_, proj)))

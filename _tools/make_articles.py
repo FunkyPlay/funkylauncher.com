@@ -28,7 +28,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from make_modlists import CSS, LISTS, ROOT, SITE, TG_CSS, clean, inline, tg_line, write  # noqa: E402
 
-SRC = os.path.expanduser(r"~\OneDrive\Рабочий стол\CLAUDE\Моддинг\Контент\Статьи для сайта.md")
+SRC = os.path.expanduser(r"~\OneDrive\Рабочий стол\CLAUDE\Моддинг\Контент\Статьи для сайта — выпуск 22.12 (Сайт, черновик).md")
 
 UI = {
     "ru": {"home": "/", "prefix": "/", "back": "← funkylauncher.com", "btn": "Скачать Funky Launcher",

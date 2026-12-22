@@ -129,15 +129,15 @@
   </url>
   <url>
     <loc>https://funkylauncher.com/novosti/2026-12-08-cyberpunk-patch-2-51/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://funkylauncher.com/novosti/2026-12-08-nvidia-621-47/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://funkylauncher.com/novosti/2026-12-09-game-awards-2026/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://funkylauncher.com/novosti/2026-12-13-launcher-0130/</loc>
@@ -150,6 +150,12 @@
   <url>
     <loc>https://funkylauncher.com/o-proekte/</loc>
     <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://funkylauncher.com/runner-nights/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://funkylauncher.com/runner-nights/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://funkylauncher.com/en/runner-nights/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://funkylauncher.com/en/runner-nights/"/>
   </url>
   <url>
     <loc>https://funkylauncher.com/starfield-vyletaet-s-modami/</loc>
@@ -261,23 +267,23 @@
   </url>
   <url>
     <loc>https://funkylauncher.com/en/news/2026-12-03-launcher-0126/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://funkylauncher.com/en/news/2026-12-04-cyberpunk-capri-2077/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://funkylauncher.com/en/news/2026-12-04-fallout-76-free-week/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://funkylauncher.com/en/news/2026-12-04-launcher-0127-neon-0110/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://funkylauncher.com/en/news/2026-12-04-witcher-3-living-wilds/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://funkylauncher.com/en/news/2026-12-05-cyberpunk-modathon-2026/</loc>
@@ -289,19 +295,19 @@
   </url>
   <url>
     <loc>https://funkylauncher.com/en/news/2026-12-08-cyberpunk-patch-2-51/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://funkylauncher.com/en/news/2026-12-08-nvidia-621-47/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://funkylauncher.com/en/news/2026-12-09-game-awards-2026/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://funkylauncher.com/en/news/2026-12-13-launcher-0130/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://funkylauncher.com/en/news/2026-12-17-premium-manual-download/</loc>
@@ -313,6 +319,12 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://funkylauncher.com/nova-nights/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://funkylauncher.com/en/nova-nights/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://funkylauncher.com/en/nova-nights/"/>
+  </url>
+  <url>
+    <loc>https://funkylauncher.com/en/runner-nights/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://funkylauncher.com/runner-nights/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://funkylauncher.com/en/runner-nights/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://funkylauncher.com/en/runner-nights/"/>
   </url>
   <url>
     <loc>https://funkylauncher.com/en/starfield-crashing-with-mods/</loc>

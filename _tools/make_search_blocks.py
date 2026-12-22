@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from make_modlists import nodash  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.expanduser(r"~\OneDrive\Рабочий стол\CLAUDE\Моддинг\Контент\Тексты для страниц сборок — поиск (26.11).md")
+SRC = os.path.expanduser(r"~\OneDrive\Рабочий стол\CLAUDE\Моддинг\Контент\Тексты для страниц сборок — поиск, выпуск 22.12 (Сайт, черновик).md")
 AFTER = {"ru": "Что меняется в игре", "en": "What changes in the game"}
 H3_CSS = "h3 { font-size: 1.05rem; color: var(--text); margin: 1.2rem 0 .3rem; }"
 

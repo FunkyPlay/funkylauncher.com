@@ -85,7 +85,7 @@ section { padding: 56px 0 0; scroll-margin-top: 100px; }
 h2 { font-size: 36px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 24px; display: flex; justify-content: space-between;
   align-items: baseline; gap: 16px; }
 h2 a { font-size: 16px; font-weight: 500; color: var(--link) !important; letter-spacing: 0; white-space: nowrap; }
-.games { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.games { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
 .tile { position: relative; display: block; height: 380px; border-radius: 26px; overflow: hidden; border: 1px solid rgba(255,255,255,.14);
   background-size: cover; background-position: center; }
 .tile:after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,20,0) 35%, rgba(10,10,20,.88)); }
@@ -186,8 +186,11 @@ GAMES = [
     ("Fallout 4", "Atomic Nights", "atomic-nights", "/assets/home/tile-fallout4.jpg", "lists.09",
      "230 модов в стиле «ванилла+».", "230 mods in a vanilla+ style."),
     ("Cyberpunk 2077", "Neon Nights", "neon-nights", "/assets/home/tile-cyberpunk.jpg", "lists.04",
-     "400+ модов: графика и погода, живой город, квартиры и машины. Для игры 2.5 и бета для 2.51.",
-     "400+ mods: visuals and weather, a living city, apartments and cars. For game 2.5, plus a beta for 2.51."),
+     "500+ модов: графика и погода, живой город, квартиры и машины. Для игры 2.5.",
+     "500+ mods: visuals and weather, a living city, apartments and cars. For game 2.5."),
+    ("Cyberpunk 2077", "Runner Nights", "runner-nights", "/assets/home/tile-runner.jpg", "lists.10",
+     "490+ модов и свои моды FunkyPlay. Для игры 2.51.",
+     "490+ mods plus FunkyPlay's own mods. For game 2.51."),
     ("GTA V Enhanced", None, "gta-v", "/assets/ml-gta.jpg", "lists.08",
      "Вождение, полиция, живой город. Только сюжет.", "Driving, police, a living city. Story mode only."),
 ]
