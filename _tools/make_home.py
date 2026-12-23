@@ -234,7 +234,7 @@ def footer():
     # Discord stays out until Funky says so (Main 13.12); was ("/discord/", "/assets/home/discord-white.svg", "Discord").
               ("/dzen-channel/", "dzen.png", "Дзен"), ("https://github.com/FunkyPlay/FunkyLauncher", "github.svg", "GitHub")]
     # No English Telegram any more (Funky 13.12, via Main)
-    soc_en = [  # ("/discord/", "discord.svg", "Discord") off until the permanent link (Funky via Main 23.12)
+    soc_en = [("/discord/", "discord.svg", "Discord"),  # EN community: Discord, opens with launcher 0.2.0 (Main 22.12)
               ("/youtube-en/", "youtube.svg", "YouTube: Neon Nights"),
               # both English YouTube channels, as in the footer since 10.12 (commit 82d5160); Main 13.12
               ("/youtube-launcher/", "youtube.svg", "YouTube: launcher guides"),
