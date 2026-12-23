@@ -334,6 +334,12 @@ def feed_image(folder, name, suffix=""):
     return f"{SITE}/assets/news/feed/{name}{suffix}.jpg"
 
 
+def feed_text(s):
+    """Plain text for the launcher feed: no long dash (site rule 06.12), same as nodash() on the pages,
+    but without HTML entities; the hyphen is glued to the word before it."""
+    return s.replace(" \u2014 ", "\u00a0- ").replace("\u2014", "-")
+
+
 def write_feeds(folder, items):
     """feed/news-ru.json and feed/news-en.json for the launcher: the last 10 news, same ids in the same order.
     Built from the same sources as /novosti/ and /en/news/; never edit the files by hand."""
@@ -355,8 +361,8 @@ def write_feeds(folder, items):
                 "date": n["date"],
                 "until": n["until"],   # null = no end date; the launcher hides the item after this day itself
                 "game": n["game"],
-                "title": n[lang]["title"],
-                "summary": n[lang]["short"],
+                "title": feed_text(n[lang]["title"]),
+                "summary": feed_text(n[lang]["short"]),
                 "url": f"{SITE}{UI[lang]['dir']}{n['name']}/",
                 "image": imgs_en.get(n["name"], imgs[n["name"]]) if lang == "en" else imgs[n["name"]],
             } for n in top],
