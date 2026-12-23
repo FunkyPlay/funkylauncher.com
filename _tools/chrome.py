@@ -143,7 +143,7 @@ def footer(lang: str) -> str:
         heads = ("Сборки", "Помощь", "Проект")
     else:
         # No English Telegram any more (Funky 13.12 «да убирай», via Main); /telegram-en/ redirect stays, only links removed
-        soc = [("/discord/", "discord.svg", "Discord"),  # EN community: Discord, opens with launcher 0.2.0 (Main 22.12)
+        soc = [  # ("/discord/", "discord.svg", "Discord") off until the permanent link (Funky via Main 23.12)
                ("/youtube-en/", "youtube.svg", "YouTube: Neon Nights"),
               # both English YouTube channels, as in the footer since 10.12 (commit 82d5160); Main 13.12
               ("/youtube-launcher/", "youtube.svg", "YouTube: launcher guides"),

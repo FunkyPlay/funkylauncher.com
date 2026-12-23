@@ -146,6 +146,8 @@ TG_CSS = """.tg { margin: 1.6rem 0; padding: 1.1rem 1.2rem; border: 1px solid va
 
 
 def tg_block(lang) -> str:
+    if lang == "en":  # Discord blocks off until Funky gives the permanent link (Funky via Main 23.12: «блоки Discord убери»)
+        return ""
     href, handle, title, text, btn, _ = TG[lang]
     para = text if lang == "en" else f'{text} <a href="{href}" rel="noopener">{handle}</a>.'  # EN Discord text is a full sentence
     return (f'  <div class="tg"><h2>{title}</h2>\n  <p>{para}</p>\n'
@@ -153,6 +155,8 @@ def tg_block(lang) -> str:
 
 
 def tg_line(lang) -> str:
+    if lang == "en":  # Discord blocks off until Funky gives the permanent link (Funky via Main 23.12: «блоки Discord убери»)
+        return ""
     href, handle, *_, line = TG[lang]
     return f'  <p class="tgline">{line} <a href="{href}" rel="noopener">{handle}</a></p>'
 
