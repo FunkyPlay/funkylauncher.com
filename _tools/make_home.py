@@ -186,7 +186,7 @@ GAMES = [
     ("Starfield", "Nova Nights", "nova-nights", "/assets/home/tile-starfield.jpg", "lists.06",
      "400+ модов: корабли, аванпосты, живые города.", "400+ mods: ships, outposts, living cities."),
     ("Fallout 4", "Atomic Nights", "atomic-nights", "/assets/home/tile-fallout4.jpg", "lists.09",
-     "243 модов в стиле «ванилла+».", "243 mods in a vanilla+ style."),
+     "243 мода в стиле «ванилла+».", "243 mods in a vanilla+ style."),
     ("Cyberpunk 2077", "Neon Nights", "neon-nights", "/assets/home/tile-cyberpunk.jpg", "lists.04",
      "500+ модов: графика и погода, живой город, квартиры и машины. Для игры 2.5.",
      "500+ mods: visuals and weather, a living city, apartments and cars. For game 2.5."),
