@@ -191,8 +191,8 @@ GAMES = [
      "500+ модов: графика и погода, живой город, квартиры и машины. Для игры 2.5.",
      "500+ mods: visuals and weather, a living city, apartments and cars. For game 2.5."),
     ("Cyberpunk 2077", "Runner Nights", "runner-nights", "/assets/home/tile-runner.jpg", "lists.10",
-     "490+ модов и свои моды FunkyPlay. Для игры 2.51.",
-     "490+ mods plus FunkyPlay's own mods. For game 2.51."),
+     "490+ модов плюс мои моды FunkyPlay. Для игры 2.51.",
+     "490+ mods plus my own mods. For game 2.51."),
     ("GTA V Enhanced", None, "gta-v", "/assets/ml-gta.jpg", "lists.08",
      "Вождение, полиция, живой город. Только сюжет.", "Driving, police, a living city. Story mode only."),
 ]
