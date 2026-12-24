@@ -341,7 +341,7 @@ def page():
       <div class="tr glass"><b>{t("Открытый код", "Open source", "trust.03")}</b>{t("Код лаунчера лежит на GitHub, файл собирается из него на серверах GitHub.", "The launcher's code is on GitHub, and the file is built from it on GitHub's servers.", "trust.04")}</div>
       <div class="tr glass"><b>{t("Моды со страниц авторов", "Mods from the authors' pages", "trust.05")}</b>{t("Каждый мод скачивается со страницы своего автора.", "Each mod downloads from its author's own page.", "trust.06")}</div>
       <div class="tr glass"><b>{t("Чистая игра одной кнопкой", "A clean game in one click", "trust.07")}</b>{t("Кнопка «Вернуть чистую игру» убирает всё, что поставил лаунчер.", '"Restore clean game" removes everything the launcher added.', "trust.08")}</div>
-      <div class="tr glass"><b>{t("Без статистики и аккаунтов", "No statistics, no accounts", "trust.09")}</b>{t("Данные приходят к нам, только когда ты сам пишешь в поддержку или отправляешь отчёт об ошибке.", "Data reaches us only when you write to support or send an error report yourself.", "trust.10")}</div>
+      <div class="tr glass"><b>{t("Статистика только с разрешения", "Statistics only if you allow it", "trust.09")}</b>{t("Пока не разрешишь, статистика не отправляется. Аккаунтов нет.", "Statistics are not sent until you allow it. No accounts.", "trust.10")}</div>
     </div>
   </section>
 
