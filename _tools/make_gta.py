@@ -1,5 +1,5 @@
 """Build the GTA V modlist page: /gta-v/ and /en/gta-v/.
-Text: Моддинг\\Сайт\\Страница GTA V — лаунчер 0.2.0 (Копирайтер, 22.12).md  (Copywriter, checked by Legal).
+Text: Моддинг\\Сайт\\Страница GTA V — лаунчер 0.2.1 (Сайт, как внесено, 25.12).md  (Copywriter, checked by Legal).
 Run:  python _tools/make_gta.py [file]
 Same look as the other modlist pages (make_modlists.page), plus small headings for the questions.
 """
@@ -11,7 +11,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_modlists as M  # noqa: E402
 
-SRC = os.path.expanduser(r"~\OneDrive\Рабочий стол\CLAUDE\Моддинг\Сайт\Страница GTA V — лаунчер 0.2.0 (Копирайтер, 22.12).md")
+SRC = os.path.expanduser(r"~\OneDrive\Рабочий стол\CLAUDE\Моддинг\Сайт\Страница GTA V — лаунчер 0.2.1 (Сайт, как внесено, 25.12).md")
 SLUG, NAME, GAME, IMG = "gta-v", "GTA V Enhanced", "Grand Theft Auto V Enhanced", "ml-gta.jpg"  # frame from Design 02.12
 KEYS = {"ru": ("Заголовок вкладки", "Описание", "Бейдж", "Подзаголовок", "Под кнопкой", "Мелко", "Другие сборки"),
         "en": ("Tab title", "Description", "Badge", "Subtitle", "Under the button", "Fine print", "Other modlists")}

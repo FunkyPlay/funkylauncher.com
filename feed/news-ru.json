@@ -1,17 +1,17 @@
 {
  "format": 1,
  "lang": "ru",
- "updated": "2026-12-22",
+ "updated": "2026-12-25",
  "items": [
   {
-   "id": "2026-12-22-new-funky-launcher",
-   "date": "2026-12-22",
+   "id": "2026-12-25-launcher-021",
+   "date": "2026-12-25",
    "until": null,
    "game": "Funky Launcher",
-   "title": "Новый Funky Launcher: установка стала проще",
-   "summary": "Вместо выбора версий графики два варианта установки, понятные шаги установки и сборки для Cyberpunk 2077, Fallout 4, Starfield и GTA V.",
-   "url": "https://funkylauncher.com/novosti/2026-12-22-new-funky-launcher/",
-   "image": "https://funkylauncher.com/assets/news/feed/2026-12-22-new-funky-launcher.jpg"
+   "title": "Вышел Funky Launcher 0.2.1: исправления и сборки со своими модами",
+   "summary": "Исправления в лаунчере и новые сборки Funky для GTA V, Fallout 4 и Starfield: в них мои собственные моды.",
+   "url": "https://funkylauncher.com/novosti/2026-12-25-launcher-021/",
+   "image": "https://funkylauncher.com/assets/news/feed/2026-12-25-launcher-021.jpg"
   },
   {
    "id": "2026-12-17-premium-manual-download",

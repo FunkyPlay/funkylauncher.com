@@ -14,7 +14,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.expanduser(r"~\OneDrive\Рабочий стол\CLAUDE\Моддинг\Контент\Описания сборок — выпуск 22.12 (Сайт, черновик).md")
+SRC = os.path.expanduser(r"~\OneDrive\Рабочий стол\CLAUDE\Моддинг\Контент\Описания сборок — выпуск 0.2.1 (Сайт, черновик).md")
 SITE = "https://funkylauncher.com"
 
 LISTS = [  # slug, md heading name, game (RU, EN), big image
