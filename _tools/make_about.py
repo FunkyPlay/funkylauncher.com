@@ -50,7 +50,7 @@ T = {
         "daily": ["Работаю над сборками и лаунчером: чиню вылеты, обновляю моды, добавляю новое.",
                   "Разбираем каждое обращение и стараемся помочь. Если причина в сборке или лаунчере, стараемся исправить это в обновлении.",
                   "На частые вопросы в боте может отвечать ИИ-помощник, остальное разбираем по очереди."],
-        "qh": "Побочные квесты: как помочь проекту", "qlead": "Платить за это не нужно.", "quest": "Квест",
+        "qh": "Побочные квесты: как помочь проекту", "quest": "Квест",
         "q1": ("Подпишись", "С каждой подпиской проекту легче расти. А ты не пропустишь обновления."),
         "site": "Сайт", "star": "поставь звезду",
         "q2": ("Оцени сборку там, где скачал", "Оценка и пара слов на странице сборки помогают другим игрокам её найти."),
@@ -59,6 +59,7 @@ T = {
         "send": "Отправить клип", "small": "Условия коротко: запись твоя и тебе есть 18 лет; ты бесплатно разрешаешь FunkyPlay показывать её в своих роликах и постах (YouTube, Telegram и другие наши страницы), обрезать и монтировать, даже если ролик приносит доход. Без личных данных, чужих ников и голосов, переписок, чужой музыки и 18+. Неотобранный клип удаляется через 90 дней, отобранное и согласие храним, пока используем. Хочешь отозвать — напиши боту «убери мой клип» или на privacy@funkylauncher.com. Подробнее — в ", "terms": "политике конфиденциальности",
         "terms_href": "/legal.html#clips",
         "bye": "Спасибо, что пробуешь, пишешь и ждёшь обновления. Увидимся в игре!",
+        "sup": "Поддержать проект", "sup_href": "/podderzhat-proekt/",
         "dl": "Скачать Funky Launcher", "dl_href": "/download/",
         "fine": "Моды принадлежат их авторам. Независимый неофициальный проект.",
     },
@@ -79,7 +80,7 @@ T = {
         "daily": ["I work on the modlists and the launcher: fixing crashes, updating mods, adding new things.",
                   "We look into every request and try to help. If the cause is in a modlist or the launcher, we try to fix it in an update.",
                   "Common questions in the bot may be answered by an AI assistant; we get to the rest in turn."],
-        "qh": "Side quests: how to help the project", "qlead": "None of these cost money.", "quest": "Quest",
+        "qh": "Side quests: how to help the project", "quest": "Quest",
         "q1": ("Follow", "Every follower helps the project grow. And you won't miss updates."),
         "site": "Website", "star": "give it a star",
         "q3": ("Share a moment", "Got a beautiful shot or a funny moment from the game? Send a clip or a screenshot to @FunkyLauncherBot captioned \"for the video\". The bot shows the terms first: until you press \"I agree\", we do not save or use the file. Want to be credited? Add \"nick: …\" to the caption. A clip we like may end up in our video or post."),
@@ -218,8 +219,7 @@ def page(lang: str) -> str:
       </details>
     </section>
   </div>
-  <h2 style="margin-top:44px">{e(t['qh'])}</h2>
-  <p class="lead" style="margin-top:4px">{e(t['qlead'])}</p>
+{f'  <p class="lead" style="margin-top:22px"><a href="{t["sup_href"]}">{e(t["sup"])} ›</a></p>' + chr(10) if "sup" in t else ""}  <h2 style="margin-top:44px">{e(t['qh'])}</h2>
   <div class="qs{'' if len(quests) == 3 else ' two'}">
     {chr(10).join(quests)}
   </div>

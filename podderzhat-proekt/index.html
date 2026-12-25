@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Поддержать проект | FunkyPlay</title>
+<meta name="description" content="Добровольная помощь проекту FunkyPlay. Лаунчер и сборки бесплатные для всех.">
+<link rel="canonical" href="https://funkylauncher.com/podderzhat-proekt/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Поддержать проект | FunkyPlay">
+<meta property="og:description" content="Добровольная помощь проекту FunkyPlay. Лаунчер и сборки бесплатные для всех.">
+<meta property="og:url" content="https://funkylauncher.com/podderzhat-proekt/">
+<meta property="og:image" content="https://funkylauncher.com/assets/og-ru.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#060609">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #060609; --panel: #111116; --card: #16161B; --card2: #22222A; --line: #232329; --text: #F5F5F7;
+  --text2: #D4D4DC; --muted: #A1A1AA; --pink: #FF3FD2; --cyan: #7AE8FF; --onpink: #12020E; --ok: #34D399; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); }
+body { min-height: 100vh; color: var(--text); background: var(--bg);
+  background-image: radial-gradient(900px 520px at 85% -8%, rgba(255,63,210,.20), transparent 70%),
+                    radial-gradient(800px 520px at 5% 105%, rgba(122,232,255,.13), transparent 70%);
+  background-attachment: fixed;
+  font: 16px/1.55 Inter, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased; }
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; border-radius: 8px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+h1, h2, h3 { font-family: Inter, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; letter-spacing: -.02em; line-height: 1.12; }
+h1 { font-size: clamp(2.1rem, 1.4rem + 3vw, 3.4rem); font-weight: 700; }
+h2 { font-size: clamp(1.45rem, 1.1rem + 1.4vw, 2rem); font-weight: 700; }
+.lead { color: var(--muted); font-size: 1.05rem; margin-top: .5rem; }
+.top { display: flex; align-items: center; gap: 14px; padding-top: 22px; padding-bottom: 10px; flex-wrap: wrap; }
+.logo { display: inline-flex; align-items: center; color: var(--text); font: italic 800 22px "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: .05em; white-space: nowrap; text-decoration: none !important; }
+.logo img { width: 32px; height: 32px; border-radius: 9px; margin-right: 3px; }
+.logo i { background: linear-gradient(90deg, var(--pink), var(--cyan)); color: var(--bg); padding: 0 7px; border-radius: 6px; margin-left: 8px; }
+.top .sp { flex: 1; }
+.seg { display: inline-flex; background: rgba(255,255,255,.07); border-radius: 999px; padding: 3px; }
+.seg a, .seg span { padding: 5px 13px; border-radius: 999px; color: var(--muted); font-size: .9rem; font-weight: 600; }
+.seg span { background: rgba(255,255,255,.16); color: var(--text); }
+.seg a:hover { text-decoration: none; color: var(--text); }
+.back { color: var(--muted); font-size: .92rem; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: 24px 26px; }
+.card.special { background: linear-gradient(135deg, rgba(255,63,210,.15), rgba(122,232,255,.07)), var(--card); }
+.kick { color: var(--pink); font-size: .8rem; font-weight: 700; letter-spacing: .02em; margin-bottom: 10px; }
+.btn { display: inline-block; padding: 13px 28px; border-radius: 999px; background: var(--pink); color: var(--onpink); font-weight: 600;
+  font-size: 1rem; box-shadow: 0 10px 40px -6px rgba(255,63,210,.35); text-decoration: none !important; border: 0; cursor: pointer; }
+.btn2 { display: inline-block; padding: 10px 20px; border-radius: 999px; background: rgba(255,255,255,.11); color: var(--text);
+  font-weight: 600; font-size: .95rem; text-decoration: none !important; border: 0; cursor: pointer; list-style: none; }
+.btn2:hover { background: rgba(255,255,255,.16); }
+.more { color: var(--cyan); font-weight: 600; cursor: pointer; list-style: none; }
+.more::-webkit-details-marker, .btn2::-webkit-details-marker { display: none; }
+.fine { color: var(--muted); font-size: .8rem; line-height: 1.5; }
+footer.v5 { padding-top: 34px; padding-bottom: 40px; }
+main { padding: 18px 0 10px; }
+.sup { max-width: 720px; margin-top: 22px; }
+.sup p { color: var(--text2); margin: 0 0 14px; }
+.sup .cta { margin: 26px 0 8px; }
+.sup .under { color: var(--muted); font-size: .9rem; margin-top: 12px; }
+.sup .ask { margin-top: 22px; font-weight: 600; color: var(--text); }
+</style>
+<style>
+@font-face { font-family: Inter; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/assets/fonts/InterVariable.woff2") format("woff2"); }
+.sh, .sf { --sh-bg: #0b0b12; --sh-line: #23232c; --sh-text: #f5f5f7; --sh-muted: #a1a1aa; --sh-pink: #ff3fd2; --sh-cyan: #7ae8ff;
+  font: 15px/1.4 Inter, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; color: var(--sh-text); }
+.sh { position: sticky; top: 0; z-index: 50; background: rgba(8,8,13,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--sh-line);
+  margin: 0 0 1.4rem; }
+.sh-in, .sf-in { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.sh-in { display: flex; align-items: center; gap: 6px; min-height: 60px; }
+.sh a, .sf a { color: var(--sh-text); text-decoration: none; }
+.sh-logo { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; margin-right: 10px; white-space: nowrap; }
+.sh-logo img { width: 30px; height: 30px; border-radius: 8px; }
+.sh-nav { display: flex; align-items: center; gap: 2px; flex: 1; }
+.sh-nav > a, .sh-dd > summary { padding: 8px 11px; border-radius: 10px; color: #d4d4dc; cursor: pointer; white-space: nowrap; list-style: none; }
+.sh-nav > a:hover, .sh-dd > summary:hover, .sh-nav > a[aria-current] { background: rgba(255,255,255,.08); color: var(--sh-text); }
+.sh-dd { position: relative; }
+.sh-dd > summary::-webkit-details-marker { display: none; }
+.sh-dd > summary::after { content: " ▾"; font-size: .8em; color: var(--sh-muted); }
+.sh-dd ul { position: absolute; left: 0; top: calc(100% + 6px); min-width: 230px; list-style: none; margin: 0; padding: 6px;
+  background: #14141b; border: 1px solid var(--sh-line); border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.5); }
+.sh-dd li a { display: block; padding: 8px 12px; border-radius: 9px; }
+.sh-dd li a:hover { background: rgba(255,255,255,.08); }
+.sh-dd li small { display: block; color: var(--sh-muted); font-size: 12px; }
+.sh-lang { display: inline-flex; flex-shrink: 0; white-space: nowrap; background: rgba(255,255,255,.07); border-radius: 999px; padding: 3px; margin-left: auto; }
+.sh-lang a, .sh-lang span { display: inline-block; margin: 0; letter-spacing: 0; padding: 4px 11px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--sh-muted); }
+.sh-lang span { background: rgba(255,255,255,.16); color: var(--sh-text); }
+.sh-dl { margin-left: 8px; padding: 9px 18px; border-radius: 999px; background: var(--sh-pink); color: #12020e !important; font-weight: 700;
+  white-space: nowrap; }
+.sh-burger { display: none; }
+.sh a:focus-visible, .sh summary:focus-visible, .sf a:focus-visible { outline: 2px solid var(--sh-cyan); outline-offset: 2px; }
+@media (max-width: 1100px) {
+  .sh-nav { display: none; }
+  .sh-burger { display: block; margin-left: 6px; }
+  .sh-burger > summary { list-style: none; cursor: pointer; padding: 8px 12px; border-radius: 10px; background: rgba(255,255,255,.08); }
+  .sh-burger > summary::-webkit-details-marker { display: none; }
+  .sh-burger[open] .sh-mob { display: block; }
+  .sh-mob { display: none; position: absolute; left: 0; right: 0; top: 100%; background: #0d0d14; border-bottom: 1px solid var(--sh-line);
+    padding: 8px 20px 16px; max-height: 80vh; overflow: auto; }
+  .sh-mob a { display: block; padding: 10px 4px; border-bottom: 1px solid var(--sh-line); }
+  .sh-mob .g { padding-left: 16px; color: #d4d4dc; }
+  .sh-dl { padding: 8px 14px; }
+  .sh-logo span { display: none; }
+}
+/* the glass look of the home page (Design's mockup), the same on every page (Main 13.12) */
+.sh { background: transparent; border: 0; margin: 0 0 1.4rem; padding: 16px 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.sh-in { max-width: 1200px; width: min(1200px, 100% - 48px); padding: 0 14px 0 18px; min-height: 68px; border-radius: 22px; position: relative;
+  background: rgba(28,26,44,.62); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,.12);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 20px 60px rgba(0,0,0,.30); }
+.sh-logo { font-size: 18px; font-weight: 650; }
+.sh-logo em { font-style: normal; font-weight: 300; color: rgba(235,235,245,.6); }
+.sh-logo img { width: 36px; height: 36px; border-radius: 10px; }
+.sh-dl { background: linear-gradient(90deg, #ff3fd2, #c77dff); color: #fff !important; font-weight: 600; padding: 10px 20px;
+  box-shadow: 0 10px 30px rgba(255,63,210,.35); }
+.sh-dd ul, .sh-mob { background: rgba(28,26,44,.96); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+@media (max-width: 1100px) { .sh-logo span { display: inline; } .sh-mob { border-radius: 0 0 18px 18px; } }
+@media (max-width: 700px) {
+  .sh-in { width: min(100%, 100vw - 32px); min-height: 60px; padding: 0 10px 0 12px; }
+  .sh { padding: 10px 0; }
+  .sh-lang { display: none; }
+  .sh-dl { margin-left: auto; padding: 9px 16px; }
+}
+/* narrow phones: the English «Download» is wider, so the row must shrink a little to keep the menu button inside (Main 13.12) */
+@media (max-width: 400px) { .sh-in { gap: 4px; } .sh-logo { font-size: 16px; gap: 6px; margin-right: 4px; } .sh-logo img { width: 32px; height: 32px; } .sh-dl { padding: 9px 13px; } }
+.sf { margin-top: 64px; padding: 40px 0 34px; border-top: 1px solid rgba(255,255,255,.08); }
+.sf-in { max-width: 1200px; width: min(1200px, 100% - 48px); padding: 0; }
+.sf-fg { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 30px; }
+.sf-fg h4 { margin: 0 0 14px; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: rgba(235,235,245,.5); font-weight: 600; }
+.sf-fg a { display: block; font-size: 15.5px; color: rgba(245,245,250,.8); margin-bottom: 10px; }
+.sf-fg a:hover { color: #fff; }
+.sf-fg .sf-logo { display: flex; margin: 0; align-items: center; gap: 12px; font-size: 20px; font-weight: 650; color: #fff; }
+.sf-logo img { width: 38px; height: 38px; border-radius: 10px; }
+.sf-soc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.sf-fg .sf-soc a { width: 44px; height: 44px; margin: 0; border-radius: 22px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
+  display: grid; place-items: center; }
+.sf-soc img { width: 20px; height: 20px; }
+.sf-sub { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: rgba(235,235,245,.5); }
+.sf-sub a { color: rgba(235,235,245,.5); }
+@media (max-width: 700px) { .sf-in { width: min(100%, 100vw - 32px); } .sf-fg { grid-template-columns: 1fr 1fr; gap: 22px; } .sf-fg > div:first-child { grid-column: 1 / 3; } }
+</style>
+</head>
+<body>
+<header class="sh"><div class="sh-in"><a class="sh-logo" href="/"><img src="/assets/brand/mark-68.png" alt="" width="30" height="30"><span>Funky <em>Launcher</em></span></a><nav class="sh-nav" aria-label="Главное меню"><details class="sh-dd"><summary>Сборки</summary><ul><li><a href="/neon-nights/">Neon Nights<small>Cyberpunk 2077</small></a></li><li><a href="/runner-nights/">Runner Nights<small>Cyberpunk 2077</small></a></li><li><a href="/atomic-nights/">Atomic Nights<small>Fallout 4</small></a></li><li><a href="/nova-nights/">Nova Nights<small>Starfield</small></a></li><li><a href="/gta-v/">GTA V<small>GTA V</small></a></li></ul></details><a href="/kak-postavit-sborku-modov/">Как установить</a><a href="/mod-authors/">Моды и авторы</a><a href="/voprosy/">Помощь</a><a href="/novosti/">Новости</a><a href="/o-proekte/">О проекте</a></nav><nav class="sh-lang" aria-label="Language"><span>RU</span><a href="/en/" lang="en">EN</a></nav><a class="sh-dl" href="/download/" data-h="download">Скачать</a><details class="sh-burger"><summary aria-label="Меню">☰</summary><div class="sh-mob"><a href="/#lists">Сборки</a><a class="g" href="/neon-nights/">Neon Nights</a><a class="g" href="/runner-nights/">Runner Nights</a><a class="g" href="/atomic-nights/">Atomic Nights</a><a class="g" href="/nova-nights/">Nova Nights</a><a class="g" href="/gta-v/">GTA V</a><a href="/kak-postavit-sborku-modov/">Как установить</a><a href="/mod-authors/">Моды и авторы</a><a href="/voprosy/">Помощь</a><a href="/novosti/">Новости</a><a href="/o-proekte/">О проекте</a></div></details></div></header>
+
+<main class="wrap">
+  <h1>Поддержать проект</h1>
+  <p class="lead">Если хочешь помочь, кнопка ниже.</p>
+  <section class="card sup">
+    <p>Я делаю FunkyPlay один: сборки модов и Funky Launcher. Лаунчер и сборки бесплатные для всех. Поддержка идёт на расходы проекта: сервер, домен сайта, озвучка роликов, программы для работы.</p>
+    <p>Поддержка ничего не покупает: ни доступа, ни бонусов, ни особых возможностей. Моды, сборки и функции лаунчера у всех одинаковые.</p>
+    <p>Деньги принимает сервис Boosty. Возврата нет, кроме случаев, когда его требует закон. Это не публичная оферта.</p>
+    <div class="cta"><a class="btn" href="https://boosty.to/by.funky" rel="noopener">Помочь проекту</a>
+    <p class="under">Откроется страница сервиса Boosty. Оплату принимает он, действуют его <a href="https://boosty.to/app/offer/payment-terms" rel="noopener">условия</a>.</p></div>
+    <p class="ask">Есть вопросы? Пиши на <a href="mailto:support@funkylauncher.com">support@funkylauncher.com</a>. И спасибо!</p>
+  </section>
+</main>
+<footer class="sf"><div class="sf-in"><div class="sf-fg"><div><a class="sf-logo" href="/"><img src="/assets/brand/mark-128.png" alt="" width="38" height="38">Funky Launcher</a><div class="sf-soc"><a href="/tg/" aria-label="Telegram" title="Telegram"><img src="/assets/v5/telegram.svg" alt="" width="20" height="20"></a><a href="/youtube/" aria-label="YouTube" title="YouTube"><img src="/assets/v5/youtube.svg" alt="" width="20" height="20"></a><a href="/vk-group/" aria-label="VK" title="VK"><img src="/assets/v5/vk.svg" alt="" width="20" height="20"></a><a href="/dzen-channel/" aria-label="Дзен" title="Дзен"><img src="/assets/v5/dzen.png" alt="" width="20" height="20"></a><a href="https://github.com/FunkyPlay/FunkyLauncher" aria-label="GitHub" title="GitHub"><img src="/assets/v5/github.svg" alt="" width="20" height="20"></a></div></div><div><h4>Сборки</h4><a href="/neon-nights/">Neon Nights</a><a href="/runner-nights/">Runner Nights</a><a href="/nova-nights/">Nova Nights</a><a href="/atomic-nights/">Atomic Nights</a><a href="/gta-v/">GTA V</a></div><div><h4>Помощь</h4><a href="/kak-postavit-sborku-modov/">Как установить</a><a href="/voprosy/">Частые вопросы</a><a href="/kak-udalit-mody/">Как убрать моды</a><a href="https://t.me/FunkyLauncherBot">Поддержка</a></div><div><h4>Проект</h4><a href="/mod-authors/">Моды и авторы</a><a href="/novosti/">Новости</a><a href="/o-proekte/">О проекте</a><a href="/podderzhat-proekt/">Поддержать проект</a><a href="/legal.html">Документы</a></div></div><div class="sf-sub"><a href="mailto:support@funkylauncher.com">support@funkylauncher.com</a><a href="mailto:ads@funkylauncher.com">Сотрудничество</a><span>© 2026 FunkyPlay · FunkyPlay™ и Funky Launcher™ · Код: GPL-3.0 · Названия и логотип лицензией не передаются</span></div></div></footer>
+<footer class="wrap v5"><p class="fine">Моды принадлежат их авторам. Неофициальный фанатский проект.</p></footer>
+<script src="/assets/support-chat.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0bbf324ca83440c693bdeb9b1338dcdc"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

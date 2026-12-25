@@ -250,7 +250,7 @@ def footer():
         if lang == "ru":
             help_ = [("Как установить", "/kak-postavit-sborku-modov/"), ("Частые вопросы", "/voprosy/"),
                      ("Как убрать моды", "/kak-udalit-mody/"), ("Поддержка", "https://t.me/FunkyLauncherBot")]
-            proj = [("Моды и авторы", "/mod-authors/"), ("Новости", "/novosti/"), ("О проекте", "/o-proekte/"), ("Документы", "/legal.html")]
+            proj = [("Моды и авторы", "/mod-authors/"), ("Новости", "/novosti/"), ("О проекте", "/o-proekte/"), ("Поддержать проект", "/podderzhat-proekt/"), ("Документы", "/legal.html")]
             h = ("Сборки", "Помощь", "Проект")
         else:
             help_ = [("How to install", "/en/how-to-install-a-modlist/"), ("FAQ", "/en/faq/"),
@@ -264,7 +264,7 @@ def footer():
         soc = icons(soc_ru if lang == "ru" else soc_en)
         sub = ('<a href="mailto:support@funkylauncher.com">support@funkylauncher.com</a>'
                f'<a href="mailto:ads@funkylauncher.com">{"Сотрудничество" if lang == "ru" else "Partnerships"}</a>'
-               '<span>© 2026 FunkyPlay · Funky Launcher · GPL-3.0</span>')
+               f'<span>{"© 2026 FunkyPlay · FunkyPlay™ и Funky Launcher™ · Код: GPL-3.0 · Названия и логотип лицензией не передаются" if lang == "ru" else "© 2026 FunkyPlay · FunkyPlay™ and Funky Launcher™ · Code: GPL-3.0 · Names and logo are not covered by the license"}</span>')
         return (f'<div class="fg"><div><a class="flogo" href="{p}"><img src="/assets/brand/mark-128.png" alt="" width="38" height="38">Funky Launcher</a>'
                 f'<div class="soc">{soc}</div></div>{cols}</div><div class="fsub">{sub}</div>')
 

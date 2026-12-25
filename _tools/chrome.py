@@ -128,7 +128,11 @@ def header(lang: str, other_href: str | None, current: str = "") -> str:
             f'</div></header>')
 
 
-def footer(lang: str) -> str:
+# «Поддержать проект» (Legal 23.12): not on modlist pages and not next to download buttons
+NO_SUPPORT = {"neon-nights", "runner-nights", "nova-nights", "atomic-nights", "gta-v", "download"}  # last part of the address
+
+
+def footer(lang: str, cur: str = "") -> str:
     """The footer of the home page (Design's mockup): logo with the social icons, three columns, the small line.
     Discord stays out until Funky says so (Main 13.12)."""
     e = html.escape
@@ -139,7 +143,7 @@ def footer(lang: str) -> str:
                ("/dzen-channel/", "dzen.png", "Дзен"), ("https://github.com/FunkyPlay/FunkyLauncher", "github.svg", "GitHub")]
         help_ = [("Как установить", "/kak-postavit-sborku-modov/"), ("Частые вопросы", "/voprosy/"),
                  ("Как убрать моды", "/kak-udalit-mody/"), ("Поддержка", "https://t.me/FunkyLauncherBot")]
-        proj = [("Моды и авторы", "/mod-authors/"), ("Новости", "/novosti/"), ("О проекте", "/o-proekte/"), ("Документы", "/legal.html")]
+        proj = [("Моды и авторы", "/mod-authors/"), ("Новости", "/novosti/"), ("О проекте", "/o-proekte/"), ("Поддержать проект", "/podderzhat-proekt/"), ("Документы", "/legal.html")]
         heads = ("Сборки", "Помощь", "Проект")
     else:
         # No English Telegram any more (Funky 13.12 «да убирай», via Main); /telegram-en/ redirect stays, only links removed
@@ -153,12 +157,14 @@ def footer(lang: str) -> str:
                  ("How to remove mods", "/en/how-to-remove-mods/"), ("Support", "mailto:support@funkylauncher.com")]
         proj = [("Mods and authors", "/en/mod-authors/"), ("News", "/en/news/"), ("About", "/en/about/"), ("Legal", "/legal.html")]
         heads = ("Modlists", "Help", "Project")
+    if cur.rstrip("/").rsplit("/", 1)[-1] in NO_SUPPORT:
+        proj = [x for x in proj if "support-the-project" not in x[1] and "podderzhat" not in x[1]]
     lists = [(n, f"{p}{slug}/") for n, slug in (("Neon Nights", "neon-nights"), ("Runner Nights", "runner-nights"), ("Nova Nights", "nova-nights"), ("Atomic Nights", "atomic-nights"), ("GTA V", "gta-v"))]
     icons = "".join(f'<a href="{h}" aria-label="{e(n)}" title="{e(n)}"><img src="/assets/v5/{i}" alt="" width="20" height="20"></a>' for h, i, n in soc)
     cols = "".join(f'<div><h4>{e(hh)}</h4>' + "".join(f'<a href="{u}">{e(n)}</a>' for n, u in items) + "</div>"
                    for hh, items in zip(heads, (lists, help_, proj)))
     sub = ('<a href="mailto:support@funkylauncher.com">support@funkylauncher.com</a>'
-           f'<a href="mailto:ads@funkylauncher.com">{e(t["ads"])}</a><span>© 2026 FunkyPlay · Funky Launcher · GPL-3.0</span>')
+           f'<a href="mailto:ads@funkylauncher.com">{e(t["ads"])}</a><span>{"© 2026 FunkyPlay · FunkyPlay™ и Funky Launcher™ · Код: GPL-3.0 · Названия и логотип лицензией не передаются" if lang == "ru" else "© 2026 FunkyPlay · FunkyPlay™ and Funky Launcher™ · Code: GPL-3.0 · Names and logo are not covered by the license"}</span>')
     return (f'<footer class="sf"><div class="sf-in"><div class="sf-fg"><div><a class="sf-logo" href="{p}">'
             f'<img src="/assets/brand/mark-128.png" alt="" width="38" height="38">Funky Launcher</a><div class="sf-soc">{icons}</div></div>'
             f'{cols}</div><div class="sf-sub">{sub}</div></div></footer>')
@@ -192,7 +198,7 @@ def apply(page: str) -> str:
     i = page.rfind("</main>")
     if i != -1:
         j = i + len("</main>")
-        page = page[:j] + "\n" + footer(lang) + page[j:]
+        page = page[:j] + "\n" + footer(lang, cur) + page[j:]
     return page
 
 
